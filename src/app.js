@@ -111,7 +111,25 @@
     '七牛云': { color: '#087ac1', label: '七' },
     '智谱': { color: '#3559cc', label: '智' },
     'Gitee': { color: '#d93033', label: 'G' },
-    '极狐 GitLab': { color: '#f37425', label: '狐' }
+    '极狐 GitLab': { color: '#f37425', label: '狐' },
+    '飞常准': { color: '#0066ff', label: '准' },
+    '途牛旅游': { color: '#2bb835', label: '牛' },
+    '快递100': { color: '#1c77f2', label: '快' },
+    '金数据': { color: '#2979ff', label: '金' },
+    '问卷星': { color: '#0095ff', label: '问' },
+    '腾讯乐享': { color: '#1677ff', label: '享' },
+    'MinerU': { color: '#2563eb', label: 'M' },
+    '秘塔AI搜索': { color: '#1d4ed8', label: '塔' },
+    '华宇元典': { color: '#8b1e24', label: '典' },
+    'TextIn 合合信息': { color: '#1e5eff', label: 'T' },
+    'AntV 图表': { color: '#873bf4', label: 'V' },
+    'Vidu 生数科技': { color: '#141418', label: 'V' },
+    'LibTV 哩布哩布': { color: '#ff3b30', label: 'L' },
+    '长桥证券': { color: '#1a1d26', label: '桥' },
+    '腾讯云开发 CloudBase': { color: '#006eff', label: '云' },
+    '阿里云云效': { color: '#ff6a00', label: '效' },
+    'Apifox': { color: '#f24e63', label: 'A' },
+    'OceanBase': { color: '#0068ff', label: 'O' }
   };
 
   const CTA_ACTIONS = {
@@ -135,7 +153,17 @@
     aliyun: '选择云服务',
     ocean: '前往账号授权',
     zhihu: '查看 MCP 配置',
-    flomo: '查看客户端教程'
+    flomo: '查看客户端教程',
+    variflight: '获取 API Key',
+    jinshuju: '查看官方接入文档',
+    lexiang: '获取企业 Token',
+    mineru: '查看开放 API 文档',
+    metaso: '申请 API Key',
+    yuandian: '查看官方接入页',
+    vidu: '获取 API Key',
+    cloudbase: '查看接入指南',
+    yunxiao: '前往云效控制台',
+    apifox: '查看 MCP 文档'
   };
 
   const ENV_TEMPLATES = {
@@ -151,7 +179,12 @@
       QINIU_REGION_NAME: 'YOUR_REGION',
       QINIU_ENDPOINT_URL: 'YOUR_ENDPOINT',
       QINIU_BUCKETS: 'YOUR_BUCKET'
-    }
+    },
+    variflight: { VARIFLIGHT_API_KEY: 'YOUR_API_KEY' },
+    mineru: { MINERU_API_TOKEN: 'YOUR_API_TOKEN' },
+    textin: { APP_ID: 'YOUR_APP_ID', APP_SECRET: 'YOUR_APP_SECRET' },
+    vidu: { VIDU_API_KEY: 'YOUR_API_KEY', VIDU_API_HOST: 'YOUR_API_HOST' },
+    apifox: { APIFOX_ACCESS_TOKEN: 'YOUR_ACCESS_TOKEN' }
   };
 
   const esc = (v) =>
@@ -559,7 +592,7 @@
         : '') +
       `</div>` +
       `<p>${esc(note)}</p>` +
-      `<small>2026-12-15 整理 · 具体额度以账户为准</small>` +
+      `<small>2026-12-16 整理 · 具体额度以账户为准</small>` +
       `</div>`
     );
   }
@@ -717,7 +750,7 @@
             ${feeCardHtml(g)}
             <div class="rail-sources">
               ${externalLink(x.url, `查看原文 · ${sourceHost}`, 'ref-link')}
-              <small class="stamp">2026-12-15 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
+              <small class="stamp">2026-12-16 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
             </div>
           </div>
         </aside>
