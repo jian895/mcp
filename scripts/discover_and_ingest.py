@@ -272,14 +272,28 @@ def _call_chat_completions(
         'Authorization': f'Bearer {api_key}',
         'User-Agent': USER_AGENT,
     }
+    if 'models.github.ai' in endpoint:
+        headers['Accept'] = 'application/vnd.github+json'
+        headers['X-GitHub-Api-Version'] = '2022-11-28'
+
     for attempt in range(2):
         body = json.dumps(payload).encode('utf8')
         req = urllib.request.Request(endpoint, data=body, headers=headers, method='POST')
         try:
             with urllib.request.urlopen(req, timeout=45) as resp:
-                data = json.loads(resp.read().decode('utf8'))
-                content = data['choices'][0]['message']['content']
-                return _parse_json_object(content), ''
+                status_code = resp.getcode()
+                raw_text = resp.read().decode('utf8', errors='replace')
+                try:
+                    data = json.loads(raw_text)
+                except json.JSONDecodeError:
+                    return None, f'Non-JSON HTTP {status_code} ({len(raw_text)}B): {raw_text[:160]!r}'
+                content = ((data.get('choices') or [{}])[0].get('message') or {}).get('content') or ''
+                if not content.strip():
+                    return None, f'Empty model content (HTTP {status_code}): {raw_text[:160]!r}'
+                try:
+                    return _parse_json_object(content), ''
+                except Exception as pexc:
+                    return None, f'Invalid JSON in model reply ({type(pexc).__name__}): {content[:160]!r}'
         except urllib.error.HTTPError as exc:
             err_text = exc.read().decode('utf8', errors='replace')[:300]
             if attempt == 0 and exc.code == 400 and 'response_format' in payload:

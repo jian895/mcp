@@ -120,7 +120,7 @@ def _check_http_url(url: str, timeout: int) -> dict[str, Any]:
             code = exc.code
             final_url = exc.geturl() or url
             err_detail = f'HTTP {exc.code}'
-            if method == 'HEAD' and exc.code in (400, 403, 405, 501):
+            if method == 'HEAD' and exc.code in (307, 308, 400, 403, 405, 501):
                 continue
             break
         except Exception as exc:
@@ -146,11 +146,11 @@ def _check_http_url(url: str, timeout: int) -> dict[str, Any]:
             }
         return {'status': 'OK', 'http_status': code, 'detail': f'HTTP {code}'}
 
-    if code in WAF_OR_AUTH_CODES:
+    if code in WAF_OR_AUTH_CODES or code in (307, 308):
         return {
             'status': 'WAF_OR_AUTH',
             'http_status': code,
-            'detail': f'受限/反爬/需鉴权响应 (HTTP {code})',
+            'detail': f'受限/反爬/JS挑战响应 (HTTP {code})',
         }
 
     return {
