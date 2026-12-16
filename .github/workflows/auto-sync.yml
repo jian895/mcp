@@ -2,7 +2,7 @@ name: Auto Sync Catalog
 
 on:
   schedule:
-    - cron: '0 2 * * 1'
+    - cron: '0 2 * * *'
   workflow_dispatch:
     inputs:
       run_health_check:
@@ -50,6 +50,10 @@ jobs:
       - name: Check catalog link health
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.run_health_check }}
         run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%u)" != "1" ]; then
+            echo "Skipping link health check on non-Monday daily schedule (runs Mondays + manual dispatch)."
+            exit 0
+          fi
           python3 scripts/check_links.py --json-out /tmp/health.json --md-out /tmp/health.md
           cat /tmp/health.md >> "$GITHUB_STEP_SUMMARY"
         env:
@@ -80,7 +84,7 @@ jobs:
           git config user.name "ga-fyi-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B auto/sync-catalog
-          git add src/catalog.txt src/guides.json src/app.js index.html
+          git add src/catalog.txt src/guides.json src/app.js index.html scripts/rejected_repos.json
           git commit -m "chore: 自动抓取更新官方 MCP 与 Skill 目录"
           git push --force origin auto/sync-catalog
 

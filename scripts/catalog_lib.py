@@ -18,6 +18,45 @@ APP_JS_PATH = SRC_DIR / 'app.js'
 INDEX_PATH = ROOT / 'index.html'
 CNAME_PATH = ROOT / 'CNAME'
 SOURCES_PATH = Path(__file__).resolve().parent / 'sources.json'
+REJECTED_PATH = Path(__file__).resolve().parent / 'rejected_repos.json'
+
+
+def load_rejected_cache(path: Path = REJECTED_PATH, ttl_days: int = 90) -> dict[str, dict[str, str]]:
+    import datetime as _dt
+    import json as _json
+
+    if not path.exists():
+        return {}
+    try:
+        raw = _json.loads(path.read_text(encoding='utf8'))
+    except Exception:
+        return {}
+    if not isinstance(raw, dict):
+        return {}
+
+    today = _dt.date.today()
+    cleaned: dict[str, dict[str, str]] = {}
+    for key, val in raw.items():
+        if not isinstance(key, str) or not isinstance(val, dict):
+            continue
+        date_str = str(val.get('date') or '').strip()
+        try:
+            dt = _dt.date.fromisoformat(date_str)
+        except ValueError:
+            continue
+        if (today - dt).days <= ttl_days:
+            cleaned[key.lower()] = {
+                'date': date_str,
+                'reason': str(val.get('reason') or ''),
+            }
+    return cleaned
+
+
+def save_rejected_cache(cache: dict[str, dict[str, str]], path: Path = REJECTED_PATH) -> None:
+    import json as _json
+
+    ordered = {k: cache[k] for k in sorted(cache)}
+    path.write_text(_json.dumps(ordered, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
 
 FORBIDDEN_CATALOG_CHARS = ['<', '>', '"', "'", '`', '${', '\\']
 
@@ -291,8 +330,13 @@ def validate_and_normalize_entry(
         if not at_parts or not re.match(r'^https?://', at_parts[0]):
             code = ''
     elif code.startswith('!'):
-        if '\n' in code or "'" in code or '"' in code:
-            code = ''
+        if 'M' not in tags or '~' in code or '#' in code or '\n' in code:
+            lines = [ln.strip() for ln in code[1:].splitlines() if ln.strip()]
+            code = '~'.join(lines)
+        elif "'" in code or '"' in code:
+            code = code.replace("'", '').replace('"', '').strip()
+            if not code.startswith('!') or len(code) <= 1:
+                code = ''
     elif '\n' in code:
         lines = [ln.strip() for ln in code.splitlines() if ln.strip()]
         code = '~'.join(lines)

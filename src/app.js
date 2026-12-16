@@ -152,7 +152,34 @@
     '腾讯云开发 CloudBase': { color: '#006eff', label: '云' },
     '阿里云云效': { color: '#ff6a00', label: '效' },
     'Apifox': { color: '#f24e63', label: 'A' },
-    'OceanBase': { color: '#0068ff', label: 'O' }
+    'OceanBase': { color: '#0068ff', label: 'O' },
+    'Notion': { color: '#111111', label: 'N' },
+    'Atlassian': { color: '#0052cc', label: 'A' },
+    'Linear': { color: '#5e6ad2', label: 'L' },
+    'Slack': { color: '#4a154b', label: 'S' },
+    'Firecrawl': { color: '#ff4d00', label: 'F' },
+    'Exa': { color: '#1f40ed', label: 'E' },
+    'Tavily': { color: '#0f62fe', label: 'T' },
+    'Perplexity': { color: '#1a7f8e', label: 'P' },
+    'Figma': { color: '#0acf83', label: 'F' },
+    'Stripe': { color: '#635bff', label: 'S' },
+    'PayPal': { color: '#003087', label: 'P' },
+    'GitHub': { color: '#161b22', label: 'G' },
+    'Context7': { color: '#00e9a3', label: 'C7', twoChar: true, textColor: '#0c1220' },
+    'Chrome DevTools': { color: '#1a73e8', label: 'C' },
+    'Playwright': { color: '#2ead33', label: 'P' },
+    'Anthropic Skills': { color: '#c96442', label: 'A' },
+    'MCP 官方参考服务': { color: '#111827', label: 'M' },
+    'Google MCP Toolbox': { color: '#4285f4', label: 'G' },
+    'AWS MCP': { color: '#ff9900', label: 'A' },
+    'Cloudflare': { color: '#f38020', label: 'C' },
+    'Hugging Face': { color: '#ff9d00', label: 'HF', twoChar: true, textColor: '#1f1600' },
+    'Grafana': { color: '#f46800', label: 'G' },
+    'Supabase': { color: '#3ecf8e', label: 'S', textColor: '#062819' },
+    'Vercel': { color: '#09090b', label: '▲' },
+    'Sentry': { color: '#362d59', label: 'S' },
+    'MongoDB': { color: '#00684a', label: 'M' },
+    'Neon': { color: '#00e599', label: 'N', textColor: '#042a1d' }
   };
 
   const CTA_ACTIONS = {
@@ -186,7 +213,16 @@
     vidu: '获取 API Key',
     cloudbase: '查看接入指南',
     yunxiao: '前往云效控制台',
-    apifox: '查看 MCP 文档'
+    apifox: '查看 MCP 文档',
+    notion: '查看官方 MCP 文档',
+    atlassian: '查看远程接入指引',
+    linear: '查看 Linear MCP 文档',
+    slack: '查看 Slack MCP 文档',
+    figma: '查看 Figma MCP 指南',
+    stripe: '查看 Stripe MCP 文档',
+    github: '查看官方仓库',
+    vercel: '查看 Vercel MCP 文档',
+    sentry: '打开 Sentry MCP 指南'
   };
 
   const ENV_TEMPLATES = {
@@ -207,7 +243,14 @@
     mineru: { MINERU_API_TOKEN: 'YOUR_API_TOKEN' },
     textin: { APP_ID: 'YOUR_APP_ID', APP_SECRET: 'YOUR_APP_SECRET' },
     vidu: { VIDU_API_KEY: 'YOUR_API_KEY', VIDU_API_HOST: 'YOUR_API_HOST' },
-    apifox: { APIFOX_ACCESS_TOKEN: 'YOUR_ACCESS_TOKEN' }
+    apifox: { APIFOX_ACCESS_TOKEN: 'YOUR_ACCESS_TOKEN' },
+    firecrawl: { FIRECRAWL_API_KEY: 'YOUR_API_KEY' },
+    perplexity: { PERPLEXITY_API_KEY: 'YOUR_API_KEY' },
+    grafana: {
+      GRAFANA_URL: 'YOUR_GRAFANA_URL',
+      GRAFANA_SERVICE_ACCOUNT_TOKEN: 'YOUR_TOKEN'
+    },
+    mongodb: { MDB_MCP_CONNECTION_STRING: 'YOUR_MONGODB_URI' }
   };
 
   const esc = (v) =>
@@ -343,7 +386,7 @@
   $('#statM').textContent = pad2(mCount);
   $('#statS').textContent = pad2(sCount);
   $('#statC').textContent = pad2(cCount);
-  $('#summary').textContent = `收录 ${items.length} 个国内官方工具服务，覆盖 ${cats.length - 1} 大场景。按协议、费用或场景精准索引，直达接入文档与项目仓库。`;
+  $('#summary').textContent = `收录 ${items.length} 个国内外官方工具服务，覆盖 ${cats.length - 1} 大场景。按协议、费用或场景精准索引，直达接入文档与官方仓库。`;
 
   const sidebarTotal = $('#sidebarTotal');
   if (sidebarTotal) sidebarTotal.textContent = String(items.length);

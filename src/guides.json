@@ -2123,5 +2123,810 @@
       "MCP 服务集合 Apache-2.0 开源；自建社区版免费，连接 OBCloud 云实例按云服务配置计费。",
       "https://github.com/oceanbase/awesome-oceanbase-mcp"
     ]
+  },
+  "Notion": {
+    "slug": "notion",
+    "mode": "远程 MCP",
+    "req": "Notion 账号与 OAuth 工作区授权",
+    "steps": [
+      "在支持 Streamable HTTP 与 OAuth 的客户端中添加官方远程服务地址。",
+      "在弹出的授权页登录 Notion，并勾选允许 AI 助手读取或写入的页面范围。",
+      "先用只读检索验证工作区内容可读，再执行新建或更新页面操作。"
+    ],
+    "prompt": "在我的 Notion 工作区里搜索本周产品周会纪要，提炼出三条待办事项。",
+    "code": "@https://mcp.notion.com/mcp",
+    "link": "developers.notion.com/docs/mcp",
+    "question": "一定要自建本地服务器才能用吗？",
+    "answer": "不需要，Notion 官方直接托管远程 Streamable HTTP 服务并支持浏览器 OAuth 登录；只有需要将本地 Integration Token 用于离线脚本时，才参考仓库通过 npx @notionhq/notion-mcp-server 本地运行。",
+    "uses": [
+      [
+        "检索团队文档",
+        "跨页面与数据库实时查询项目方案、会议纪要与历史文档。"
+      ],
+      [
+        "读写数据库条目",
+        "按对话指令创建新页面、更新任务属性并补充内容段落。"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "Notion 官方托管 MCP 随账号提供，具体功能与成员协作额度取决于当前 Notion 套餐。",
+      "https://www.notion.com/pricing"
+    ]
+  },
+  "Atlassian": {
+    "slug": "atlassian",
+    "mode": "远程 MCP",
+    "req": "Atlassian Cloud 账号（Jira / Confluence / Bitbucket 等）",
+    "steps": [
+      "确认站点管理员已允许第三方 AI 客户端接入 Atlassian Rovo MCP Server。",
+      "在客户端填入 v2 远程 MCP 地址并完成 OAuth 2.1 站点授权（或配置 API Token）。",
+      "先对单个测试项目执行 Jira 检索或 Confluence 摘要，确认权限范围符合预期。"
+    ],
+    "prompt": "帮我汇总过去 7 天指派给我但尚未解决的 Jira 高优先级工单。",
+    "code": "@https://mcp.atlassian.com/v2/mcp",
+    "link": "support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/",
+    "question": "为什么连接旧的 /v1/sse 地址会失效或提示迁移？",
+    "answer": "Atlassian 已停用遗留的 /v1/sse 端点并全面升级至 v2 Streamable HTTP 接口；自定义网关需要一次拉全量工具时，可在地址后附加 ?tools=all。",
+    "uses": [
+      [
+        "研发工单协同",
+        "检索、创建或批量更新 Jira 工单，串联 Bitbucket 代码关联上下文。"
+      ],
+      [
+        "文档与会议沉淀",
+        "总结 Confluence 知识库文档与 Loom 会议录制内容并转为执行项。"
+      ]
+    ],
+    "fee": [
+      "按量或积分",
+      "官方未单独对 MCP 收费，但部分跨产品检索调用会消耗对应 Atlassian / Rovo 套餐额度。",
+      "https://www.atlassian.com/software/jira/pricing"
+    ]
+  },
+  "Linear": {
+    "slug": "linear",
+    "mode": "远程 MCP",
+    "req": "Linear 账号（OAuth 2.1 或 API Key）",
+    "steps": [
+      "在支持远程 MCP 的客户端中添加 Linear 官方地址（仅查不改可用 /mcp/readonly）。",
+      "按提示完成浏览器 OAuth 2.1 动态授权，脚本场景可在 Header 传入 Bearer API Key。",
+      "先查询当前迭代 Cycle 进度与未完成 Issue，验证连接有效。"
+    ],
+    "prompt": "列出当前迭代中处于 In Progress 状态的研发 Issue，并按优先级排序。",
+    "code": "@https://mcp.linear.app/mcp",
+    "link": "",
+    "question": "如何限制 AI 只查看 Issue 而不误修改状态？",
+    "answer": "可在客户端配置只读端点 https://mcp.linear.app/mcp/readonly，或在 OAuth 授权确认页仅勾选 read 权限作用域，底层令牌将彻底屏蔽写入工具。",
+    "uses": [
+      [
+        "迭代与 Issue 查询",
+        "按团队、周期、标签与负责人实时筛选研发任务和讨论记录。"
+      ],
+      [
+        "需求自动建单",
+        "将排查结论或代码评审意见直接沉淀为规范的 Linear Issue 与评论。"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "随 Linear 账号通过 OAuth 2.1 或 API Key 免费接入，可用只读端点 /mcp/readonly，具体席位按 Linear 方案计费。",
+      "https://linear.app/pricing"
+    ]
+  },
+  "Slack": {
+    "slug": "slack",
+    "mode": "远程 MCP",
+    "req": "Slack 工作区账号及应用安装授权",
+    "steps": [
+      "查阅 Slack 官方 MCP 文档并在目标工作区确认允许启用 MCP 连接器。",
+      "在客户端填入 Slack 官方远程 MCP 服务地址并完成 OAuth 授权流程。",
+      "先测试检索公开频道消息，涉及群发或私信发送前建议开启人工二次确认。"
+    ],
+    "prompt": "检索 #engineering 频道今天关于线上发布的关键讨论并生成摘要。",
+    "code": "@https://mcp.slack.com/mcp",
+    "link": "",
+    "question": "Slack MCP 会直接向外发送消息吗？",
+    "answer": "只要授权范围包含写权限，模型就可能调用发消息或创建 Canvas 工具；首次测试建议先只读取频道信息，并在客户端保持工具执行确认开关开启。",
+    "uses": [
+      [
+        "频道消息摘要",
+        "跨频道检索讨论上下文、文件与回复线程，快速补全背景信息。"
+      ],
+      [
+        "协同通知与 Canvas",
+        "在授权频道发布进展汇报，并将讨论结果整理成可编辑 Slack Canvas。"
+      ]
+    ],
+    "fee": [
+      "会员或席位",
+      "需在有权限的 Slack 工作区通过 OAuth 接入，消息历史与企业权限受 Slack 套餐版本限制。",
+      "https://slack.com/pricing"
+    ]
+  },
+  "Firecrawl": {
+    "slug": "firecrawl",
+    "mode": "本地 MCP",
+    "req": "Node.js、Firecrawl API Key（或自托管实例）",
+    "steps": [
+      "登录 Firecrawl 控制台创建 API Key（也可改用官方远程地址 https://mcp.firecrawl.dev/v2/mcp）。",
+      "将下方本地 npx 启动命令与 FIRECRAWL_API_KEY 写入客户端配置。",
+      "先抓取单个公开文档 URL 转成 Markdown，核对格式后再试多页爬取。"
+    ],
+    "prompt": "抓取这个技术文档页面的完整正文和代码块，整理成清晰的中文要点。",
+    "code": "!npx -y firecrawl-mcp@latest",
+    "link": "docs.firecrawl.dev/mcp-server",
+    "question": "本地 stdio 和远程托管地址怎么选？",
+    "answer": "本地运行 firecrawl-mcp 兼容全部主流桌面客户端且可配合自部署 Firecrawl 实例；若客户端支持远程 Streamable HTTP，也可直接连接官方托管端点免去本地 Node.js 依赖。",
+    "uses": [
+      [
+        "网页精准正文提取",
+        "过滤导航和广告噪音，把动态渲染网页干净转换成适合大模型阅读的 Markdown。"
+      ],
+      [
+        "整站建图与搜索爬取",
+        "自动发现站点链接结构、联网检索并批量采集多页面技术资料。"
+      ]
+    ],
+    "fee": [
+      "有免费额度",
+      "Firecrawl 账号提供免费试用积分，超出后按爬取与提取页面积分计费。",
+      "https://www.firecrawl.dev/pricing"
+    ]
+  },
+  "Exa": {
+    "slug": "exa",
+    "mode": "远程 MCP",
+    "req": "Exa API Key（控制台申请）",
+    "steps": [
+      "打开 Exa 控制台注册账号并复制 API Key，可参考官方文档按需拼接启用工具。",
+      "在支持远程 MCP 的客户端配置官方地址（支持远程传参或本机 npx 启动）。",
+      "先执行一条英文或技术领域语义搜索，确认返回摘要与原文链接。"
+    ],
+    "prompt": "搜索近期关于 Streamable HTTP MCP 客户端实现的官方技术博客与开源代码例子。",
+    "code": "@https://mcp.exa.ai/mcp",
+    "link": "exa.ai/docs/reference/exa-mcp",
+    "question": "Exa 搜索与传统搜索引擎 MCP 有什么区别？",
+    "answer": "Exa 偏重神经网络语义检索与高质量技术文档/代码上下文提取（Exa Code），尤其适合编码助手查找前沿库用法、研究论文和原始参考网页。",
+    "uses": [
+      [
+        "语义级网页检索",
+        "直接理解查询意图匹配高权威技术文章、公司官网与研究页面。"
+      ],
+      [
+        "代码上下文获取",
+        "针对开源库与 API 问题返回精确的代码示例和文档片段。"
+      ]
+    ],
+    "fee": [
+      "有免费额度",
+      "注册 Exa 控制台提供免费体验额度，超出后按搜索与内容提取调用量计费。",
+      "https://exa.ai/pricing"
+    ]
+  },
+  "Tavily": {
+    "slug": "tavily",
+    "mode": "远程 MCP",
+    "req": "Tavily API Key",
+    "steps": [
+      "登录 Tavily 账号获取 API Key。",
+      "在客户端添加远程 Streamable HTTP 服务，并把地址中的 YOUR_TAVILY_API_KEY 替换成真实 Key。",
+      "发送实时联网检索请求，观察搜索结果、摘要与 Extract 正文返回是否正常。"
+    ],
+    "prompt": "联网检索本周开源数据库与 MCP 协议的最新官方发布动态，给出出处链接。",
+    "code": "@https://mcp.tavily.com/mcp/?tavilyApiKey=YOUR_TAVILY_API_KEY",
+    "link": "docs.tavily.com/documentation/mcp",
+    "question": "URL 参数里的 Key 如果客户端不支持怎么配置？",
+    "answer": "官方仓库 README 提供了 stdio 或通过 mcp-remote 代理、以及 Header 传参等多种接入示例，按所用客户端选择对应格式即可。",
+    "uses": [
+      [
+        "实时联网问答搜索",
+        "为 Agent 补充实时网页检索能力，返回带评分和原文片段的结果。"
+      ],
+      [
+        "网页抽取与站点映射",
+        "在检索后直接提取指定网页正文内容或探测站内相关文档路径。"
+      ]
+    ],
+    "fee": [
+      "有免费额度",
+      "免费计划每月包含基础 API Credits，超出后按月度套餐或按量计费。",
+      "https://tavily.com/#pricing"
+    ]
+  },
+  "Perplexity": {
+    "slug": "perplexity",
+    "mode": "本地 MCP",
+    "req": "Node.js 与 Perplexity Sonar API Key",
+    "steps": [
+      "在 Perplexity API 控制台充值或生成 Sonar API Key。",
+      "将下方本地 MCP 配置加入客户端，并在环境变量中填写 PERPLEXITY_API_KEY。",
+      "测试让助手调用 perplexity_search 或 perplexity_ask 验证联网问答响应。"
+    ],
+    "prompt": "用 Perplexity 调研对比两款开源消息队列在千万级并发场景下的架构差异与官方基准数据。",
+    "code": "!npx -y @perplexity-ai/mcp-server",
+    "link": "docs.perplexity.ai/guides/mcp-server",
+    "question": "客户端支持远程连接时能不走本地 npx 吗？",
+    "answer": "可以，Perplexity 同样提供远程端点 https://api.perplexity.ai/mcp（需携带 Bearer API Key 请求头），可在官方仓库或文档页查看完整配置。",
+    "uses": [
+      [
+        "附带引用的联网检索",
+        "快速获取带权威来源引用的实时网络事实与多方对比信息。"
+      ],
+      [
+        "深度研究综合",
+        "通过 Sonar Reasoning / Deep Research 工具完成长链路主题调研。"
+      ]
+    ],
+    "fee": [
+      "按量或积分",
+      "需配置 Perplexity Sonar API Key，按 API 请求次数与 Token 用量计费。",
+      "https://docs.perplexity.ai/guides/pricing"
+    ]
+  },
+  "Figma": {
+    "slug": "figma",
+    "mode": "远程 MCP",
+    "req": "Figma 账号（或桌面端开启 Dev Mode MCP）",
+    "steps": [
+      "若用云端方式，直接在支持 OAuth 的客户端填入官方远程地址 https://mcp.figma.com/mcp。",
+      "在弹出的浏览器授权页面登录 Figma 并授权访问目标设计文件。",
+      "复制具体画框（Frame）或图层链接贴到对话中，让助手读取布局、变量和样式。"
+    ],
+    "prompt": "读取这条 Figma 画框链接的布局结构、颜色变量与字体规范，帮我生成响应式 React 组件代码。",
+    "code": "@https://mcp.figma.com/mcp",
+    "link": "github.com/figma/mcp-server-guide",
+    "question": "免费账号和付费席位在 Figma MCP 上权限一样吗？",
+    "answer": "远程 MCP 支持 Starter 等各类账号访问，但速率上限按席位等级区分；若要在 Figma 桌面客户端直接读取当前选中图层（http://127.0.0.1:3845/mcp），需拥有付费方案中的 Dev 或 Full 席位。",
+    "uses": [
+      [
+        "设计上下文还原代码",
+        "直接读取 Figma 图层、自动布局、设计 Token 与切图资源，降低样式还原偏差。"
+      ],
+      [
+        "跨文件组件检查",
+        "让 AI 对照设计系统变量和 Code Connect 映射检查现有前端实现是否一致。"
+      ]
+    ],
+    "fee": [
+      "会员或席位",
+      "远程 MCP 支持各类 Figma 账号，调用频次与桌面端 Dev Mode MCP 能力按席位与套餐区分。",
+      "https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/"
+    ]
+  },
+  "Stripe": {
+    "slug": "stripe",
+    "mode": "远程 MCP",
+    "req": "Stripe 账号（建议先用 Sandbox 测试环境）",
+    "steps": [
+      "打开 Stripe MCP 官方文档，在测试模式下完成 OAuth 授权或创建专用 Agent 受限 API Key。",
+      "在支持远程 Streamable HTTP 的客户端配置 https://mcp.stripe.com。",
+      "首次先查文档和只读订单记录，再决定是否放开退款或测试环境写入操作。"
+    ],
+    "prompt": "帮我查询最近 5 笔失败的测试订阅账单原因，并核对 Stripe 官方 Webhook 重试机制说明。",
+    "code": "@https://mcp.stripe.com",
+    "link": "github.com/stripe/ai",
+    "question": "直接给全权限 Secret Key 连接会失效吗？",
+    "answer": "会的，根据 Stripe 官方安全规则，从 2026 年底至 2027 年初起停止接受普通全权限密钥接入 MCP；务必使用 OAuth 或控制台新生成的 Agent API Key。",
+    "uses": [
+      [
+        "账单与收款排查",
+        "只读查询客户资料、支付记录、订阅周期与退款明细，辅助财务与技术排错。"
+      ],
+      [
+        "官方接入文档联动",
+        "结合实时 API 数据同步检索 Stripe 官方开发文档与最佳实践。"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "官方远程 MCP 不单独收费，通过 OAuth 或 Agent 受限 Key 接入；实际收款交易按 Stripe 标准费率计费。",
+      "https://stripe.com/pricing"
+    ]
+  },
+  "PayPal": {
+    "slug": "paypal",
+    "mode": "平台配置",
+    "req": "PayPal 开发者应用 Client ID / Secret 及 Node.js 环境",
+    "steps": [
+      "在 PayPal Developer Portal 创建 Sandbox 沙盒测试应用并记录 Client ID 与 Secret。",
+      "按 github.com/paypal/agent-toolkit 文档安装官方 Agent Toolkit / MCP 包并配置认证参数。",
+      "先在 Sandbox 沙盒环境测试查询订单与创建测试发票，切忌直接在生产环境跳过人工确认。"
+    ],
+    "prompt": "在 PayPal 沙盒环境查询最近生成的发票列表，并总结未支付账单的状态。",
+    "code": "",
+    "link": "",
+    "question": "PayPal 工具包主要包含哪些能力？",
+    "answer": "PayPal 官方 Agent Toolkit 面向 AI 工作流开放了订单管理、发票创建与查询、产品与订阅管理以及交易报表等能力，可接入支持 MCP 或函数调用的客户端。",
+    "uses": [
+      [
+        "订单与发票自动化",
+        "在客服或财务助手中查询交易状态、生成与核对跨境发票数据。"
+      ],
+      [
+        "沙盒联调集成",
+        "配合代码助手在沙盒环境验证 PayPal 结账与订阅 API 调用逻辑。"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "开源 Agent Toolkit 与 MCP 接入本身免费，实际收付款与商户交易按 PayPal 商户费率结算。",
+      "https://www.paypal.com/us/business/paypal-business-fees"
+    ]
+  },
+  "GitHub": {
+    "slug": "github",
+    "mode": "远程 MCP",
+    "req": "GitHub 账号（OAuth 或 Personal Access Token）",
+    "steps": [
+      "客户端支持远程 OAuth 时，直接添加 GitHub 官方托管端点 https://api.githubcopilot.com/mcp/。",
+      "若需连接私有自建实例或离线使用，可按官方仓库文档改用 Docker 容器并配置 GITHUB_PERSONAL_ACCESS_TOKEN。",
+      "首次测试建议仅开放公开仓库读取与 Actions 日志查询，谨慎授权批量写操作。"
+    ],
+    "prompt": "查看这个仓库最近一次失败的 GitHub Actions 运行日志，定位具体报错文件和行号。",
+    "code": "@https://api.githubcopilot.com/mcp/",
+    "link": "",
+    "question": "没有本地 Docker 时能用 GitHub 官方 MCP 吗？",
+    "answer": "可以，VS Code、Cursor、Claude Code 等支持远程 MCP 与 OAuth 的客户端直接接入 https://api.githubcopilot.com/mcp/ 即可，无需在本地拉取镜像或手动生成 PAT。",
+    "uses": [
+      [
+        "代码库与 PR 审查",
+        "检索跨仓库代码、读取 Diff、整理 Pull Request 评审意见与 Issue 上下文。"
+      ],
+      [
+        "CI/CD 与安全巡检",
+        "拉取失败的 GitHub Actions 日志、检查 Dependabot 与代码安全告警。"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "GitHub 官方 MCP 服务开源免费，支持 OAuth 远程接入或本地 Docker 运行，受 GitHub API 速率与账号权限约束。",
+      "https://github.com/pricing"
+    ]
+  },
+  "Context7": {
+    "slug": "context7",
+    "mode": "远程 MCP",
+    "req": "支持 MCP 的客户端（可选 Upstash API Key）",
+    "steps": [
+      "在客户端中添加 Context7 官方远程端点，或执行 npx ctx7 setup 自动配置。",
+      "如有更高并发请求需求，可在 context7.com 登录并申请免费 API Key 放进请求头。",
+      "在编程提问末尾附带 use context7 或直接指定库名，触发最新文档注入。"
+    ],
+    "prompt": "帮我用最新的 Next.js App Router 写法实现中间件鉴权，请用 context7 查一下官方最新 API。",
+    "code": "@https://mcp.context7.com/mcp",
+    "link": "context7.com",
+    "question": "为什么已经配好却有时候没拉到文档？",
+    "answer": "部分助手在不确定依赖版本时不会主动联网查库；明确指明框架名称和版本号，或在提示词里注明 use context7，可显著提高工具触发率。",
+    "uses": [
+      [
+        "注入最新框架文档",
+        "把指定版本库的真实 API 签名与代码示例直接送进上下文，减少模型编造过期语法。"
+      ],
+      [
+        "替代手动翻官方文档",
+        "在写代码或重构升级依赖时实时核对迁移步骤与配置参数。"
+      ]
+    ],
+    "fee": [
+      "有免费额度",
+      "Upstash 官方提供免费公共调用与免费注册额度，高并发与团队配额需付费方案。",
+      "https://context7.com"
+    ]
+  },
+  "Chrome DevTools": {
+    "slug": "chrome-devtools",
+    "mode": "本地 MCP / CLI",
+    "req": "Node.js 20+ 与本地已安装的 Chrome 浏览器",
+    "steps": [
+      "确保本机已安装 Node.js 与可用 Chrome 浏览器。",
+      "将下方 mcpServers 配置写入客户端并重启加载，CLI 模式也可通过 npm 全局或 npx 调用。",
+      "让助手打开指定本地调试页面（如 localhost），检查网络请求、Console 报错与性能 Trace。"
+    ],
+    "prompt": "打开我的前端预览页，检查有没有 Console 报错或失败请求，并截一张页面性能 Trace 摘要。",
+    "code": "!npx -y chrome-devtools-mcp@latest",
+    "link": "developer.chrome.com/docs/devtools/agents",
+    "question": "和 Playwright MCP 的定位有什么区别？",
+    "answer": "Chrome DevTools MCP 更偏重真实 Chrome DevTools 调试能力（性能火焰图、网络请求明细、SourceMap 堆栈和实时 DOM/CSS 诊断）；同时还提供配套 CLI 与 Skills，适合前端排错与性能优化。",
+    "uses": [
+      [
+        "前端性能与链路排错",
+        "直接录制 Chrome Performance Trace、拦截网络状态码并获取还原后的报错堆栈。"
+      ],
+      [
+        "带视觉验证的开发闭环",
+        "让编程助手改完页面后自动打开浏览器点击交互、截图对比与回归自查。"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "Google Chrome DevTools 官方开源项目，本地免费运行。",
+      "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+    ]
+  },
+  "Playwright": {
+    "slug": "playwright",
+    "mode": "本地 MCP",
+    "req": "Node.js 18+",
+    "steps": [
+      "将下方 mcpServers 配置添加到客户端。",
+      "首次运行 npx @playwright/mcp@latest 时按提示安装或复用浏览器内核。",
+      "给助手一个明确 URL 与操作目标，通过无障碍快照与结构化操作完成验证。"
+    ],
+    "prompt": "用 Playwright 打开示例页，测试登录表单的校验提示并验证提交按钮状态变化。",
+    "code": "!npx @playwright/mcp@latest",
+    "link": "",
+    "question": "为什么 Playwright MCP 强调使用无障碍树而不是纯截图？",
+    "answer": "通过结构化的 DOM 无障碍快照（Accessibility Tree）交互，速度更快、Token 消耗更低，而且不依赖多模态视觉识别即可精确点击按钮与填写表单。",
+    "uses": [
+      [
+        "端到端自动化验证",
+        "驱动真实浏览器完成登录、表单提交流程与多页面回归测试。"
+      ],
+      [
+        "无头网页交互采集",
+        "稳定读取单页应用（SPA）在前端执行 JavaScript 后的完整页面状态。"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "Microsoft 官方 Apache-2.0 开源项目，本地运行完全免费。",
+      "https://github.com/microsoft/playwright-mcp"
+    ]
+  },
+  "Anthropic Skills": {
+    "slug": "anthropic-skills",
+    "mode": "Skill 仓库",
+    "req": "支持 Agent Skills 规范（SKILL.md）的助手或 Claude Code",
+    "steps": [
+      "浏览 github.com/anthropics/skills 仓库，按需挑选需要的技能文件夹（含 SKILL.md 与配套脚本）。",
+      "在支持插件市场的客户端添加该仓库，或把对应技能目录复制到本地 .claude/skills/ 目录。",
+      "在会话中说明对应任务（如制作 PDF、PPT、品牌规范审校或前端测试），触发对应 Skill 工作流。"
+    ],
+    "prompt": "参考我已导入的 pdf / docx 相关 Skill 规范，把这份分析结论整理成结构清晰的汇报文档。",
+    "code": "npx skills add anthropics/skills",
+    "link": "",
+    "question": "这个仓库和 MCP Server 有什么不同？",
+    "answer": "Skills 是符合 agentskills.io 开放规范的指令包，每个技能目录里包含 SKILL.md 操作指南与必要脚本，按需动态注入到助手上下文中；可以和各类 MCP 工具搭配使用。",
+    "uses": [
+      [
+        "专业办公与文档生成",
+        "提供 DOCX、PDF、PPTX、XLSX 等高水准排版规范与转换工作流。"
+      ],
+      [
+        "开箱即用技能模板",
+        "作为官方参考实现，方便快速学习并定制符合自己团队规范的专属 Skill。"
+      ]
+    ]
+  },
+  "MCP 官方参考服务": {
+    "slug": "mcp-reference-servers",
+    "mode": "本地参考实现",
+    "req": "Node.js 或 Python（uvx），按具体参考服务包而定",
+    "steps": [
+      "打开 modelcontextprotocol/servers 仓库，查看 Everything、Fetch、Filesystem、Git、Memory、Sequential Thinking、Time 等官方参考实现。",
+      "根据你选中的子服务目录 README，选择 npx 或 uvx 启动命令并限制授权目录（例如 Filesystem 仅开放工作区路径）。",
+      "更多经过验证的第三方和云厂商官方服务，可前往仓库链接指向的 MCP Registry 官网检索。"
+    ],
+    "prompt": "帮我用 Filesystem 和 Git 参考服务只读分析当前项目最近 5 次提交改动的文件影响范围。",
+    "code": "",
+    "link": "registry.modelcontextprotocol.io",
+    "question": "这些参考服务适合直接上生产环境吗？",
+    "answer": "仓库 README 明确提醒参考实现主要用于演示协议能力与开发学习，部署时请务必严格限制 Filesystem 路径白名单和网络出口等安全边界。",
+    "uses": [
+      [
+        "基础本机能力补齐",
+        "快速获得受控本地文件读写、Git 历史查询、网页 Fetch 与结构化思考记忆等基础工具。"
+      ],
+      [
+        "协议开发学习参考",
+        "以 TypeScript / Python SDK 官方最佳实践快速搭建自己的自定义 MCP Server。"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "MCP 官方开源参考实现，本地部署免费使用。",
+      "https://github.com/modelcontextprotocol/servers"
+    ]
+  },
+  "Google MCP Toolbox": {
+    "slug": "google-mcp-toolbox",
+    "mode": "本地 MCP",
+    "req": "Node.js 或 Docker，以及目标数据库连接串配置",
+    "steps": [
+      "参考 mcp-toolbox.dev 文档准备 tools.yaml，在其中定义允许 AI 调用的数据源与只读参数化 SQL 工具。",
+      "本地启动 MCP Toolbox 服务（支持 npx @toolbox-sdk/server、二进制或 Docker 容器）。",
+      "将服务接入 IDE 或 Agent 后先做预定义只读查询，验证连接池与权限边界。"
+    ],
+    "prompt": "通过 Toolbox 已授权的只读查询工具，统计近 30 天各渠道订单汇总情况。",
+    "code": "!npx @toolbox-sdk/server --config tools.yaml",
+    "link": "mcp-toolbox.dev/documentation/introduction/",
+    "question": "直接让模型拼裸 SQL 和通过 MCP Toolbox 有什么区别？",
+    "answer": "MCP Toolbox 把数据库凭证隔离在服务端，并通过 tools.yaml 提前白名单化可执行的预编译参数 SQL 工具与连接池管理，大幅降低 AI 误删数据或 SQL 注入风险，现已支持 Postgres、MySQL、BigQuery、Cloud SQL 等十余种数据库。",
+    "uses": [
+      [
+        "安全受控查数",
+        "通过参数化工具定义暴露企业关系型或数仓查询能力，不向客户端明文泄露库表密码。"
+      ],
+      [
+        "统一多源数据库治理",
+        "一套开源框架即可同时接通本地 Postgres/MySQL 与 GCP BigQuery / Spanner 等托管库。"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "Google 开源项目免费部署，所连接云数据库的存储与查询费用由对应云服务产生。",
+      "https://github.com/googleapis/mcp-toolbox"
+    ]
+  },
+  "AWS MCP": {
+    "slug": "aws-mcp",
+    "mode": "远程 / 本地 MCP",
+    "req": "支持 MCP 的客户端（操作云资源需本机 AWS 凭证）",
+    "steps": [
+      "仅查官方最新 AWS 文档与架构建议时，可直接连接官方托管端点 https://knowledge-mcp.global.api.aws（免认证）。",
+      "若需管理 ECS、CDK、Lambda、Cost Explorer 等 AWS 云资源，在 awslabs/mcp 挑选对应子服务并通过 uvx 运行。",
+      "对本地凭证建议搭配只读 IAM Role 验证后再按需放开变更权限。"
+    ],
+    "prompt": "查一下 AWS Lambda 并发限额与冷启动优化的官方最新实践，并估算我的无服务器架构方向。",
+    "code": "@https://knowledge-mcp.global.api.aws",
+    "link": "awslabs.github.io/mcp/",
+    "question": "AWS 官方有哪些不需要配置 AK/SK 就能直接用的 MCP？",
+    "answer": "awslabs 托管了无需 AWS 账号凭证的 AWS Knowledge 远程 MCP（knowledge-mcp.global.api.aws），可即时检索全量 AWS 官方最新文档、可用区信息与最佳实践；此外也可在本地免 AK 运行 AWS Documentation MCP。",
+    "uses": [
+      [
+        "实时检索 AWS 官方文档",
+        "直接查证最新发布的产品特性、区域支持与架构指南，避免过时教程。"
+      ],
+      [
+        "云上架构与成本排错",
+        "配合本地只读 IAM 凭证辅助分析 CDK 模板、CloudWatch 日志与账单成本分布。"
+      ]
+    ],
+    "fee": [
+      "视云服务而定",
+      "开源 MCP 服务与 AWS Knowledge 远程文档服务免费接入，调用真实 AWS 云资源按云账单计费。",
+      "https://aws.amazon.com/pricing/"
+    ]
+  },
+  "Cloudflare": {
+    "slug": "cloudflare",
+    "mode": "远程 MCP",
+    "req": "Cloudflare 账号与 OAuth 授权",
+    "steps": [
+      "在客户端中添加 Cloudflare 最新统一远程服务地址 https://mcp.cloudflare.com/mcp。",
+      "按照浏览器 OAuth 引导登录并选择需要授权的 Cloudflare 账户与作用域权限。",
+      "若仅查官方文档可单独连接只读文档服务器（https://docs.mcp.cloudflare.com/mcp），避免误改生产配置。"
+    ],
+    "prompt": "列出我账号下的 Cloudflare Workers 和 DNS 记录概览，检查是否存在闲置旧记录。",
+    "code": "@https://mcp.cloudflare.com/mcp",
+    "link": "",
+    "question": "旧文章里的 /sse 链接报错 410 Gone 怎么办？",
+    "answer": "Cloudflare 已全面下线早期基于 /sse 的多服务器端点，请统一改用新版 Streamable HTTP 地址 https://mcp.cloudflare.com/mcp（代码模式直通 Cloudflare 全套 API）。",
+    "uses": [
+      [
+        "Workers / DNS / 存储运维",
+        "查询和排查 Workers 脚本、DNS 解析、R2 存储桶、KV 与 D1 数据库状态。"
+      ],
+      [
+        "官方文档与日志排查",
+        "结合边缘日志和文档问答迅速定位路由转发、缓存命中或配置错误。"
+      ]
+    ],
+    "fee": [
+      "视云服务而定",
+      "官方远程 MCP 免费通过 OAuth 接入，所操作的 Workers / R2 / D1 等资源按 Cloudflare 账号套餐计费。",
+      "https://www.cloudflare.com/plans/"
+    ]
+  },
+  "Hugging Face": {
+    "slug": "huggingface",
+    "mode": "远程 MCP",
+    "req": "Hugging Face 账号（OAuth 或 HF Token）",
+    "steps": [
+      "在客户端添加官方远程地址 https://huggingface.co/mcp，并按提示完成 Hugging Face OAuth 授权。",
+      "进入 huggingface.co/mcp 设置页面，可按需要精简开启的模型检索、论文搜索或 Spaces 工具列表。",
+      "首次可先检索热门开源权重与最新 Arxiv Daily Papers，再决定是否联动社区推理 Spaces。"
+    ],
+    "prompt": "检索 Hugging Face 上近期热门的开源代码大模型和配套量化权重，比较许可协议与参数规模。",
+    "code": "@https://huggingface.co/mcp",
+    "link": "huggingface.co/mcp",
+    "question": "开启太多 Hugging Face MCP 工具会影响上下文吗？",
+    "answer": "会，你可以在 huggingface.co/mcp 账号设置页勾选精简暴露给客户端的工具集（也可在本地 npx @llmindset/hf-mcp-server 跑 stdio 模式）。",
+    "uses": [
+      [
+        "模型、数据集与论文检索",
+        "快速按任务、开源协议、下载量查找最新模型仓库、数据集与 Daily Papers。"
+      ],
+      [
+        "调用社区 Spaces 工具",
+        "经由账号配置直接调用已授权的 Gradio / ZeroGPU 社区推理应用。"
+      ]
+    ],
+    "fee": [
+      "有免费额度",
+      "公开模型与数据集检索可免费使用，部分推理与 Pro 能力取决于 Hugging Face 账户等级。",
+      "https://huggingface.co/pricing"
+    ]
+  },
+  "Grafana": {
+    "slug": "grafana",
+    "mode": "本地 MCP",
+    "req": "Python（uvx）与 Grafana Service Account Token",
+    "steps": [
+      "在 Grafana 控制台创建一个权限最小化（如仅 Viewer 只读权限）的 Service Account 与 Token。",
+      "配置下方 mcpServers 启动命令，把 GRAFANA_URL 和 GRAFANA_SERVICE_ACCOUNT_TOKEN 替换为真实环境值。",
+      "先查一次数据源列表或仪表盘摘要，再用于 Prometheus PromQL 与 Loki 日志排障。"
+    ],
+    "prompt": "查看线上核心服务最近 1 小时的 Grafana 告警状态，并用 PromQL 核对错误率与 P99 延迟趋势。",
+    "code": "!uvx mcp-grafana",
+    "link": "",
+    "question": "支持自建开源版 Grafana 还是仅支持 Grafana Cloud？",
+    "answer": "两者均支持；无论是自建开源 Grafana 实例还是 Grafana Cloud，只要通过 GRAFANA_URL 指向访问地址并提供具备相应权限的 Service Account Token 即可接入。",
+    "uses": [
+      [
+        "指标与日志联合排障",
+        "自动构造 PromQL / LogQL 查询 Prometheus 指标与 Loki 日志定位线上异常。"
+      ],
+      [
+        "告警与值班上下文汇总",
+        "一键拉取活跃告警规则、静默策略、仪表盘面板和 Incident 时间线。"
+      ]
+    ],
+    "fee": [
+      "视云服务而定",
+      "mcp-grafana 为 Apache-2.0 开源组件免费使用，若连接 Grafana Cloud 按云实例套餐计费。",
+      "https://grafana.com/pricing/"
+    ]
+  },
+  "Supabase": {
+    "slug": "supabase",
+    "mode": "远程 MCP",
+    "req": "Supabase 账号与项目权限授权",
+    "steps": [
+      "在客户端添加 Supabase 官方托管 MCP 端点（如用于只读环境或特定项目，建议在 URL 中加 ?project_ref=...&read_only=true）。",
+      "打开授权页登录 Supabase 并选择允许接入的组织与项目。",
+      "优先在测试分支或开发项目验证建表、查询日志与 Edge Functions 部署。"
+    ],
+    "prompt": "查看我当前 Supabase 项目的表结构和 RLS 安全策略，检查是否有未开启 RLS 的公开表。",
+    "code": "@https://mcp.supabase.com/mcp",
+    "link": "supabase.com/mcp",
+    "question": "如何防止 AI 在生产库执行破坏性 SQL？",
+    "answer": "官方远程端点原生支持 URL 参数隔离（如附加 ?read_only=true 开启只读模式，或用 ?project_ref=xxx 锁定单个开发项目），强烈建议不要直接绑定核心生产库写入。",
+    "uses": [
+      [
+        "库表迁移与 RLS 审查",
+        "检查 Schema、生成 SQL Migration 迁移脚本并审计行级权限策略（RLS）。"
+      ],
+      [
+        "Edge Functions 与日志",
+        "拉取服务端接口、Auth、Postgres 运行日志与自动生成 TypeScript 类型定义。"
+      ]
+    ],
+    "fee": [
+      "有免费额度",
+      "官方远程 MCP 随 Supabase 账号免费接入，项目数据库与存储配额按 Supabase 套餐计费（含 Free 档）。",
+      "https://supabase.com/pricing"
+    ]
+  },
+  "Vercel": {
+    "slug": "vercel",
+    "mode": "远程 MCP",
+    "req": "Vercel 账号与 OAuth 授权",
+    "steps": [
+      "按提示向客户端添加 Vercel 官方托管地址 https://mcp.vercel.com（或在终端运行 vercel mcp 一键安装）。",
+      "通过浏览器 OAuth 登录 Vercel 并确认授权的项目作用域（生产项目建议开启工具确认）。",
+      "尝试让助手排查最近一次构建失败日志或检索最新 Vercel 平台配置文档。"
+    ],
+    "prompt": "读取我 Vercel 上最新一次构建失败的部署日志，帮我定位 Next.js 编译错误原因。",
+    "code": "@https://mcp.vercel.com",
+    "link": "",
+    "question": "能让 Vercel MCP 只专注当前正在开发的项目吗？",
+    "answer": "可以，可使用带项目参数的端点格式（如 https://mcp.vercel.com/<teamSlug>/<projectSlug>）或运行 vercel mcp --project，避免助手在多项目间误查。",
+    "uses": [
+      [
+        "部署日志与构建排错",
+        "直接读取 Preview/Production 构建输出、运行时报错与域名配置。"
+      ],
+      [
+        "框架与平台文档检索",
+        "实时核对 Next.js、Edge Middleware、Fluid Compute 等最新 Vercel 文档规范。"
+      ]
+    ],
+    "fee": [
+      "有免费额度",
+      "官方远程 MCP 通过 OAuth 免费接入，项目构建与托管额度按 Vercel 套餐（含 Hobby 免费版）计算。",
+      "https://vercel.com/pricing"
+    ]
+  },
+  "Sentry": {
+    "slug": "sentry",
+    "mode": "远程 MCP",
+    "req": "Sentry 账号（OAuth 授权或只读 Token）",
+    "steps": [
+      "在支持远程 MCP 的客户端配置 https://mcp.sentry.dev/mcp（也可用 npx @sentry/mcp-server 本地接入）。",
+      "在浏览器完成 OAuth 授权并选择要读取异常数据的 Sentry Organization。",
+      "贴入报错 Issue 链接或让助手查询最近 24 小时高频错误堆栈。"
+    ],
+    "prompt": "拉取生产环境最近 24 小时新增的用户影响面最大的 Sentry Issue 堆栈，并给出修复思路。",
+    "code": "@https://mcp.sentry.dev/mcp",
+    "link": "mcp.sentry.dev",
+    "question": "是否支持连接自托管私有部署版 Sentry？",
+    "answer": "支持；官方托管的 https://mcp.sentry.dev/mcp 仅用于 Sentry SaaS，若使用自建版（Self-Hosted Sentry），可改用本地 npm 包 npx @sentry/mcp-server 并传入私有域名与 Access Token。",
+    "uses": [
+      [
+        "异常堆栈直达排错",
+        "读取报错事件详情、环境 Tag 与面包屑上下文，直接在 IDE 中定位问题代码。"
+      ],
+      [
+        "联动 Seer 智能归因",
+        "读取 Sentry 自动根因分析结果与性能慢事务链路数据辅助优化。"
+      ]
+    ],
+    "fee": [
+      "有免费额度",
+      "官方托管 MCP 免费随 Sentry 账号接入，错误与链路事件上报配额按 Sentry 套餐计费（含免费开发者档）。",
+      "https://sentry.io/pricing/"
+    ]
+  },
+  "MongoDB": {
+    "slug": "mongodb",
+    "mode": "本地 MCP",
+    "req": "Node.js 20+、MongoDB 连接字符串或 Atlas API 凭证",
+    "steps": [
+      "准备测试库的只读连接串（或 Atlas Service Account 密钥）。",
+      "将下方带 --readOnly 安全开关的 mcpServers 配置复制到客户端并填入 MDB_MCP_CONNECTION_STRING。",
+      "重启客户端后，先通过 list-databases 与 collection-schema 查看集合字段与索引。"
+    ],
+    "prompt": "查看这个 MongoDB 库里订单集合的索引设计，帮我分析一条按时间与用户 ID 筛选的慢聚合管道。",
+    "code": "!npx -y mongodb-mcp-server@latest --readOnly",
+    "link": "",
+    "question": "为什么要默认带上 --readOnly 启动参数？",
+    "answer": "MongoDB 官方 MCP 在有写权限时支持插入、修改甚至删集合操作；日常数据分析与排查索引问题建议默认加上 --readOnly，只开放查询与聚合统计能力。",
+    "uses": [
+      [
+        "只读集合结构与聚合分析",
+        "自动采样推导文档结构（Schema）、验证索引命中率并辅助调优聚合管道。"
+      ],
+      [
+        "Atlas 云集群统一管理",
+        "配置 Atlas Service Account 后还可按需查询云上集群列表、监控状态与安全配置。"
+      ]
+    ],
+    "fee": [
+      "视云服务而定",
+      "官方开源 MCP 免费部署，MongoDB Atlas 集群按实例规格计费（含免费共享集群）。",
+      "https://www.mongodb.com/pricing"
+    ]
+  },
+  "Neon": {
+    "slug": "neon",
+    "mode": "远程 MCP",
+    "req": "Neon Serverless Postgres 账号与 OAuth 授权",
+    "steps": [
+      "在客户端中添加官方远程服务地址 https://mcp.neon.tech/mcp。",
+      "在浏览器 OAuth 弹窗登录 Neon 账号并授予访问相应项目与分支的权限。",
+      "先列出当前项目与 Branch 分支状态，涉及 DDL 迁移可先创建临时隔离分支测试后再合入主干。"
+    ],
+    "prompt": "为我的 Neon 项目新建一个临时开发分支，验证完这个用户表索引迁移 SQL 后告诉我效果。",
+    "code": "@https://mcp.neon.tech/mcp",
+    "link": "",
+    "question": "Neon 的分支（Branch）能力在 AI 辅助改库时有什么好处？",
+    "answer": "Neon MCP 支持先毫秒级克隆一个独立 Postgres 分支再跑 Schema 迁移和验证，确认没问题后再由人工决定合并，比直接在主库跑测试安全得多。",
+    "uses": [
+      [
+        "分支隔离式 Schema 迁移",
+        "利用 Neon 无服务器分支先试跑并验证索引优化与建表变更。"
+      ],
+      [
+        "只读排查慢查询与索引",
+        "直连 Postgres 分支执行 EXPLAIN 分析与查询数据分布情况。"
+      ]
+    ],
+    "fee": [
+      "有免费额度",
+      "官方远程 MCP 免费通过 OAuth 接入，数据库计算与存储按 Neon 套餐计费（含免费额度）。",
+      "https://neon.tech/pricing"
+    ]
   }
 }

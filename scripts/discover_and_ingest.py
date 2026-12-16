@@ -148,51 +148,117 @@ def _build_org_query_batches(orgs: list[str], max_prefix_len: int = 185) -> list
     return batches
 
 
-def discover_candidates(
+def _fetch_json_url(url: str, timeout: int = 15) -> Any:
+    if not lib.is_safe_public_url(url):
+        raise ValueError(f'Unsafe URL: {url}')
+    req = urllib.request.Request(
+        url,
+        headers={
+            'User-Agent': USER_AGENT,
+            'Accept': 'application/json',
+        },
+        method='GET',
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read(2_000_000).decode('utf8'))
+
+
+def _parse_github_owner_repo(url: str) -> tuple[str, str] | None:
+    m = re.match(r'^https?://(?:www\.)?github\.com/([^/\s]+)/([^/\s?#]+)', (url or '').strip(), re.I)
+    if not m:
+        return None
+    owner = m.group(1).strip()
+    repo = re.sub(r'\.git$', '', m.group(2).strip(), flags=re.I)
+    if not owner or not repo:
+        return None
+    return owner, repo
+
+
+def _should_skip_repo(
+    full_name: str,
+    name: str,
+    urls_to_check: list[str],
+    existing_keys: set[str],
+    ignore_repos: set[str],
+    rejected_cache: dict[str, dict[str, str]],
+    ignore_res: list[re.Pattern[str]],
+) -> bool:
+    key = (full_name or '').strip().lower()
+    if key and (key in ignore_repos or key in rejected_cache):
+        return True
+    for u in urls_to_check:
+        if u and lib.normalize_url_key(u) in existing_keys:
+            return True
+    if name and any(rx.search(name) for rx in ignore_res):
+        return True
+    return False
+
+
+def _repo_to_candidate(repo: dict[str, Any], source: str) -> dict[str, Any]:
+    full_name = str(repo.get('full_name') or '')
+    owner, repo_name = full_name.split('/', 1)
+    desc = str(repo.get('description') or '')
+    topics = [str(t).lower() for t in (repo.get('topics') or [])]
+    name_signal = 1 if any(tok in repo_name.lower() or tok in topics for tok in ('mcp', 'skill')) else 0
+    return {
+        'full_name': full_name,
+        'owner': owner,
+        'repo': repo_name,
+        'url': str(repo.get('html_url') or ''),
+        'stars': int(repo.get('stargazers_count') or 0),
+        'pushed_at': str(repo.get('pushed_at') or ''),
+        'description': desc,
+        'topics': topics,
+        'homepage': str(repo.get('homepage') or ''),
+        'sources': [source],
+        'remotes': [],
+        'name_signal': name_signal,
+    }
+
+
+def _discover_org_candidates(
     config: dict[str, Any],
     existing_keys: set[str],
+    ignore_repos: set[str],
+    rejected_cache: dict[str, dict[str, str]],
+    ignore_res: list[re.Pattern[str]],
     token: str,
-    max_candidates: int,
 ) -> tuple[list[dict[str, Any]], list[str]]:
-    ignore_res = [re.compile(p, re.I) for p in config.get('ignore_repo_patterns', [])]
     min_stars = int(config.get('min_stars', 5))
     batches = _build_org_query_batches(config.get('official_orgs', []))
-
-    seen_full_names: set[str] = set()
+    seen: set[str] = set()
     candidates: list[dict[str, Any]] = []
     warnings: list[str] = []
 
     for idx, query in enumerate(batches):
         if idx > 0:
-            time.sleep(1.3 if token else 2.5)
+            time.sleep(1.5 if token else 2.5)
         encoded = urllib.parse.urlencode({'q': query, 'sort': 'updated', 'order': 'desc', 'per_page': 25})
         try:
             data = _github_get(f'/search/repositories?{encoded}', token)
         except urllib.error.HTTPError as exc:
-            warnings.append(f'GitHub Search batch {idx + 1} HTTP {exc.code}')
+            warnings.append(f'GitHub Orgs batch {idx + 1} HTTP {exc.code}')
             if exc.code in (403, 429):
                 break
             continue
         except Exception as exc:
-            warnings.append(f'GitHub Search batch {idx + 1} error: {exc}')
+            warnings.append(f'GitHub Orgs batch {idx + 1} error: {exc}')
             continue
 
         for repo in data.get('items', []):
             full_name = str(repo.get('full_name') or '')
             name = str(repo.get('name') or '')
             html_url = str(repo.get('html_url') or '')
-            if not full_name or full_name.lower() in seen_full_names:
+            homepage = str(repo.get('homepage') or '')
+            if not full_name or '/' not in full_name or full_name.lower() in seen:
                 continue
-            seen_full_names.add(full_name.lower())
-
+            seen.add(full_name.lower())
             if repo.get('fork') or repo.get('archived'):
                 continue
             stars = int(repo.get('stargazers_count') or 0)
             if stars < min_stars:
                 continue
-            if lib.normalize_url_key(html_url) in existing_keys:
-                continue
-            if any(rx.search(name) for rx in ignore_res):
+            if _should_skip_repo(full_name, name, [html_url], existing_keys, ignore_repos, rejected_cache, ignore_res):
                 continue
 
             desc = str(repo.get('description') or '')
@@ -200,27 +266,276 @@ def discover_candidates(
             signal_text = ' '.join([name.lower(), desc.lower(), ' '.join(topics)])
             if not any(tok in signal_text for tok in ('mcp', 'skill', 'model-context-protocol', 'agent')):
                 continue
+            c = _repo_to_candidate(repo, 'official_org')
+            c['homepage'] = homepage
+            candidates.append(c)
 
-            name_signal = 1 if any(tok in name.lower() or tok in topics for tok in ('mcp', 'skill')) else 0
-            candidates.append({
+    return candidates, warnings
+
+
+def discover_radar_candidates(
+    config: dict[str, Any],
+    existing_keys: set[str],
+    ignore_repos: set[str],
+    rejected_cache: dict[str, dict[str, str]],
+    ignore_res: list[re.Pattern[str]],
+    token: str,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    radar_queries = [str(q).strip() for q in config.get('radar_queries', []) if str(q).strip()]
+    min_stars = int(config.get('min_stars', 5))
+    seen: set[str] = set()
+    candidates: list[dict[str, Any]] = []
+    warnings: list[str] = []
+
+    for idx, query in enumerate(radar_queries):
+        time.sleep(1.5 if token else 2.5)
+        encoded = urllib.parse.urlencode({'q': query, 'sort': 'updated', 'order': 'desc', 'per_page': 25})
+        try:
+            data = _github_get(f'/search/repositories?{encoded}', token)
+        except urllib.error.HTTPError as exc:
+            warnings.append(f'GitHub Radar query {idx + 1} HTTP {exc.code}')
+            if exc.code in (403, 429):
+                break
+            continue
+        except Exception as exc:
+            warnings.append(f'GitHub Radar query {idx + 1} error: {exc}')
+            continue
+
+        for repo in data.get('items', []):
+            full_name = str(repo.get('full_name') or '')
+            name = str(repo.get('name') or '')
+            html_url = str(repo.get('html_url') or '')
+            if not full_name or '/' not in full_name or full_name.lower() in seen:
+                continue
+            seen.add(full_name.lower())
+            if repo.get('fork') or repo.get('archived'):
+                continue
+            stars = int(repo.get('stargazers_count') or 0)
+            if stars < min_stars:
+                continue
+            if _should_skip_repo(full_name, name, [html_url], existing_keys, ignore_repos, rejected_cache, ignore_res):
+                continue
+
+            desc = str(repo.get('description') or '')
+            topics = [str(t).lower() for t in (repo.get('topics') or [])]
+            signal_text = ' '.join([name.lower(), desc.lower(), ' '.join(topics)])
+            if not any(tok in signal_text for tok in ('mcp', 'skill', 'model-context-protocol', 'agent')):
+                continue
+            candidates.append(_repo_to_candidate(repo, 'github_radar'))
+
+    return candidates, warnings
+
+
+def _is_official_registry_vendor(server_name: str, github_owner: str, official_orgs_lower: set[str]) -> bool:
+    if github_owner and github_owner.lower() in official_orgs_lower:
+        return True
+    ns = (server_name or '').split('/', 1)[0].strip().lower()
+    if not ns or '.' not in ns:
+        return False
+    if ns.startswith('io.github.'):
+        gh_ns = ns[len('io.github.'):]
+        return gh_ns in official_orgs_lower
+    if ns.startswith(('io.gitlab.', 'localhost.', 'local.')):
+        return False
+    return ns.startswith(('com.', 'ai.', 'io.', 'dev.', 'org.', 'cloud.', 'app.'))
+
+
+def discover_registry_candidates(
+    config: dict[str, Any],
+    existing_keys: set[str],
+    ignore_repos: set[str],
+    rejected_cache: dict[str, dict[str, str]],
+    ignore_res: list[re.Pattern[str]],
+    token: str,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    reg_cfg = config.get('mcp_registry') or {}
+    base_url = str(reg_cfg.get('url') or '').strip()
+    if not base_url:
+        return [], []
+
+    lookback_days = int(reg_cfg.get('lookback_days', 14))
+    max_pages = int(reg_cfg.get('max_pages', 2))
+    limit_per_page = int(reg_cfg.get('limit_per_page', 100))
+    min_stars = int(config.get('min_stars', 5))
+    official_orgs_lower = {str(o).strip().lower() for o in config.get('official_orgs', []) if str(o).strip()}
+    cutoff = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=lookback_days)
+
+    warnings: list[str] = []
+    pre_candidates: list[dict[str, Any]] = []
+    seen_keys: set[str] = set()
+    cursor = ''
+
+    for page in range(max_pages):
+        if page > 0:
+            time.sleep(0.4)
+        params = {'limit': str(limit_per_page)}
+        if cursor:
+            params['cursor'] = cursor
+        page_url = f"{base_url}?{urllib.parse.urlencode(params)}"
+        try:
+            payload = _fetch_json_url(page_url, timeout=15)
+        except Exception as exc:
+            warnings.append(f'MCP Registry page {page + 1} unavailable: {exc}')
+            break
+
+        items = payload.get('servers') or []
+        for entry in items:
+            server = entry.get('server') or {}
+            meta = (entry.get('_meta') or {}).get('io.modelcontextprotocol.registry/official') or {}
+            if meta.get('status') != 'active' or meta.get('isLatest') is False:
+                continue
+
+            updated_at = str(meta.get('updatedAt') or '').strip()
+            if updated_at:
+                try:
+                    dt = datetime.datetime.fromisoformat(updated_at.replace('Z', '+00:00'))
+                    if dt < cutoff:
+                        continue
+                except ValueError:
+                    pass
+
+            server_name = str(server.get('name') or '').strip()
+            title = str(server.get('title') or '').strip()
+            desc = str(server.get('description') or '').strip()
+            website_url = str(server.get('websiteUrl') or '').strip()
+            repo_url = str((server.get('repository') or {}).get('url') or '').strip()
+            remotes = [
+                {'type': str(r.get('type') or ''), 'url': str(r.get('url') or '')}
+                for r in (server.get('remotes') or [])
+                if isinstance(r, dict) and r.get('url')
+            ]
+
+            gh_pair = _parse_github_owner_repo(repo_url)
+            gh_owner = gh_pair[0] if gh_pair else ''
+            gh_repo = gh_pair[1] if gh_pair else ''
+            if not _is_official_registry_vendor(server_name, gh_owner, official_orgs_lower):
+                continue
+
+            full_name = f'{gh_owner}/{gh_repo}' if gh_pair else server_name
+            primary_url = f'https://github.com/{full_name}' if gh_pair else (website_url or (remotes[0]['url'] if remotes else ''))
+            if not primary_url or not lib.is_safe_public_url(primary_url):
+                continue
+
+            check_urls = [primary_url, website_url, repo_url] + [r['url'] for r in remotes]
+            if _should_skip_repo(full_name, gh_repo or server_name, check_urls, existing_keys, ignore_repos, rejected_cache, ignore_res):
+                continue
+
+            dedup_key = full_name.lower()
+            if dedup_key in seen_keys:
+                continue
+            seen_keys.add(dedup_key)
+
+            pre_candidates.append({
                 'full_name': full_name,
-                'owner': full_name.split('/')[0],
-                'repo': full_name.split('/')[1],
-                'url': html_url,
-                'stars': stars,
-                'pushed_at': str(repo.get('pushed_at') or ''),
-                'description': desc,
-                'topics': topics,
-                'homepage': str(repo.get('homepage') or ''),
-                '_score': (name_signal, stars, str(repo.get('pushed_at') or '')),
+                'owner': gh_owner,
+                'repo': gh_repo or (title or server_name),
+                'url': primary_url,
+                'stars': 0,
+                'pushed_at': updated_at,
+                'description': desc or title,
+                'topics': ['mcp', 'mcp-registry'],
+                'homepage': website_url,
+                'sources': ['mcp_registry'],
+                'remotes': remotes,
+                'name_signal': 1,
+                '_is_github': bool(gh_pair),
+                '_server_name': server_name,
             })
+
+        cursor = str((payload.get('metadata') or {}).get('nextCursor') or '').strip()
+        if not cursor:
+            break
+
+    enriched: list[dict[str, Any]] = []
+    for item in pre_candidates[:15]:
+        if item.pop('_is_github', False):
+            try:
+                meta = _github_get(f"/repos/{item['owner']}/{item['repo']}", token)
+            except Exception as exc:
+                warnings.append(f"Registry GitHub lookup failed for {item['full_name']}: {exc}")
+                continue
+            if meta.get('fork') or meta.get('archived'):
+                continue
+            stars = int(meta.get('stargazers_count') or 0)
+            if stars < min_stars:
+                continue
+            item['stars'] = stars
+            item['pushed_at'] = str(meta.get('pushed_at') or item['pushed_at'])
+            item['description'] = str(meta.get('description') or item['description'])
+            item['topics'] = [str(t).lower() for t in (meta.get('topics') or item['topics'])]
+            if not item['homepage']:
+                item['homepage'] = str(meta.get('homepage') or '')
+            enriched.append(item)
+        elif item['remotes']:
+            enriched.append(item)
+
+    return enriched, warnings
+
+
+def discover_candidates(
+    config: dict[str, Any],
+    existing_keys: set[str],
+    token: str,
+    max_candidates: int,
+    rejected_cache: dict[str, dict[str, str]] | None = None,
+) -> tuple[list[dict[str, Any]], list[str], dict[str, int]]:
+    ignore_res = [re.compile(p, re.I) for p in config.get('ignore_repo_patterns', [])]
+    ignore_repos = {str(r).strip().lower() for r in config.get('ignore_repos', []) if str(r).strip()}
+    if rejected_cache is None:
+        ttl_days = int(config.get('rejected_ttl_days', 90))
+        rejected_cache = lib.load_rejected_cache(lib.REJECTED_PATH, ttl_days=ttl_days)
+
+    org_cands, org_warns = _discover_org_candidates(config, existing_keys, ignore_repos, rejected_cache, ignore_res, token)
+    radar_cands, radar_warns = discover_radar_candidates(config, existing_keys, ignore_repos, rejected_cache, ignore_res, token)
+    reg_cands, reg_warns = discover_registry_candidates(config, existing_keys, ignore_repos, rejected_cache, ignore_res, token)
+
+    warnings = org_warns + radar_warns + reg_warns
+    merged_map: dict[str, dict[str, Any]] = {}
+
+    for item in org_cands + reg_cands + radar_cands:
+        key = (item.get('full_name') or lib.normalize_url_key(item.get('url', ''))).lower()
+        if not key:
+            continue
+        if key not in merged_map:
+            merged_map[key] = item
+        else:
+            existing_item = merged_map[key]
+            for src in item.get('sources', []):
+                if src not in existing_item['sources']:
+                    existing_item['sources'].append(src)
+            if item.get('remotes') and not existing_item.get('remotes'):
+                existing_item['remotes'] = item['remotes']
+            if item.get('homepage') and not existing_item.get('homepage'):
+                existing_item['homepage'] = item['homepage']
+
+    candidates = list(merged_map.values())
+    for c in candidates:
+        srcs = set(c.get('sources') or [])
+        c['_score'] = (
+            1 if 'official_org' in srcs else 0,
+            1 if 'mcp_registry' in srcs else 0,
+            c.get('name_signal', 0),
+            c.get('stars', 0),
+            c.get('pushed_at', ''),
+        )
 
     candidates.sort(key=lambda c: c['_score'], reverse=True)
     selected = candidates[:max_candidates]
     for c in selected:
-        _, readme = _fetch_github_repo_and_readme(c['owner'], c['repo'], token)
-        c['doc_text'] = readme
-    return selected, warnings
+        if c.get('owner') and c.get('repo') and 'github.com/' in c.get('url', '').lower():
+            _, readme = _fetch_github_repo_and_readme(c['owner'], c['repo'], token)
+            c['doc_text'] = readme
+        else:
+            c['doc_text'] = _fetch_web_text(c.get('homepage') or c.get('url') or '')
+
+    stats = {
+        'official_org': len(org_cands),
+        'github_radar': len(radar_cands),
+        'mcp_registry': len(reg_cands),
+        'merged_total': len(candidates),
+        'rejected_cached': len(rejected_cache),
+    }
+    return selected, warnings, stats
 
 
 def parse_issue_form(body: str) -> dict[str, str]:
@@ -347,16 +662,16 @@ def extract_entry_with_llm(
 
     hints_block = json.dumps(user_hints or {}, ensure_ascii=False)
     system_prompt = (
-        '你是 ga.fyi（国内 MCP 与 Skill 精准导航）的技术编辑。'
+        '你是 ga.fyi（全球与国内官方 MCP 与 Skill 精准导航）的技术编辑。'
         '请根据我提供的【官方原始资料】，判断该项目是否适合收录，并严格输出一个 JSON 对象。\n'
         '严格规则：\n'
-        '1. 仅收录面向中文/国内生态的第一方官方 MCP Server、Skill 或 CLI 工具。合集列表(awesome-*)、纯教程/Demo、非官方封装一律设 eligible=false。\n'
+        '1. 收录全球及国内一线厂商或开源组织维护的第一方官方 MCP Server、Agent Skill 或官方 CLI 工具（所有面向用户的中文展示文案必须用简体中文编写）。个人非官方封装、合集列表(awesome-*)、纯教程/Demo/模板一律设 eligible=false。\n'
         '2. 所有内容必须基于提供的官方资料与说明，严禁编造不存在的远程 URL、CLI 命令或计费额度；未在资料中写明的接入命令用空字符串 "" 且 mode="待核实"，未写明收费标准用 "待确认"。\n'
         '3. 占位符只能使用 YOUR_API_KEY / YOUR_ACCESS_TOKEN / /path/to/output 等，绝不能填入任何真实密钥。\n'
         f'4. category 必须是以下 10 项之一：{json.dumps(config["categories"], ensure_ascii=False)}。\n'
         '5. tags 必须是 M / S / C 的组合（例如 "M", "MS", "MSC", "S"）。仅当 tags 包含 M 时才返回 fee 字段；非 MCP 服务不要返回 fee 字段。\n'
         f'6. fee 若存在，必须是长度 3 的数组：[分类, 一句话说明, 官方计费链接或""]，其中分类必须是：{json.dumps(config["fee_options"], ensure_ascii=False)}。\n'
-        '7. code 字段规范：若为远程 MCP HTTP/SSE 地址填 "@https://... (可选 Bearer 占位符)"；若为本地 stdio 命令填 "!npx -y ..."（空格分隔）；若为多行 shell 安装命令用 "~" 分隔换行；若为纯控制台/客户端配置填 ""。\n'
+        '7. code 字段规范：若为远程 MCP HTTP/SSE 地址填 "@https://... (可选 Bearer 占位符)"；仅当 tags 包含 M 且为单行本地 stdio MCP 启动命令时才用 "!" 开头（例如 "!npx -y @pkg/server"，绝不能含 "~"、"#"、换行或引号）；纯 Skill(S) / CLI(C) 安装命令、多行命令或带 "~"/"#" 注释的命令绝不能用 "!" 开头（直接写 shell 命令并用 "~" 分隔多行）；纯控制台/客户端配置填 ""。\n'
         '8. uses 必须是长度为 2 的二维数组，每项为 [4-8字短标题, 18-36字实用场景说明]；steps 必须是长度为 3 的字符串数组。\n'
         '9. path 是去掉 https:// 后的官方主页或仓库路径；link 是可选补充文档路径（不带 https://，没有则 ""）。\n'
         '10. brand 必须是 {"color": "#十六进制6位色", "label": "1到2个字符标识"}。\n'
@@ -402,15 +717,23 @@ def run_discover(args: argparse.Namespace, config: dict[str, Any], token: str) -
     existing_names = {item['name'] for _, items in sections for item in items}
     existing_slugs = {g['slug'] for g in guides.values()}
     existing_keys = lib.collect_existing_url_keys(sections, guides)
+    today_str = datetime.date.today().isoformat()
+    rejected_ttl = int(config.get('rejected_ttl_days', 90))
+    rejected_cache = lib.load_rejected_cache(lib.REJECTED_PATH, ttl_days=rejected_ttl)
+    rejected_dirty = False
 
-    candidates, warnings = discover_candidates(config, existing_keys, token, args.max_candidates)
+    candidates, warnings, stats = discover_candidates(
+        config, existing_keys, token, args.max_candidates, rejected_cache=rejected_cache
+    )
     repo_slug = os.environ.get('GITHUB_REPOSITORY', 'jian895/mcp')
+    reg_enabled = '已启用' if (config.get('mcp_registry') or {}).get('url') else '未启用'
 
     report_lines = [
         '### 官方新仓库发现与 AI 自动入库报告',
         '',
-        f'- 监控官方组织数：**{len(config.get("official_orgs", []))}**',
-        f'- 本次命中未收录候选仓库：**{len(candidates)}**',
+        f'- 监控官方组织数：**{len(config.get("official_orgs", []))}** · GitHub 雷达查询：**{len(config.get("radar_queries", []))}** · MCP Registry：**{reg_enabled}**',
+        f'- 三源命中（去重前）：官方组织 **{stats["official_org"]}** / GitHub 雷达 **{stats["github_radar"]}** / MCP Registry **{stats["mcp_registry"]}** → 合并未收录 **{stats["merged_total"]}**（已过滤拒绝缓存 {stats["rejected_cached"]} 项）',
+        f'- 本次抽取评估上限：**{len(candidates)}** 项',
     ]
     if warnings:
         report_lines.append(f'- API 告警：`{"; ".join(warnings)}`')
@@ -423,12 +746,15 @@ def run_discover(args: argparse.Namespace, config: dict[str, Any], token: str) -
 
     for cand in candidates:
         doc_text = cand.get('doc_text') or cand.get('description') or ''
+        remotes_block = json.dumps(cand.get('remotes') or [], ensure_ascii=False)
         ctx = (
             f"Repo: {cand['full_name']}\n"
+            f"DiscoverySources: {', '.join(cand.get('sources') or [])}\n"
             f"Stars: {cand['stars']}\n"
             f"Description: {cand['description']}\n"
             f"Topics: {', '.join(cand['topics'])}\n"
-            f"Homepage: {cand['homepage']}\n\n"
+            f"Homepage: {cand['homepage']}\n"
+            f"RegistryRemotes: {remotes_block}\n\n"
             f"{doc_text}"
         )
         raw_entry, backend, err = extract_entry_with_llm(
@@ -455,6 +781,10 @@ def run_discover(args: argparse.Namespace, config: dict[str, Any], token: str) -
         )
         if val_err or normalized is None:
             skipped_notes.append(f"- `{cand['full_name']}` (★{cand['stars']}) — 未收录：{val_err}")
+            if raw_entry.get('eligible') is False:
+                reason = str(raw_entry.get('reason') or val_err or 'ineligible')[:120]
+                rejected_cache[cand['full_name'].lower()] = {'date': today_str, 'reason': reason}
+                rejected_dirty = True
             continue
 
         accepted_entries.append({'entry': normalized, 'source': cand})
@@ -467,7 +797,6 @@ def run_discover(args: argparse.Namespace, config: dict[str, Any], token: str) -
     report_lines.append('')
 
     if accepted_entries:
-        today_str = datetime.date.today().isoformat()
         snapshot = {
             lib.CATALOG_PATH: lib.CATALOG_PATH.read_text(encoding='utf8'),
             lib.GUIDES_PATH: lib.GUIDES_PATH.read_text(encoding='utf8'),
@@ -519,6 +848,9 @@ def run_discover(args: argparse.Namespace, config: dict[str, Any], token: str) -
         if args.pr_body:
             args.pr_body.parent.mkdir(parents=True, exist_ok=True)
             args.pr_body.write_text('\n'.join(pr_lines) + '\n', encoding='utf8')
+
+    if rejected_dirty and not args.dry_run:
+        lib.save_rejected_cache(rejected_cache, lib.REJECTED_PATH)
 
     if candidates:
         report_lines.extend(['#### 本次候选仓库明细', ''])

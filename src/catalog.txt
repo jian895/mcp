@@ -25,6 +25,10 @@ QQ邮箱|S|检索邮件，整理收件箱与往来信息|mail|github.com/Tencent
 金数据|M|用自然语言创建与编辑表单、查询与管理收集数据|jinshuju 表单 问卷|open.jinshuju.net/mcp/
 问卷星|MSC|创建与管理在线问卷，导出并分析答卷数据|wjx wenjuanxing 问卷|github.com/wjxcom/wjx-ai-kit
 腾讯乐享|MS|检索企业知识库、读写文档与操作智能表格|lexiang tencent 知识库|github.com/tencent-lexiang/lexiang-mcp-skill
+Notion|M|检索与编辑工作区页面、数据库和项目文档|notion wiki docs|github.com/makenotion/notion-mcp-server
+Atlassian|M|连接 Jira、Confluence、Bitbucket 与 Loom 团队协作数据|jira confluence bitbucket rovo|github.com/atlassian/atlassian-mcp-server
+Linear|M|搜索、创建与更新研发 Issue、项目周期和评论|linear issue project|linear.app/docs/mcp
+Slack|M|检索频道消息、整理讨论内容并创建 Slack Canvas|slack message team|docs.slack.dev/ai/slack-mcp-server
 #笔记
 Get笔记|MS|记录想法，检索个人知识库|biji|www.biji.com/skill
 flomo|M|查找旧笔记，保存讨论结论|浮墨|help.flomoapp.com/advance/mcp
@@ -44,6 +48,10 @@ MinerU|MSC|高精度解析 PDF、论文、图片与 Office 文档为 Markdown|op
 抖音开放平台|M|连接抖音内容与开放平台服务|douyin|developer.open-douyin.com/docs/resource/zh-CN/dop/ability/mcp-service/mcp-service-desc
 巨量引擎|M|查询广告投放与营销数据|oceanengine|open.oceanengine.com/mcp
 秘塔AI搜索|M|多维度网页与学术检索、网页正文读取与 RAG 问答|metaso metasota 秘塔|www.modelscope.cn/mcp/servers/metasota/metaso-search
+Firecrawl|M|抓取网页正文、全站爬取并提取结构化 Markdown|firecrawl scrape crawl markdown|github.com/firecrawl/firecrawl-mcp-server
+Exa|M|面向 AI 的语义网页搜索、代码上下文检索与正文抓取|exa search web code|github.com/exa-labs/exa-mcp-server
+Tavily|M|实时联网搜索、网页正文抽取与站点地图爬取|tavily search extract crawl|github.com/tavily-ai/tavily-mcp
+Perplexity|M|调用 Perplexity 联网搜索与深度研究问答 API|perplexity search research|github.com/perplexityai/modelcontextprotocol
 #企业数据
 企查查|M|查企业工商信息与关联关系|qcc|agent.qcc.com/guide
 天眼查|M|检索企业背景与商业关系|tyc|github.com/tyc-tech/tyc-cli
@@ -59,6 +67,7 @@ MiniMax|M|生成语音、音乐与多媒体内容|海螺|github.com/MiniMax-AI/M
 AntV 图表|MS|生成 26 种可视化统计图表、流程图、思维导图与地图|antv chart 图表 可视化|github.com/antvis/mcp-server-chart
 Vidu 生数科技|M|文生视频、图生视频与首尾帧参考视频生成|vidu shengshu 视频|github.com/shengshu-ai/vidu-mcp
 LibTV 哩布哩布|S|调用 AI 生图、生视频会话并批量下载创作结果|liblib libtv 生图 视频|github.com/libtv-labs/libtv-skills
+Figma|M|读取设计稿图层、样式变量与组件上下文辅助前端还原|figma design ui devmode|developers.figma.com/docs/figma-mcp-server/
 #支付与金融
 支付宝|MS|了解商户支付与交易接入流程|alipay|opendocs.alipay.com/open/0h3gdq
 微信支付|S|辅助开发商户收款与支付功能|wechat pay|pay.weixin.qq.com/doc/v3/merchant/4035576700
@@ -67,6 +76,8 @@ LibTV 哩布哩布|S|调用 AI 生图、生视频会话并批量下载创作结�
 同花顺问财|S|用自然语言筛选股票与行情数据|wencai|search.10jqka.com.cn/skillhub
 东方财富妙想|S|查找市场资讯、财报与研报|eastmoney|marketing.dfcfs.com/views/finskillshub/
 长桥证券|M|查询美港股实时行情、基本面、持仓与期权交易|longbridge longport 股票 行情|github.com/longbridge/longbridge-mcp
+Stripe|M|查询客户账单、支付与订阅数据并检索 Stripe 官方文档|stripe payment billing|docs.stripe.com/mcp
+PayPal|M|接入 PayPal 支付订单、发票、订阅与对账工作流|paypal payment invoice|github.com/paypal/agent-toolkit
 #云与开发
 阿里云|M|连接云产品 API 与资源管理服务|aliyun|api.aliyun.com/mcp
 腾讯云|MS|查询云资源，辅助运维管理|tencent|cloud.tencent.com/document/product/1278/131433
@@ -81,3 +92,20 @@ Gitee|M|检索代码仓库与协作事项|码云 git|blog.gitee.com/2026/01/22/g
 阿里云云效|M|管理 Codeup 代码库、需求工作项、流水线与制品发布|yunxiao devops codeup 研发|github.com/aliyun/alibabacloud-devops-mcp-server
 Apifox|M|将项目 API 接口文档直接接入 AI IDE 辅助编码|api swagger openapi 接口文档|docs.apifox.com/6327888m0
 OceanBase|M|通过 MCP 查询分布式数据库、监控集群与诊断性能|ob obcloud sql 数据库|github.com/oceanbase/awesome-oceanbase-mcp
+GitHub|M|检索代码仓库、管理 Issue 与 PR、排查 Actions 流水线|github repo pr actions|github.com/github/github-mcp-server
+Context7|M|为编程助手实时注入最新版开源库官方文档与代码示例|context7 upstash docs library|github.com/upstash/context7
+Chrome DevTools|MSC|让 Agent 直接控制 Chrome 调试网络、控制台与性能 Trace|chrome devtools browser debug puppeteer|github.com/ChromeDevTools/chrome-devtools-mcp
+Playwright|M|基于无障碍树驱动浏览器完成自动化测试与页面操作|playwright microsoft browser test|github.com/microsoft/playwright-mcp
+Anthropic Skills|S|Anthropic 官方 Agent Skills 示范仓库，涵盖文档、设计与开发技能|anthropic claude skills agentskills|github.com/anthropics/skills
+MCP 官方参考服务|M|Model Context Protocol 官方参考实现集合，含文件系统、Git 与 Fetch 等|mcp reference servers filesystem git fetch|github.com/modelcontextprotocol/servers
+Google MCP Toolbox|M|Google 开源的数据库 MCP 工具箱，统一连接多种关系型与云数据库|google database sql postgres bigquery toolbox|github.com/googleapis/mcp-toolbox
+AWS MCP|M|AWS 官方 MCP 服务集合，涵盖官方文档检索、云架构与资源运维|aws amazon cloud bedrock|github.com/awslabs/mcp
+Cloudflare|M|管理 Workers、DNS、R2、D1、KV 并检索 Cloudflare 官方文档|cloudflare workers dns r2 d1|github.com/cloudflare/mcp-server-cloudflare
+Hugging Face|M|检索开源模型、数据集、Spaces 论文与社区推理工具|huggingface hf model dataset|github.com/huggingface/hf-mcp-server
+Grafana|M|查询监控指标、日志、告警规则与 Prometheus / Loki 仪表盘|grafana prometheus loki monitoring|github.com/grafana/mcp-grafana
+Supabase|M|管理数据库表结构、执行 SQL、查看项目日志与 Edge Functions|supabase postgres database auth|github.com/supabase/mcp
+Vercel|M|检索 Vercel 文档、管理项目部署、排查构建日志与访问统计|vercel deploy nextjs logs|vercel.com/docs/mcp
+Sentry|M|查询线上报错堆栈、Issue 归因、性能链路并联动 Seer 诊断|sentry error monitoring issue trace|github.com/getsentry/toolkit
+MongoDB|M|连接自建 MongoDB 或 Atlas 集群执行只读查询、聚合与索引分析|mongodb atlas nosql database|github.com/mongodb-js/mongodb-mcp-server
+Neon|M|管理 Serverless Postgres 分支、数据库 Schema 迁移与 SQL 查询|neon postgres serverless branch|github.com/neondatabase/mcp-server-neon
+
