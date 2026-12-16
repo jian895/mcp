@@ -1,0 +1,155 @@
+name: Auto Sync Catalog
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+    inputs:
+      run_health_check:
+        description: '巡检现有目录外链与仓库状态'
+        type: boolean
+        required: false
+        default: true
+      run_discovery:
+        description: '抓取官方 GitHub 组织新仓库并 AI 提取入库'
+        type: boolean
+        required: false
+        default: true
+      max_candidates:
+        description: '单次最多提取候选仓库数'
+        type: string
+        required: false
+        default: '5'
+
+concurrency:
+  group: auto-sync-catalog
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  models: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check catalog link health
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.run_health_check }}
+        run: |
+          python3 scripts/check_links.py --json-out /tmp/health.json --md-out /tmp/health.md
+          cat /tmp/health.md >> "$GITHUB_STEP_SUMMARY"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Discover official MCP & Skill repos
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.run_discovery }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          MAX_CAND: ${{ inputs.max_candidates || '5' }}
+        run: |
+          python3 scripts/discover_and_ingest.py --mode discover --max-candidates "$MAX_CAND" --pr-body /tmp/pr_body.md --report /tmp/discover.md
+          cat /tmp/discover.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update Pull Request if catalog changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- src/ index.html; then
+            echo "NO_CATALOG_CHANGES=1" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          echo "NO_CATALOG_CHANGES=0" >> "$GITHUB_ENV"
+          python3 scripts/verify_build.py
+          git config user.name "ga-fyi-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B auto/sync-catalog
+          git add src/catalog.txt src/guides.json src/app.js index.html
+          git commit -m "chore: 自动抓取更新官方 MCP 与 Skill 目录"
+          git push --force origin auto/sync-catalog
+
+          EXISTING_PR=$(gh pr list --head auto/sync-catalog --state open --json number -q '.[0].number // empty')
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --body-file /tmp/pr_body.md
+          else
+            gh pr create --base main --head auto/sync-catalog \
+              --title "chore: 自动发现与更新官方 MCP/Skill 目录" \
+              --body-file /tmp/pr_body.md \
+              --label "auto-sync" || \
+            gh pr create --base main --head auto/sync-catalog \
+              --title "chore: 自动发现与更新官方 MCP/Skill 目录" \
+              --body-file /tmp/pr_body.md
+          fi
+
+      - name: Update rolling audit issue if needed
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          health_path = Path('/tmp/health.json')
+          discover_path = Path('/tmp/discover.md')
+          health_md_path = Path('/tmp/health.md')
+
+          broken = []
+          if health_path.exists():
+              data = json.loads(health_path.read_text(encoding='utf8'))
+              broken = [r for r in data if r.get('status') in ('BROKEN', 'ARCHIVED', 'REDIRECT_CHANGED')]
+
+          discover_md = discover_path.read_text(encoding='utf8') if discover_path.exists() else ''
+          no_changes = os.environ.get('NO_CATALOG_CHANGES', '1') == '1'
+          has_pending_candidates = no_changes and ('#### 本次候选仓库明细' in discover_md)
+
+          if not broken and not has_pending_candidates:
+              print('No broken links or pending candidates; skipping issue update.')
+              raise SystemExit(0)
+
+          sections = ['## ga.fyi 自动巡检报告', '']
+          if health_md_path.exists():
+              sections.append(health_md_path.read_text(encoding='utf8'))
+          if has_pending_candidates:
+              sections.append(discover_md)
+
+          body_file = Path('/tmp/rolling_issue.md')
+          body_file.write_text('\n'.join(sections), encoding='utf8')
+          title = '[自动巡检] ga.fyi 链接健康与候选服务报告'
+
+          res = subprocess.run(
+              ['gh', 'issue', 'list', '--state', 'open', '--search', f'"{title}" in:title', '--json', 'number,title'],
+              text=True, capture_output=True, check=False
+          )
+          issue_num = ''
+          if res.returncode == 0 and res.stdout.strip():
+              for it in json.loads(res.stdout):
+                  if it.get('title') == title:
+                      issue_num = str(it['number'])
+                      break
+
+          if issue_num:
+              subprocess.run(['gh', 'issue', 'edit', issue_num, '--body-file', str(body_file)], check=True)
+          else:
+              cmd = ['gh', 'issue', 'create', '--title', title, '--body-file', str(body_file), '--label', 'auto-sync']
+              r = subprocess.run(cmd, check=False)
+              if r.returncode != 0:
+                  subprocess.run(['gh', 'issue', 'create', '--title', title, '--body-file', str(body_file)], check=True)
+          PY

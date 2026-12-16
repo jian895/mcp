@@ -35,3 +35,17 @@
 本版说明按公开页面、项目文档和可读摘要自行整理。部分动态页面仅可获取入口，接入步骤是建议，未通过账号实际安装或执行收费调用。JSON 采用常见 mcpServers 结构，不同客户端可能需要改写。命令含手工整理的参数，执行前请核对来源。
 每个服务的 uses 字段含两个用途，每项由短标题和具体任务描述组成。示例跟随用途展示，安装区集中展示权限、步骤、配置与平台入口。
 费用字段 fee 为三项数组，依次填写费用分类、适用条件、官方计费说明网址。未查到官方定价时选择待确认，网址留空。费用标签仅覆盖 MCP。更新时同步修改模板中的核验日期和标注数量。
+
+## 自动化抓取与更新（GitHub Actions）
+
+仓库已内置基于 GitHub Actions 与 Python 标准库的零依赖自动化巡检与收录流水线：
+
+- **每周定时巡检与自动开 PR（`.github/workflows/auto-sync.yml`）**：每周一自动检查全量目录外链及 GitHub 仓库归档/迁移状态，并按 `scripts/sources.json` 官方组织白名单抓取新发布的 MCP、Skill 与 CLI 项目，校验后向 `auto/sync-catalog` 分支发起或更新 Pull Request，同时汇总异常链接与候选项目到滚动巡检 Issue。
+- **Issue 投稿自动收录（`.github/ISSUE_TEMPLATE/submit-service.yml` + `.github/workflows/issue-submit.yml`）**：通过「提交官方 MCP / Skill 服务」表单提交服务后，当仓库所有者创建或为其添加 `approved-for-ingest` 标签时，流水线会自动抓取官方文档、结构化入库并生成关联 PR。
+- **持续构建门禁（`.github/workflows/ci.yml`）**：在每次推送和 PR 时校验 `build.py` 编译一致性、内联 JS 语法、MCP/费用 1:1 标注与防密钥泄露规则。
+- **可选 AI 引擎 Secrets**：默认在 `models: read` 权限下尝试使用 GitHub Models (`openai/gpt-4o-mini`)；也可在仓库 Settings → Secrets and variables → Actions 中配置 `LLM_API_KEY`（兼容 OpenAI、DeepSeek、通义千问等），以及可选 `LLM_BASE_URL` 与 `LLM_MODEL`。未配置且无法调用模型时，流水线仍会自动产出链路巡检报告与候选仓库清单。
+- **本地命令**：
+  - 构建与门禁：`python3 scripts/verify_build.py --check-clean`
+  - 链接巡检：`python3 scripts/check_links.py --md-out /tmp/health.md`
+  - 候选发现预览：`python3 scripts/discover_and_ingest.py --mode discover --dry-run --max-candidates 5`
+

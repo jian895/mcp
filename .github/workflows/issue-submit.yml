@@ -1,0 +1,93 @@
+name: Issue Service Submission
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  models: read
+
+jobs:
+  ingest:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'submit-service') &&
+      github.actor == github.repository_owner &&
+      (github.event.action == 'opened' || (github.event.action == 'labeled' && github.event.label.name == 'approved-for-ingest'))
+    runs-on: ubuntu-latest
+    env:
+      ISSUE_NUMBER: ${{ github.event.issue.number }}
+      ISSUE_TITLE: ${{ github.event.issue.title }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Parse issue submission and extract entry
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: |
+          python3 scripts/discover_and_ingest.py --mode issue --pr-body /tmp/issue_pr.md --report /tmp/issue_report.md
+
+      - name: Create PR or report result on Issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          from pathlib import Path
+
+          issue_num = os.environ['ISSUE_NUMBER']
+          issue_title = os.environ.get('ISSUE_TITLE', '').strip() or f'Issue #{issue_num}'
+          report = Path('/tmp/issue_report.md').read_text(encoding='utf8') if Path('/tmp/issue_report.md').exists() else '处理结束。'
+
+          diff = subprocess.run(['git', 'diff', '--quiet', '--', 'src/', 'index.html'])
+          if diff.returncode == 0:
+              subprocess.run(['gh', 'issue', 'comment', issue_num, '--body', report], check=True)
+              raise SystemExit(0)
+
+          subprocess.run(['python3', 'scripts/verify_build.py'], check=True)
+
+          branch = f'auto/issue-{issue_num}'
+          subprocess.run(['git', 'config', 'user.name', 'ga-fyi-bot'], check=True)
+          subprocess.run(['git', 'config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com'], check=True)
+          subprocess.run(['git', 'checkout', '-B', branch], check=True)
+          subprocess.run(['git', 'add', 'src/catalog.txt', 'src/guides.json', 'src/app.js', 'index.html'], check=True)
+          subprocess.run(['git', 'commit', '-m', f'feat: 收录来自 Issue #{issue_num} 的官方服务'], check=True)
+          subprocess.run(['git', 'push', '--force', 'origin', branch], check=True)
+
+          existing = subprocess.run(
+              ['gh', 'pr', 'list', '--head', branch, '--state', 'open', '--json', 'number,url'],
+              text=True, capture_output=True, check=True
+          )
+          import json
+          prs = json.loads(existing.stdout or '[]')
+          pr_body_file = '/tmp/issue_pr.md'
+          if prs:
+              pr_num = str(prs[0]['number'])
+              pr_url = prs[0]['url']
+              subprocess.run(['gh', 'pr', 'edit', pr_num, '--body-file', pr_body_file], check=True)
+          else:
+              pr_title = f'feat: {issue_title} (#{issue_num})'
+              cmd = ['gh', 'pr', 'create', '--base', 'main', '--head', branch, '--title', pr_title, '--body-file', pr_body_file]
+              res = subprocess.run(cmd, text=True, capture_output=True, check=True)
+              pr_url = res.stdout.strip().splitlines()[-1]
+
+          comment_body = f'{report}\n\n已自动生成收录 PR：{pr_url}'
+          subprocess.run(['gh', 'issue', 'comment', issue_num, '--body', comment_body], check=True)
+          PY

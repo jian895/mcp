@@ -1,0 +1,62 @@
+name: 提交官方 MCP / Skill 服务
+description: 推荐国内第一方官方 MCP Server、Skill 或 CLI 工具，审核通过后将自动解析官方文档并生成收录 PR。
+title: "[收录申请] "
+labels: ["submit-service"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢推荐新服务！**ga.fyi** 仅收录官方发布或官方开源维护的 MCP、Skill 与 CLI 工具。
+        提交后若由维护者确认（或打上 `approved-for-ingest` 标签），流水线会自动抓取链接、生成说明并提交 PR。
+
+  - type: input
+    id: name
+    attributes:
+      label: 服务名称
+      description: 平台或产品简称（如：飞常准、Apifox）
+      placeholder: 例如：阿里云百炼
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: 官方链接
+      description: 请填写官方 GitHub 仓库或官方接入文档 URL（须以 https:// 开头）
+      placeholder: https://github.com/... 或 https://...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 所属分类
+      options:
+        - 出行与生活
+        - 办公与协作
+        - 笔记
+        - 阅读
+        - 网盘
+        - 搜索与内容
+        - 企业数据
+        - 设计与创作
+        - 支付与金融
+        - 云与开发
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: types
+    attributes:
+      label: 工具类型
+      options:
+        - label: MCP
+        - label: Skill
+        - label: CLI
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充说明
+      description: 可选：核心用途、是否免费或接入前置条件，若能附上计费说明网址更佳。
+      placeholder: 例如：官方开源，支持 stdio 和 Streamable HTTP，注册即送免费额度...
