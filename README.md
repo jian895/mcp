@@ -1,12 +1,12 @@
-# MCP Atlas · 国内 MCP 导航
+# ga.fyi · 国内 MCP 与 Skill 导航
 
-独立静态目录。打开 index.html 即可使用。页面不加载第三方脚本或字体，不需要服务器、数据库或密钥。收藏及显示偏好存在当前浏览器，不会跨设备同步。
+独立静态目录（当前收录 10 大场景 73 项官方服务）。打开 index.html 即可使用。页面不加载第三方脚本或字体，不需要服务器、数据库或密钥。收藏及显示偏好存在当前浏览器，不会跨设备同步。
 
 ## 发布到 GitHub Pages
 
-1. 解压后将包内文件放在仓库根目录，确保 main 分支根目录直接包含 index.html。仅部署网页时也可只上传 index.html。
-2. 在仓库 Settings → Pages → Build and deployment 选择 Deploy from a branch，选 main 和 / (root)，保存。
-3. 等待部署完成，访问 Pages 显示的网址。检查搜索、收藏及外链跳转。若仓库没有 Pages 权限，先检查仓库可见性及组织策略。
+1. 确保 main 分支根目录直接包含 index.html（以及绑定主域名所需的 CNAME 文件，内容为 `ga.fyi`）。仅部署网页时也可只上传 index.html。
+2. 在仓库 Settings → Pages → Build and deployment 选择 Deploy from a branch，选 main 和 / (root)，保存并配置自定义域名 `ga.fyi` 与强制 HTTPS。
+3. 等待部署完成，访问 https://ga.fyi/ 。检查搜索、收藏及外链跳转。若仓库没有 Pages 权限，先检查仓库可见性及组织策略。
 
 ## 维护
 

@@ -23,8 +23,31 @@
     copy: 'M9 9h11v11H9zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1',
     check: 'M5 13l4 4L19 7',
     chevron: 'M6 9l6 6 6-6',
-    alert: 'M12 9v4M12 17h.01M10.3 3.9 1.8 18.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z'
+    alert: 'M12 9v4M12 17h.01M10.3 3.9 1.8 18.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z',
+    compass: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z',
+    briefcase: 'M4 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2',
+    note: 'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5',
+    cloud: 'M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z',
+    globe: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10Z',
+    building: 'M4 21h16M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4',
+    pen: 'M12 19l7-7 3 3-7 7-3-3ZM18 13l-1.5-7.5L2 2l3.5 14.5L13 18M2 2l7.5 7.5',
+    wallet: 'M3 7h18v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7ZM3 7V5a2 2 0 0 1 2-2h13M16 14h2',
+    terminal: 'M4 17l6-5-6-5M12 19h8'
   };
+
+  const CATEGORY_SYMBOLS = [
+    'grid',
+    'compass',
+    'briefcase',
+    'note',
+    'book',
+    'cloud',
+    'globe',
+    'building',
+    'pen',
+    'wallet',
+    'terminal'
+  ];
 
   const TYPES = { A: '全部', M: 'MCP', S: 'Skill', C: 'CLI' };
   const FEE_OPTIONS = [
@@ -250,7 +273,7 @@
   function renderLogo(item) {
     const brand = BRANDS[item.name];
     if (!brand) {
-      return `<span class="logo" style="background:#d64218" aria-hidden="true">${esc(item.name[0])}</span>`;
+      return `<span class="logo" style="background:#1d5cff" aria-hidden="true">${esc(item.name[0])}</span>`;
     }
     const cls = brand.twoChar ? 'logo logo-twochar' : 'logo';
     const textStyle = brand.textColor ? `;color:${brand.textColor}` : '';
@@ -306,7 +329,7 @@
   function applyTheme(dark) {
     state.dark = dark;
     document.body.classList.toggle('dark', dark);
-    $('#themeColor').setAttribute('content', dark ? '#131210' : '#f3efe6');
+    $('#themeColor').setAttribute('content', dark ? '#0b0f17' : '#f6f8fb');
     const themeBtn = $('#theme');
     themeBtn.innerHTML = `${icon(dark ? 'sun' : 'moon', 15)}<span class="nav-label">${dark ? '浅色' : '暗色'}</span>`;
     themeBtn.setAttribute('aria-label', dark ? '切换浅色模式' : '切换暗色模式');
@@ -320,18 +343,21 @@
   $('#statM').textContent = pad2(mCount);
   $('#statS').textContent = pad2(sCount);
   $('#statC').textContent = pad2(cCount);
-  $('#summary').textContent = `收录 ${items.length} 个国内工具服务，覆盖 ${cats.length - 1} 大场景。按协议、费用或场景索引，直达接入文档与项目仓库。`;
+  $('#summary').textContent = `收录 ${items.length} 个国内官方工具服务，覆盖 ${cats.length - 1} 大场景。按协议、费用或场景精准索引，直达接入文档与项目仓库。`;
+
+  const sidebarTotal = $('#sidebarTotal');
+  if (sidebarTotal) sidebarTotal.textContent = String(items.length);
 
   const feeAnnotatedCount = items.filter((x) => guide(x).fee).length;
   $('#feeHint').textContent = `已标注 ${feeAnnotatedCount} 项 MCP · 订单和模型费用另计`;
 
-  // Initialize Indexed Category Ribbon
+  // Initialize Indexed Category Sidebar
   $('#sidebar').innerHTML = cats
     .map(
       (name, idx) =>
         `<button class="cat-btn" type="button" data-cat="${idx}">` +
-        `<span class="cat-idx">${pad2(idx)}</span>` +
-        `<span>${esc(name)}</span>` +
+        `<span class="cat-icon">${icon(CATEGORY_SYMBOLS[idx] || 'grid', 15)}</span>` +
+        `<span class="cat-label">${esc(name)}</span>` +
         `<span class="cat-count"></span>` +
         `</button>`
     )
@@ -344,7 +370,7 @@
 
   // Initialize View Switcher
   $('#viewToggle').innerHTML =
-    `<button type="button" data-view="0" aria-label="矩阵视图">${icon('grid', 14)}<span>矩阵</span></button>` +
+    `<button type="button" data-view="0" aria-label="卡片视图">${icon('grid', 14)}<span>卡片</span></button>` +
     `<button type="button" data-view="1" aria-label="列表视图">${icon('list', 14)}<span>列表</span></button>`;
 
   function applyView(viewIdx) {
@@ -635,7 +661,7 @@
       `${icon('star', 14)}<span>${savedFlag ? '已收藏' : '收藏'}</span>`;
     const sourceHost = new URL(x.url).hostname.replace(/^www\./, '');
 
-    document.title = `${x.name} · 用途与安装 | MCP Atlas`;
+    document.title = `${x.name} · 用途与安装 | ga.fyi`;
 
     detailEl.innerHTML = `
       <nav class="trail" aria-label="面包屑导航">

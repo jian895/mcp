@@ -3,10 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MCP Atlas · 国内 MCP 与 Skill 导航</title>
-  <meta name="description" content="按场景查找国内 MCP、Skill 和 CLI 工具，直达接入文档与项目仓库。">
-  <meta name="theme-color" content="#f3efe6" id="themeColor">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%23141311' d='M2 7 12.5 3v26L2 33z'/%3E%3Cpath fill='%23d64218' d='M13.5 3 22.5 7V33l-9-4z'/%3E%3Cpath fill='%232e2b27' d='M23.5 7 34 3v26L23.5 33z'/%3E%3C/svg%3E">
+  <title>ga.fyi · 国内 MCP 与 Skill 精准导航</title>
+  <meta name="description" content="ga.fyi 收录国内官方 MCP、Skill 与 CLI 接入目录，按场景、协议与费用精准索引，直达配置文档与官方仓库。">
+  <link rel="canonical" href="https://ga.fyi/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ga.fyi">
+  <meta property="og:title" content="ga.fyi · 国内 MCP 与 Skill 精准导航">
+  <meta property="og:description" content="ga.fyi 收录国内官方 MCP、Skill 与 CLI 接入目录，按场景、协议与费用精准索引，直达配置文档与官方仓库。">
+  <meta property="og:url" content="https://ga.fyi/">
+  <meta name="theme-color" content="#f6f8fb" id="themeColor">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8.5' fill='%230c1220'/%3E%3Cpath fill='none' stroke='%23f8fafc' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' d='M16 12H9.5A2.5 2.5 0 0 0 7 14.5v7A2.5 2.5 0 0 0 9.5 24h6v-5.6h-3.7M19.8 24l4.1-12h.8l4.1 12'/%3E%3Crect x='22.1' y='18.8' width='4.4' height='2.4' rx='1' fill='%233b82f6'/%3E%3Ccircle cx='29.6' cy='7.6' r='2.1' fill='%233b82f6'/%3E%3C/svg%3E">
   <style>/*__INLINE_CSS__*/</style>
 </head>
 <body>
@@ -14,15 +20,17 @@
     <nav class="wrap topnav" aria-label="主导航">
       <div class="brand-cluster">
         <a id="brandHome" class="brand" href="#">
-          <svg width="24" height="24" viewBox="0 0 36 36" aria-hidden="true">
-            <path fill="currentColor" d="M2 7 12.5 3v26L2 33z"/>
-            <path fill="#d64218" d="M13.5 3 22.5 7V33l-9-4z"/>
-            <path fill="currentColor" opacity="0.72" d="M23.5 7 34 3v26L23.5 33z"/>
+          <svg class="brand-seal" width="30" height="30" viewBox="0 0 36 36" aria-hidden="true">
+            <rect class="seal-bg" width="36" height="36" rx="8.5"/>
+            <rect class="seal-rim" x="0.75" y="0.75" width="34.5" height="34.5" rx="7.75" fill="none"/>
+            <path fill="none" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M16 12H9.5A2.5 2.5 0 0 0 7 14.5v7A2.5 2.5 0 0 0 9.5 24h6v-5.6h-3.7M19.8 24l4.1-12h.8l4.1 12"/>
+            <rect x="22.1" y="18.8" width="4.4" height="2.4" rx="1" fill="#3b82f6"/>
+            <circle cx="29.6" cy="7.6" r="2.1" fill="#3b82f6"/>
           </svg>
-          <span>MCP <b>ATLAS</b></span>
+          <span class="brand-wordmark"><strong>ga</strong><span class="brand-dot">.</span><span class="brand-tld">fyi</span></span>
         </a>
         <span class="brand-sep" aria-hidden="true"></span>
-        <span class="edition-tag">CN INDEX · 2026</span>
+        <span class="edition-tag">国内 MCP &amp; SKILL 索引</span>
       </div>
       <div class="nav-actions">
         <button id="fav" class="nav-btn" type="button" aria-label="我的收藏" aria-pressed="false" data-i="star">
@@ -42,32 +50,32 @@
       <div class="cover-main">
         <div class="cover-kicker">
           <span class="kicker-sq" aria-hidden="true"></span>
-          <span>VOL. 04 / 国内 AI 工具接入图集</span>
+          <span>GA.FYI // CN AGENT DIRECTORY</span>
         </div>
-        <h1>国内 MCP 与 Skill 图集<span class="title-dot" aria-hidden="true">.</span></h1>
+        <h1>国内 MCP 与 Skill 精准导航<span class="title-dot" aria-hidden="true">.</span></h1>
         <p id="summary" class="cover-sub"></p>
       </div>
       <div class="cover-aside">
-        <div class="ledger-stats" role="group" aria-label="按接入协议快速筛选">
-          <button type="button" class="stat-cell" data-stat-type="M" aria-pressed="false">
-            <strong id="statM">43</strong>
-            <span>MCP 协议</span>
-          </button>
-          <button type="button" class="stat-cell" data-stat-type="S" aria-pressed="false">
-            <strong id="statS">27</strong>
-            <span>SKILL 技能</span>
-          </button>
-          <button type="button" class="stat-cell" data-stat-type="C" aria-pressed="false">
-            <strong id="statC">02</strong>
-            <span>CLI 工具</span>
-          </button>
-        </div>
         <div class="cover-search">
           <label class="search-box" for="q" data-i="search">
             <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="检索服务、协议、场景或别名…" aria-label="搜索服务">
             <button id="clearQ" class="search-clear" type="button" aria-label="清空搜索" hidden></button>
             <kbd id="searchKbd" class="search-kbd" aria-hidden="true">/</kbd>
           </label>
+        </div>
+        <div class="ledger-stats" role="group" aria-label="按接入协议快速筛选">
+          <button type="button" class="stat-cell" data-stat-type="M" aria-pressed="false">
+            <strong id="statM">60</strong>
+            <span>MCP 协议</span>
+          </button>
+          <button type="button" class="stat-cell" data-stat-type="S" aria-pressed="false">
+            <strong id="statS">35</strong>
+            <span>Skill 技能</span>
+          </button>
+          <button type="button" class="stat-cell" data-stat-type="C" aria-pressed="false">
+            <strong id="statC">05</strong>
+            <span>CLI 工具</span>
+          </button>
         </div>
       </div>
     </div>
@@ -76,7 +84,10 @@
   <main class="wrap catalog-shell" id="workspace">
     <aside class="index-sidebar" aria-label="服务分类">
       <div class="sidebar-sticky">
-        <div class="sidebar-head">INDEX // 服务分类</div>
+        <div class="sidebar-head">
+          <span>服务分类</span>
+          <span class="sidebar-total" id="sidebarTotal">73</span>
+        </div>
         <div class="sidebar-list" id="sidebar"></div>
       </div>
     </aside>
@@ -119,7 +130,16 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span>MCP ATLAS · 独立静态索引 · 接入条件、费用及可用性以各平台官方说明为准</span>
+      <div class="footer-brand">
+        <svg class="brand-seal brand-seal-sm" width="20" height="20" viewBox="0 0 36 36" aria-hidden="true">
+          <rect class="seal-bg" width="36" height="36" rx="8.5"/>
+          <rect class="seal-rim" x="0.75" y="0.75" width="34.5" height="34.5" rx="7.75" fill="none"/>
+          <path fill="none" stroke="#f8fafc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M16 12H9.5A2.5 2.5 0 0 0 7 14.5v7A2.5 2.5 0 0 0 9.5 24h6v-5.6h-3.7M19.8 24l4.1-12h.8l4.1 12"/>
+          <rect x="22.1" y="18.8" width="4.4" height="2.4" rx="1" fill="#3b82f6"/>
+          <circle cx="29.6" cy="7.6" r="2.1" fill="#3b82f6"/>
+        </svg>
+        <span>ga.fyi · 独立静态索引 · 接入条件、费用及可用性以各平台官方说明为准</span>
+      </div>
       <button id="footerHelp" class="footer-link" type="button">接入指南与使用说明 ↗</button>
     </div>
   </footer>
@@ -128,10 +148,10 @@
 
   <dialog id="helpDialog" class="modal" aria-labelledby="helpTitle">
     <div class="modal-head">
-      <h2 id="helpTitle">接入指南</h2>
+      <h2 id="helpTitle">ga.fyi · 接入指南</h2>
       <button id="closeHelp" class="modal-close" type="button" aria-label="关闭" data-i="close"></button>
     </div>
-    <p class="modal-lead">先按场景或工具类型缩小范围，点击条目查看站内说明，再按需复制配置或前往官方接入页。星标收藏与界面偏好仅保存在当前浏览器。</p>
+    <p class="modal-lead">先按左侧场景或上方协议类型缩小范围，点击卡片查看站内配置说明，再按需复制 JSON/CLI 配置或前往官方接入页。星标收藏与界面偏好仅保存在当前浏览器。</p>
     <div class="guide-items">
       <div class="guide-item">
         <strong>MCP · 连接工具</strong>
@@ -146,7 +166,7 @@
         <p>在运行助手的设备上安装命令行工具，完成登录后先用只读查询验证连通性。</p>
       </div>
     </div>
-    <p class="modal-note">安全提示：本站不收集或转发密钥。首次接入建议仅开放只读权限；涉及付款、下单或发送消息前，请仔细核对对象与金额。</p>
+    <p class="modal-note">安全提示：ga.fyi 为纯静态页面，不收集或转发密钥。首次接入建议仅开放只读权限；涉及付款、下单或发送消息前，请仔细核对对象与金额。</p>
   </dialog>
 
   <dialog id="copyFallback" class="modal modal-sm" aria-labelledby="copyTitle">
