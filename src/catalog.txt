@@ -1,0 +1,65 @@
+#出行与生活
+高德地图|MS|地点搜索、天气查询与路线规划|amap gaode|developer.amap.com/api/mcp-server/summary
+百度地图|M|查询地址坐标、周边地点与出行路线|baidu|lbs.baidu.com/docs/ai?title=mcpserver%2Fbase
+腾讯地图|M|搜索腾讯地图地点，规划城市出行|tencent qq|lbs.qq.com/service/MCPServer/MCPServerGuide/overview
+滴滴出行|MS|查询出行方案，发起打车请求|didi|mcp.didichuxing.com/
+美团|MS|查找附近餐厅、酒店与本地生活服务|meituan 外卖|developer.meituan.com/ai-hub/mcp-list
+淘宝|MS|搜索商品与比价，需安装桌面客户端|taobao 购物|tblifecdn.taobao.com/taobaopc/skills/taobao-native/SKILL.md
+麦当劳中国|M|查看麦当劳菜单与点餐服务|mcd 麦麦|open.mcd.cn/mcp/doc
+瑞幸咖啡|M|查询门店、饮品与咖啡点单服务|luckin|open.lkcoffee.com/docs
+飞猪|S|查询机票、酒店，规划旅行行程|fliggy flyai|github.com/alibaba-flyai/flyai-skill
+同程商旅|MS|企业差旅查询与行程安排|ly tmc|tmc.ly.com/zh/resources/updates/open-mcp-skills-cli
+#办公与协作
+飞书|MSC|管理日历、消息、文档与多维表格|lark feishu|github.com/larksuite/cli
+钉钉|M|连接企业通讯录、消息与协作应用|dingtalk|open.dingtalk.com/document/ai-dev/dingtalk-server-api-mcp-overview
+企业微信|MSC|连接企业内部沟通与办公流程|wecom weixin|work.weixin.qq.com/nl/index/aicli
+腾讯文档|M|处理在线文档与协作表格|qq docs|docs.qq.com/open/document/mcp/
+腾讯会议|M|安排会议，查询会议信息|tencent meeting|cloud.tencent.com/document/product/1095/133826
+WPS|M|连接文字、表格与演示文稿|office PPT|open.wps.cn/documents/app-integration-dev/mcp-server/introduction
+金山文档|S|整理在线文档与共享表格|kdocs|github.com/kdocs-app/kdocs-skill
+语雀|M|搜索知识库，整理团队文档|yuque|github.com/yuque/yuque-mcp-server
+QQ邮箱|S|检索邮件，整理收件箱与往来信息|mail|github.com/Tencent/AgentlyMail
+#笔记
+Get笔记|MS|记录想法，检索个人知识库|biji|www.biji.com/skill
+flomo|M|查找旧笔记，保存讨论结论|浮墨|help.flomoapp.com/advance/mcp
+印象笔记|S|搜索和整理个人笔记内容|yinxiang evernote|skillhub.cn/skills/yinxiangskill
+有道云笔记|MS|查询云端笔记，整理知识素材|youdao|note.youdao.com/help-center/skill-guide.html
+#阅读
+微信读书|S|回顾书架、阅读记录与书摘|weread|weread.qq.com/r/weread-skills
+腾讯 ima|S|基于个人知识库检索与问答|tencent|ima.qq.com/agent-interface
+#网盘
+夸克网盘|S|查找并整理夸克云端文件|quark|www.quark.cn/documents/help/quark-drive-skill
+腾讯微云|S|管理微云内的文件与文件夹|weiyun|www.weiyun.com/act/openclaw
+百度网盘|M|搜索与管理网盘文件资源|baidu pan|pan.baidu.com/union/doc/mcp-server/
+#搜索与内容
+知乎|MS|检索问答、文章与社区内容|zhihu|developer.zhihu.com/docs?key=zhihu_cli
+博查搜索|M|联网搜索网页，获取结果与摘要|bocha|github.com/BochaAI/bocha-search-mcp
+抖音开放平台|M|连接抖音内容与开放平台服务|douyin|developer.open-douyin.com/docs/resource/zh-CN/dop/ability/mcp-service/mcp-service-desc
+巨量引擎|M|查询广告投放与营销数据|oceanengine|open.oceanengine.com/mcp
+#企业数据
+企查查|M|查企业工商信息与关联关系|qcc|agent.qcc.com/guide
+天眼查|M|检索企业背景与商业关系|tyc|github.com/tyc-tech/tyc-cli
+#设计与创作
+MasterGo|M|读取设计稿结构，辅助前端开发|设计|mastergo.com/help/ai-features/magic-mcp.html
+墨刀|M|连接产品原型与设计协作流程|modao|modao.cc/feature/ai-mcp.html
+Pixso|M|提取设计信息，辅助界面实现|设计|pixso.net/developer/zh/mcp/remote-mcp.html
+可灵|MS|通过提示词生成图像与视频|kling|github.com/klingai-tech/skills
+MiniMax|M|生成语音、音乐与多媒体内容|海螺|github.com/MiniMax-AI/MiniMax-MCP
+网易云音乐|S|搜索歌曲、专辑与个人歌单|ncm music|music.163.com/st/ncmcli
+#支付与金融
+支付宝|MS|了解商户支付与交易接入流程|alipay|opendocs.alipay.com/open/0h3gdq
+微信支付|S|辅助开发商户收款与支付功能|wechat pay|pay.weixin.qq.com/doc/v3/merchant/4035576700
+银联|M|探索银联支付与金融服务方案|unionpay|open.unionpay.com/tjweb/solution/detail?solId=613
+同花顺 iFinD|MS|检索金融终端数据与研究资料|ths|mcp.51ifind.com/
+同花顺问财|S|用自然语言筛选股票与行情数据|wencai|search.10jqka.com.cn/skillhub
+东方财富妙想|S|查找市场资讯、财报与研报|eastmoney|marketing.dfcfs.com/views/finskillshub/
+#云与开发
+阿里云|M|连接云产品 API 与资源管理服务|aliyun|api.aliyun.com/mcp
+腾讯云|MS|查询云资源，辅助运维管理|tencent|cloud.tencent.com/document/product/1278/131433
+华为云|MS|访问云服务接口与开发工具|huawei|github.com/huaweicloud/huaweicloud-mcp
+火山引擎|M|连接火山引擎云产品与 AI 服务|volcengine|github.com/volcengine/mcp-server
+百度智能云|M|探索百度云服务与模型工具|baidu|ai.baidu.com/ai-doc/REFERENCE/mm9tjwod0
+七牛云|M|管理对象存储与多媒体资源|qiniu|github.com/qiniu/qiniu-mcp-server
+智谱|M|为编程助手添加联网搜索能力|zhipu glm|docs.bigmodel.cn/cn/coding-plan/mcp/search-mcp-server
+Gitee|M|检索代码仓库与协作事项|码云 git|blog.gitee.com/2026/01/22/gitee-official-mcp-server-ai-code-repo/
+极狐 GitLab|M|管理代码项目与研发协作流程|gitlab|gitlab.cn/news/cmvg3kvmv000nv30iuo1aifgg
