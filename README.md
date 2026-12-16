@@ -43,7 +43,7 @@
 - **每周定时巡检与自动开 PR（`.github/workflows/auto-sync.yml`）**：每周一自动检查全量目录外链及 GitHub 仓库归档/迁移状态，并按 `scripts/sources.json` 官方组织白名单抓取新发布的 MCP、Skill 与 CLI 项目，校验后向 `auto/sync-catalog` 分支发起或更新 Pull Request，同时汇总异常链接与候选项目到滚动巡检 Issue。
 - **Issue 投稿自动收录（`.github/ISSUE_TEMPLATE/submit-service.yml` + `.github/workflows/issue-submit.yml`）**：通过「提交官方 MCP / Skill 服务」表单提交服务后，当仓库所有者创建或为其添加 `approved-for-ingest` 标签时，流水线会自动抓取官方文档、结构化入库并生成关联 PR。
 - **持续构建门禁（`.github/workflows/ci.yml`）**：在每次推送和 PR 时校验 `build.py` 编译一致性、内联 JS 语法、MCP/费用 1:1 标注与防密钥泄露规则。
-- **可选 AI 引擎 Secrets**：默认在 `models: read` 权限下尝试使用 GitHub Models (`openai/gpt-4o-mini`)；也可在仓库 Settings → Secrets and variables → Actions 中配置 `LLM_API_KEY`（兼容 OpenAI、DeepSeek、通义千问等），以及可选 `LLM_BASE_URL` 与 `LLM_MODEL`。未配置且无法调用模型时，流水线仍会自动产出链路巡检报告与候选仓库清单。
+- **AI 结构化入库配置（Secrets）**：在仓库 Settings → Secrets and variables → Actions 中配置 `LLM_API_KEY`（兼容 DeepSeek、通义千问、OpenAI、Gemini OpenAI 接口等），以及可选 `LLM_BASE_URL` 与 `LLM_MODEL` 后，流水线即可自动读取官方 README 生成结构化词条并发起 PR。未配置时仍会自动完成链接健康巡检与官方候选仓库清单汇总。
 - **本地命令**：
   - 构建与门禁：`python3 scripts/verify_build.py --check-clean`
   - 链接巡检：`python3 scripts/check_links.py --md-out /tmp/health.md`

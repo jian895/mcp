@@ -272,9 +272,6 @@ def _call_chat_completions(
         'Authorization': f'Bearer {api_key}',
         'User-Agent': USER_AGENT,
     }
-    if 'models.github.ai' in endpoint:
-        headers['Accept'] = 'application/vnd.github+json'
-        headers['X-GitHub-Api-Version'] = '2022-11-28'
 
     for attempt in range(2):
         body = json.dumps(payload).encode('utf8')
@@ -310,28 +307,21 @@ def extract_entry_with_llm(
     source_url: str,
     config: dict[str, Any],
     existing_names: list[str],
-    github_token: str,
     user_hints: dict[str, str] | None = None,
 ) -> tuple[dict[str, Any] | None, str, str]:
     llm_key = os.environ.get('LLM_API_KEY', '').strip()
     llm_base = os.environ.get('LLM_BASE_URL', '').strip() or 'https://api.openai.com/v1'
     llm_model = os.environ.get('LLM_MODEL', '').strip() or 'gpt-4o-mini'
-    enable_gh_models = os.environ.get('ENABLE_GITHUB_MODELS', '1').strip() != '0'
 
-    if llm_key:
-        endpoint = llm_base.rstrip('/')
-        if not endpoint.endswith('/chat/completions'):
-            endpoint += '/chat/completions'
-        backend_name = f'Custom OpenAI-Compatible ({llm_model})'
-        api_key = llm_key
-        model = llm_model
-    elif github_token and enable_gh_models:
-        endpoint = 'https://models.github.ai/inference/chat/completions'
-        model = os.environ.get('GITHUB_MODELS_MODEL', '').strip() or 'openai/gpt-4o-mini'
-        backend_name = f'GitHub Models ({model})'
-        api_key = github_token
-    else:
-        return None, 'none', 'No LLM_API_KEY or GITHUB_TOKEN available for extraction'
+    if not llm_key:
+        return None, '未配置 LLM_API_KEY（纯巡检清单模式）', 'UNCONFIGURED_LLM_API_KEY'
+
+    endpoint = llm_base.rstrip('/')
+    if not endpoint.endswith('/chat/completions'):
+        endpoint += '/chat/completions'
+    backend_name = f'OpenAI-Compatible ({llm_model})'
+    api_key = llm_key
+    model = llm_model
 
     hints_block = json.dumps(user_hints or {}, ensure_ascii=False)
     system_prompt = (
@@ -424,12 +414,14 @@ def run_discover(args: argparse.Namespace, config: dict[str, Any], token: str) -
             cand['url'],
             config,
             sorted(existing_names),
-            token,
         )
         llm_backend = backend
         if err:
             llm_error = err
-            skipped_notes.append(f"- `{cand['full_name']}` (★{cand['stars']}) — LLM 暂不可用 (`{err}`)")
+            if err == 'UNCONFIGURED_LLM_API_KEY':
+                skipped_notes.append(f"- `{cand['full_name']}` (★{cand['stars']}) — 等待接入 AI 或人工一键投稿（未配置 `LLM_API_KEY`）")
+            else:
+                skipped_notes.append(f"- `{cand['full_name']}` (★{cand['stars']}) — AI 提取失败 (`{err}`)")
             continue
         if raw_entry is None:
             continue
@@ -521,8 +513,8 @@ def run_discover(args: argparse.Namespace, config: dict[str, Any], token: str) -
 
     if llm_error and not accepted_entries:
         report_lines.append(
-            '> 提示：当前运行未能调用 AI 提取服务（如 GitHub Models 权限受限或未配置 `LLM_API_KEY`）。'
-            '可在仓库 Settings → Secrets 中配置 `LLM_API_KEY`（兼容 OpenAI / DeepSeek / 通义千问等）。\n'
+            '> 提示：若需自动 AI 结构化编写详情并开 PR，请在仓库 Settings → Secrets and variables → Actions 中添加 `LLM_API_KEY`'
+            '（兼容 DeepSeek / 通义千问 / OpenAI / Gemini OpenAI 兼容接口，可选配置 `LLM_BASE_URL` 与 `LLM_MODEL`）。\n'
         )
 
     report_md = '\n'.join(report_lines)
@@ -585,11 +577,13 @@ def run_issue(args: argparse.Namespace, config: dict[str, Any], token: str) -> i
         url,
         config,
         sorted(existing_names),
-        token,
         user_hints=fields,
     )
     if err or raw_entry is None:
-        write_status(f'AI 自动提取未完成（引擎 `{backend}`）：`{err}`。请维护者人工复核或配置 `LLM_API_KEY`。')
+        if err == 'UNCONFIGURED_LLM_API_KEY':
+            write_status('尚未在仓库 Secrets 配置 `LLM_API_KEY`，暂无法自动撰写结构化详情；请在仓库 Settings → Secrets and variables → Actions 添加后重新触发，或由维护者手工合并。')
+        else:
+            write_status(f'AI 自动提取未完成（引擎 `{backend}`）：`{err}`。请维护者人工复核或检查 `LLM_API_KEY` 配置。')
         return 0
     if raw_entry.get('eligible') is True and not raw_entry.get('path'):
         raw_entry['path'] = url
