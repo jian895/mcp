@@ -574,7 +574,6 @@
     if (x && wasHome) oldY = window.scrollY;
 
     $('#hero').hidden = !!x;
-    $('#indexRibbon').hidden = !!x;
     $('#workspace').hidden = !!x;
     detailEl.hidden = !x;
 
