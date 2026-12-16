@@ -1,0 +1,935 @@
+(() => {
+  'use strict';
+
+  const rawCatalog = `__CATALOG_DATA__`;
+  const guides = __GUIDES_DATA__;
+
+  const $ = (selector) => document.querySelector(selector);
+  const all = (selector) => [...document.querySelectorAll(selector)];
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  const ICONS = {
+    star: 'M12 2l3.1 6.4 7 1-5 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5-5 7-1z',
+    book: 'M12 6Q6 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
+    moon: 'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z',
+    sun: 'M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+    grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    list: 'M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13',
+    up: 'M5 12l7-7 7 7M12 5v15',
+    close: 'M6 6l12 12M18 6 6 18',
+    search: 'M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0M16 16l6 6',
+    go: 'M7 17 17 7M8 7h9v9',
+    back: 'M19 12H5M11 6l-6 6 6 6',
+    copy: 'M9 9h11v11H9zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1',
+    check: 'M5 13l4 4L19 7',
+    chevron: 'M6 9l6 6 6-6',
+    alert: 'M12 9v4M12 17h.01M10.3 3.9 1.8 18.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z'
+  };
+
+  const TYPES = { A: '全部', M: 'MCP', S: 'Skill', C: 'CLI' };
+  const FEE_OPTIONS = [
+    '免费接入',
+    '有免费额度',
+    '会员或席位',
+    '按量或积分',
+    '视云服务而定',
+    '待确认'
+  ];
+
+  const BRANDS = {
+    '高德地图': {
+      color: '#ffffff',
+      label: '高',
+      mark: '<path fill="#14c373" d="M1 9 21 20 8 42H1Z"/><path fill="#ffc331" d="M8 42 20 22 40 42Z"/><path fill="#2978ff" stroke="#fff" stroke-width="2" d="M4 18 38 4 23 39l-4-16z"/><path fill="#004edf" d="M19 23 35 8 23 36Z"/>'
+    },
+    '百度地图': {
+      color: '#ffffff',
+      label: '百',
+      mark: '<path fill="#40cf82" d="M0 0h42v42H0z"/><path fill="#3398ff" stroke="white" stroke-width="2" d="M0 13 40 41H0z"/><path stroke="white" stroke-width="4" d="M3 37 39 7"/><path fill="#ef3838" d="M22 36Q10 22 10 16a12 12 0 1 1 24 0q0 6-12 20"/><circle cx="22" cy="16" r="5" fill="white"/>'
+    },
+    '腾讯地图': {
+      color: '#ffffff',
+      label: '腾',
+      mark: '<path fill="#228dff" d="M21 40S4 25 4 18a17 17 0 1 1 34 0q0 7-17 22"/><path fill="#16d79a" d="M6 11q15-22 30 0l-15 9z"/><path fill="#ffd544" d="M6 12 21 21 9 27Z"/><circle cx="21" cy="18" r="8" fill="white"/>'
+    },
+    '滴滴出行': {
+      color: '#ffffff',
+      label: '滴',
+      mark: '<path fill="#ff7d00" d="M3 7h36v12a18 18 0 0 1-36 2h7a11 11 0 0 0 22-2v-5H3z"/>'
+    },
+    '美团': { color: '#ffd32b', label: '美团', twoChar: true, textColor: '#302509' },
+    '淘宝': { color: '#ff5500', label: '淘' },
+    '麦当劳中国': {
+      color: '#da1924',
+      label: 'M',
+      mark: '<path d="M6 34Q7 -14 21 15Q35 -14 36 34M21 15v18" stroke="#ffce15" stroke-width="4" fill="none"/>'
+    },
+    '瑞幸咖啡': { color: '#13398a', label: '瑞' },
+    '飞猪': { color: '#ffb515', label: '飞' },
+    '同程商旅': { color: '#00b9ac', label: '同' },
+    '飞书': { color: '#197afb', label: '飞' },
+    '钉钉': { color: '#138af8', label: '钉' },
+    '企业微信': { color: '#2679ef', label: '企' },
+    '腾讯文档': { color: '#3198fe', label: '文' },
+    '腾讯会议': { color: '#1474ff', label: '会' },
+    'WPS': { color: '#e94247', label: 'W' },
+    '金山文档': { color: '#2980f8', label: '金' },
+    '语雀': { color: '#14b576', label: '雀' },
+    'QQ邮箱': { color: '#f49421', label: '@' },
+    'Get笔记': { color: '#141415', label: 'G' },
+    'flomo': { color: '#13b279', label: 'f' },
+    '印象笔记': { color: '#00ab67', label: '印' },
+    '有道云笔记': { color: '#ef4756', label: '道' },
+    '微信读书': { color: '#3270c7', label: '读' },
+    '腾讯 ima': { color: '#234de8', label: 'i' },
+    '夸克网盘': { color: '#3246f3', label: '夸' },
+    '腾讯微云': { color: '#218aff', label: '微' },
+    '百度网盘': { color: '#268eff', label: '盘' },
+    '知乎': { color: '#1677ff', label: '知' },
+    '博查搜索': { color: '#3955cc', label: '博' },
+    '抖音开放平台': { color: '#141414', label: '♪' },
+    '巨量引擎': { color: '#1771ff', label: '巨' },
+    '企查查': { color: '#0082fe', label: '查' },
+    '天眼查': { color: '#169bee', label: '天' },
+    'MasterGo': { color: '#191a26', label: 'M' },
+    '墨刀': { color: '#f65043', label: '墨' },
+    'Pixso': { color: '#8455ea', label: 'P' },
+    '可灵': { color: '#17181d', label: 'K' },
+    'MiniMax': { color: '#ff485a', label: 'M' },
+    '网易云音乐': { color: '#eb2635', label: '云' },
+    '支付宝': { color: '#1677ff', label: '支' },
+    '微信支付': { color: '#06bf62', label: '微' },
+    '银联': { color: '#007894', label: '银' },
+    '同花顺 iFinD': { color: '#dd2733', label: 'i' },
+    '同花顺问财': { color: '#e63836', label: '问' },
+    '东方财富妙想': { color: '#fc612b', label: '妙' },
+    '阿里云': { color: '#ff6a00', label: '云' },
+    '腾讯云': { color: '#2383f8', label: '云' },
+    '华为云': { color: '#e82732', label: '华' },
+    '火山引擎': { color: '#2677ff', label: '火' },
+    '百度智能云': { color: '#196aff', label: '百' },
+    '七牛云': { color: '#087ac1', label: '七' },
+    '智谱': { color: '#3559cc', label: '智' },
+    'Gitee': { color: '#d93033', label: 'G' },
+    '极狐 GitLab': { color: '#f37425', label: '狐' }
+  };
+
+  const CTA_ACTIONS = {
+    wps: '申请企业试用',
+    meeting: '获取 Token 与技能包',
+    bocha: '申请 API Key',
+    minimax: '获取国内 API Key',
+    modao: '获取安装说明',
+    dingtalk: '打开 MCP 广场',
+    weread: '获取 API Key',
+    gitee: '获取项目文件',
+    youdao: '获取技能包',
+    didi: '获取 MCP Key',
+    amap: '查看快速接入',
+    mcd: '获取 MCP Token',
+    luckin: '获取连接凭证',
+    qcc: '选择接入工具',
+    unionpay: '获取服务包',
+    yinxiang: '前往技能商店',
+    douyin: '查看开通流程',
+    aliyun: '选择云服务',
+    ocean: '前往账号授权',
+    zhihu: '查看 MCP 配置',
+    flomo: '查看客户端教程'
+  };
+
+  const ENV_TEMPLATES = {
+    bocha: { BOCHA_API_KEY: 'YOUR_API_KEY' },
+    minimax: {
+      MINIMAX_API_KEY: 'YOUR_API_KEY',
+      MINIMAX_API_HOST: 'https://api.minimaxi.com',
+      MINIMAX_MCP_BASE_PATH: '/path/to/output'
+    },
+    qiniu: {
+      QINIU_ACCESS_KEY: 'YOUR_ACCESS_KEY',
+      QINIU_SECRET_KEY: 'YOUR_SECRET_KEY',
+      QINIU_REGION_NAME: 'YOUR_REGION',
+      QINIU_ENDPOINT_URL: 'YOUR_ENDPOINT',
+      QINIU_BUCKETS: 'YOUR_BUCKET'
+    }
+  };
+
+  const esc = (v) =>
+    String(v)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+
+  function icon(name, size = 15) {
+    const path = ICONS[name] || ICONS.grid;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+  }
+
+  function getStorage(key) {
+    try {
+      return JSON.parse(localStorage.getItem('atlas-' + key));
+    } catch {
+      return undefined;
+    }
+  }
+
+  function setStorage(key, value) {
+    try {
+      localStorage.setItem('atlas-' + key, JSON.stringify(value));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  // Parse catalog.txt
+  const cats = ['全部服务'];
+  const items = [];
+  for (const rawLine of rawCatalog.trim().split('\n')) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    if (line.startsWith('#')) {
+      cats.push(line.slice(1));
+    } else {
+      const [name, type, desc, alias, path] = line.split('|');
+      items.push({
+        name,
+        type,
+        desc,
+        alias,
+        url: 'https://' + path,
+        c: cats.length - 1,
+        id: items.length
+      });
+    }
+  }
+
+  const guide = (item) => guides[item.name];
+  const route = (item) => '#/service/' + guide(item).slug;
+
+  function feeTone(tag) {
+    if (!tag) return 'neutral';
+    if (tag.startsWith('免') || tag.startsWith('有')) return 'free';
+    if (tag.startsWith('会') || tag.startsWith('按')) return 'paid';
+    return 'neutral';
+  }
+
+  function renderLogo(item) {
+    const brand = BRANDS[item.name];
+    if (!brand) {
+      return `<span class="logo" style="background:#d64218" aria-hidden="true">${esc(item.name[0])}</span>`;
+    }
+    const cls = brand.twoChar ? 'logo logo-twochar' : 'logo';
+    const textStyle = brand.textColor ? `;color:${brand.textColor}` : '';
+    const inner = brand.mark
+      ? `<svg viewBox="0 0 42 42" aria-hidden="true">${brand.mark}</svg>`
+      : esc(brand.label);
+    return `<span class="${cls}" style="background:${brand.color}${textStyle}" aria-hidden="true">${inner}</span>`;
+  }
+
+  function renderFeeBadge(g) {
+    if (!g.fee) return '';
+    const tag = g.fee[0];
+    const tone = feeTone(tag);
+    return `<span class="fee-badge" data-fee-tone="${tone}"><span class="fee-dot" data-tone="${tone}" aria-hidden="true"></span>${esc(tag)}</span>`;
+  }
+
+  function renderTags(item) {
+    return Array.from(item.type, (k) => `<span class="tag tag-${k}">${TYPES[k]}</span>`).join('');
+  }
+
+  function setPressed(el, value) {
+    el.classList.toggle('on', value);
+    el.setAttribute('aria-pressed', String(value));
+  }
+
+  // Application State
+  const state = {
+    saved: new Set(getStorage('saved') || []),
+    fav: false,
+    cat: 0,
+    type: 'A',
+    fee: '',
+    query: '',
+    view: getStorage('view') ? 1 : 0,
+    dark: !!getStorage('dark')
+  };
+
+  let oldY = 0;
+  const homeTitle = document.title;
+  const detailEl = $('#detail');
+  const qInput = $('#q');
+  const clearQBtn = $('#clearQ');
+  const searchKbd = $('#searchKbd');
+
+  // Inject static button icons
+  all('[data-i]').forEach((el) => {
+    const size = el.classList.contains('search-box') ? 17 : 15;
+    el.insertAdjacentHTML('afterbegin', icon(el.dataset.i, size));
+  });
+  clearQBtn.innerHTML = icon('close', 14);
+
+  // Theme management
+  function applyTheme(dark) {
+    state.dark = dark;
+    document.body.classList.toggle('dark', dark);
+    $('#themeColor').setAttribute('content', dark ? '#131210' : '#f3efe6');
+    const themeBtn = $('#theme');
+    themeBtn.innerHTML = `${icon(dark ? 'sun' : 'moon', 15)}<span class="nav-label">${dark ? '浅色' : '暗色'}</span>`;
+    themeBtn.setAttribute('aria-label', dark ? '切换浅色模式' : '切换暗色模式');
+  }
+  applyTheme(state.dark);
+
+  // Cover ledger stats & summary
+  const mCount = items.filter((x) => x.type.includes('M')).length;
+  const sCount = items.filter((x) => x.type.includes('S')).length;
+  const cCount = items.filter((x) => x.type.includes('C')).length;
+  $('#statM').textContent = pad2(mCount);
+  $('#statS').textContent = pad2(sCount);
+  $('#statC').textContent = pad2(cCount);
+  $('#summary').textContent = `收录 ${items.length} 个国内工具服务，覆盖 ${cats.length - 1} 大场景。按协议、费用或场景索引，直达接入文档与项目仓库。`;
+
+  const feeAnnotatedCount = items.filter((x) => guide(x).fee).length;
+  $('#feeHint').textContent = `已标注 ${feeAnnotatedCount} 项 MCP · 订单和模型费用另计`;
+
+  // Initialize Indexed Category Ribbon
+  $('#sidebar').innerHTML = cats
+    .map(
+      (name, idx) =>
+        `<button class="cat-btn" type="button" data-cat="${idx}">` +
+        `<span class="cat-idx">${pad2(idx)}</span>` +
+        `<span>${esc(name)}</span>` +
+        `<span class="cat-count"></span>` +
+        `</button>`
+    )
+    .join('');
+
+  // Initialize Type Tabs
+  $('#typeTabs').innerHTML = Object.entries(TYPES)
+    .map(([key, label]) => `<button type="button" data-type="${key}">${label}</button>`)
+    .join('');
+
+  // Initialize View Switcher
+  $('#viewToggle').innerHTML =
+    `<button type="button" data-view="0" aria-label="矩阵视图">${icon('grid', 14)}<span>矩阵</span></button>` +
+    `<button type="button" data-view="1" aria-label="列表视图">${icon('list', 14)}<span>列表</span></button>`;
+
+  function applyView(viewIdx) {
+    state.view = viewIdx ? 1 : 0;
+    $('#grid').classList.toggle('list', !!state.view);
+    all('#viewToggle button').forEach((btn, idx) => setPressed(btn, idx === state.view));
+    setStorage('view', state.view);
+  }
+  applyView(state.view);
+
+  function matchesSearch(item) {
+    const raw = state.query.trim().toLowerCase();
+    if (!raw) return true;
+    const g = guide(item);
+    const haystack = [
+      item.name,
+      item.desc,
+      item.alias,
+      cats[item.c],
+      ...Array.from(item.type, (k) => TYPES[k]),
+      g.mode,
+      g.fee?.[0] || ''
+    ]
+      .join(' ')
+      .toLowerCase();
+    return raw.split(/\s+/).every((term) => haystack.includes(term));
+  }
+
+  function renderFeePills(poolForFees) {
+    const allBtn =
+      `<button class="fee-pill${state.fee === '' ? ' on' : ''}" type="button" data-fee="" aria-pressed="${state.fee === ''}">` +
+      `<span>全部</span><span class="fee-pill-count">${poolForFees.length}</span></button>`;
+
+    const optionBtns = FEE_OPTIONS.map((feeName) => {
+      const count = poolForFees.filter((x) => guide(x).fee?.[0] === feeName).length;
+      const isOn = state.fee === feeName;
+      const tone = feeTone(feeName);
+      const cls = ['fee-pill', isOn ? 'on' : '', count === 0 && !isOn ? 'is-zero' : '']
+        .filter(Boolean)
+        .join(' ');
+      return (
+        `<button class="${cls}" type="button" data-fee="${esc(feeName)}" aria-pressed="${isOn}">` +
+        `<span class="fee-dot" data-tone="${tone}" aria-hidden="true"></span>` +
+        `<span>${esc(feeName)}</span>` +
+        `<span class="fee-pill-count">${count}</span></button>`
+      );
+    }).join('');
+
+    $('#feePills').innerHTML = allBtn + optionBtns;
+  }
+
+  function renderActiveFilters() {
+    const chips = [];
+    if (state.fav) chips.push({ key: 'fav', prefix: '范围', value: '仅看收藏' });
+    if (state.cat !== 0) chips.push({ key: 'cat', prefix: '分类', value: cats[state.cat] });
+    if (state.type !== 'A') chips.push({ key: 'type', prefix: '协议', value: TYPES[state.type] });
+    if (state.fee !== '') chips.push({ key: 'fee', prefix: '费用', value: state.fee });
+    if (state.query.trim() !== '') {
+      chips.push({ key: 'query', prefix: '检索', value: state.query.trim() });
+    }
+
+    const bar = $('#activeFilters');
+    if (chips.length === 0) {
+      bar.hidden = true;
+      $('#filterChips').innerHTML = '';
+      return;
+    }
+
+    bar.hidden = false;
+    $('#filterChips').innerHTML = chips
+      .map(
+        (c) =>
+          `<button class="filter-chip" type="button" data-clear="${c.key}" aria-label="移除筛选 ${esc(c.prefix)} ${esc(c.value)}">` +
+          `<span class="chip-prefix">${esc(c.prefix)}：</span><span>${esc(c.value)}</span>${icon('close', 12)}</button>`
+      )
+      .join('');
+  }
+
+  function syncFavBadge() {
+    const count = state.saved.size;
+    const badge = $('#favCount');
+    badge.textContent = String(count);
+    badge.hidden = count === 0;
+    setPressed($('#fav'), state.fav);
+  }
+
+  function render() {
+    const basePool = items.filter(
+      (x) =>
+        (!state.fav || state.saved.has(x.url)) &&
+        (state.type === 'A' || x.type.includes(state.type)) &&
+        matchesSearch(x)
+    );
+
+    const poolForCats = basePool.filter((x) => !state.fee || guide(x).fee?.[0] === state.fee);
+    const poolForFees = basePool.filter((x) => !state.cat || x.c === state.cat);
+    const shown = poolForCats.filter((x) => !state.cat || x.c === state.cat);
+
+    // Update category ribbon counts & active state
+    all('#sidebar .cat-btn').forEach((btn, idx) => {
+      setPressed(btn, idx === state.cat);
+      btn.querySelector('.cat-count').textContent = String(
+        poolForCats.filter((x) => !idx || x.c === idx).length
+      );
+    });
+
+    // Update cover stat cells & type tabs
+    all('.stat-cell').forEach((btn) => {
+      setPressed(btn, btn.dataset.statType === state.type);
+    });
+    all('#typeTabs button').forEach((btn) => {
+      setPressed(btn, btn.dataset.type === state.type);
+    });
+
+    renderFeePills(poolForFees);
+    renderActiveFilters();
+    syncFavBadge();
+
+    const hasQuery = state.query.trim().length > 0;
+    clearQBtn.hidden = !hasQuery;
+    searchKbd.hidden = hasQuery;
+
+    $('#headingCode').textContent = state.fav ? 'SAVED' : 'CAT ' + pad2(state.cat);
+    $('#heading').textContent = state.fav ? '我的收藏' : cats[state.cat];
+    $('#resultCount').textContent = `${shown.length} / ${items.length}`;
+
+    $('#empty').hidden = shown.length > 0;
+    $('#emptyText').textContent =
+      state.fav && state.saved.size === 0
+        ? '还没有收藏条目，点击右上角星标即可加入收藏。'
+        : '没有符合当前筛选条件的服务';
+
+    $('#grid').innerHTML = shown
+      .map((x) => {
+        const g = guide(x);
+        const isSaved = state.saved.has(x.url);
+        const feeBadge = renderFeeBadge(g);
+        return (
+          `<article class="cell">` +
+          `<div class="cell-top">` +
+          `<span class="cell-num">NO. ${pad2(x.id + 1)}</span>` +
+          `<span class="cell-cat-tag">${esc(cats[x.c])}</span>` +
+          `<button class="star-btn${isSaved ? ' on' : ''}" type="button" data-id="${x.id}" aria-label="${isSaved ? '取消收藏' : '收藏'} ${esc(x.name)}" aria-pressed="${isSaved}">${icon('star', 15)}</button>` +
+          `</div>` +
+          `<div class="cell-head">` +
+          `${renderLogo(x)}` +
+          `<div class="cell-title-wrap">` +
+          `<a class="cell-link" href="${route(x)}">${esc(x.name)}</a>` +
+          `<div class="cell-mode">${esc(g.mode)}</div>` +
+          `</div>` +
+          `</div>` +
+          `<p class="cell-desc">${esc(x.desc)}</p>` +
+          `<div class="cell-foot">` +
+          `<div class="card-tags">${renderTags(x)}</div>` +
+          `<div class="cell-right">${feeBadge || '<span class="more-hint">查看详情</span>'}<span class="cell-arrow">${icon('go', 13)}</span></div>` +
+          `</div>` +
+          `</article>`
+        );
+      })
+      .join('');
+  }
+
+  function resetAll(favOnly = false) {
+    oldY = 0;
+    state.fav = favOnly;
+    state.cat = 0;
+    state.type = 'A';
+    state.fee = '';
+    state.query = '';
+    qInput.value = '';
+    const ribbon = $('#sidebar');
+    if (ribbon) ribbon.scrollLeft = 0;
+    if (location.hash) {
+      location.hash = '';
+    } else {
+      render();
+      scrollTo(0, 0);
+    }
+  }
+
+  // Code formatting & syntax highlighting
+  function codeFor(g) {
+    const s = g.code;
+    if (!s) return '';
+    if (!/^[@!]/.test(s)) return s.split('~').join('\n');
+    const [cmd, ...args] = s.slice(1).split(' ');
+    const config =
+      s[0] === '@'
+        ? { url: cmd, headers: args.length ? { Authorization: 'Bearer ' + args[0] } : undefined }
+        : { command: cmd, args, env: ENV_TEMPLATES[g.slug] };
+    return JSON.stringify({ mcpServers: { [g.slug]: config } }, null, 2);
+  }
+
+  function highlightPlaceholders(escapedText) {
+    return escapedText.replace(
+      /(YOUR_[A-Z0-9_]+|\/path\/to\/[^\s&"'<]+)/g,
+      '<span class="tok-ph">$1</span>'
+    );
+  }
+
+  function highlightCode(code, isJson) {
+    if (!isJson) {
+      return code
+        .split('\n')
+        .map((line) => `<span class="cmd-line">${highlightPlaceholders(esc(line))}</span>`)
+        .join('');
+    }
+    return esc(code).replace(/(&quot;.*?&quot;)(\s*:)?/g, (_, str, colon) => {
+      if (colon) {
+        return `<span class="tok-key">${str}</span>${colon}`;
+      }
+      return `<span class="tok-str">${highlightPlaceholders(str)}</span>`;
+    });
+  }
+
+  async function copyText(btn, value, originalHtml) {
+    const prevHtml = originalHtml || btn.innerHTML;
+    try {
+      await navigator.clipboard.writeText(value);
+      btn.disabled = true;
+      btn.innerHTML = `${icon('check', 14)}<span>已复制</span>`;
+      setTimeout(() => {
+        btn.innerHTML = prevHtml;
+        btn.disabled = false;
+      }, 1500);
+    } catch {
+      const dialog = $('#copyFallback');
+      const textarea = dialog.querySelector('textarea');
+      textarea.value = value;
+      dialog.showModal();
+      textarea.select();
+    }
+  }
+
+  function feeCardHtml(g) {
+    if (!g.fee) return '';
+    const [tag, note, url] = g.fee;
+    const tone = feeTone(tag);
+    return (
+      `<div class="fee-card">` +
+      `<div class="fee-card-head">` +
+      `<span class="fee-badge" data-fee-tone="${tone}"><span class="fee-dot" data-tone="${tone}" aria-hidden="true"></span>${esc(tag)}</span>` +
+      (url
+        ? `<a class="fee-source-link" target="_blank" rel="noopener noreferrer" href="${esc(url)}">计费依据${icon('go', 12)}</a>`
+        : '') +
+      `</div>` +
+      `<p>${esc(note)}</p>` +
+      `<small>2026-12-15 整理 · 具体额度以账户为准</small>` +
+      `</div>`
+    );
+  }
+
+  function externalLink(href, label, cls = '') {
+    return `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(label)}${icon('go', 14)}</a>`;
+  }
+
+  function showRoute() {
+    const x = items.find((item) => route(item) === location.hash);
+    const wasHome = detailEl.hidden;
+    if (x && wasHome) oldY = window.scrollY;
+
+    $('#hero').hidden = !!x;
+    $('#indexRibbon').hidden = !!x;
+    $('#workspace').hidden = !!x;
+    detailEl.hidden = !x;
+
+    if (!x) {
+      document.title = homeTitle;
+      render();
+      if (!wasHome) scrollTo(0, oldY);
+      return;
+    }
+
+    const g = guide(x);
+    const code = codeFor(g);
+    const isJson = /^[@!]/.test(g.code);
+    const pending = g.mode === '待核实';
+    const related = items.filter((y) => y !== x && y.c === x.c).slice(0, 3);
+    const altUrl = g.link ? 'https://' + g.link : x.url;
+    const actionLabel =
+      CTA_ACTIONS[g.slug] ||
+      (pending
+        ? '查看平台入口'
+        : altUrl.includes('github.com')
+          ? '获取项目文件'
+          : '前往接入页面');
+    const isSaved = state.saved.has(x.url);
+    const favBtnHtml = (savedFlag) =>
+      `${icon('star', 14)}<span>${savedFlag ? '已收藏' : '收藏'}</span>`;
+    const sourceHost = new URL(x.url).hostname.replace(/^www\./, '');
+
+    document.title = `${x.name} · 用途与安装 | MCP Atlas`;
+
+    detailEl.innerHTML = `
+      <nav class="trail" aria-label="面包屑导航">
+        <button id="back" class="trail-btn" type="button">${icon('back', 14)}<span>返回目录</span></button>
+        <span aria-hidden="true">/</span>
+        <button id="crumbCat" class="trail-cat" type="button">${pad2(x.c)} ${esc(cats[x.c])}</button>
+        <span aria-hidden="true">/</span>
+        <span class="trail-current">${esc(x.name)}</span>
+      </nav>
+
+      <header class="detail-masthead">
+        <div class="detail-identity">
+          ${renderLogo(x)}
+          <div class="detail-title-group">
+            <div class="detail-kicker">
+              <span>NO. ${pad2(x.id + 1)}</span>
+              <span aria-hidden="true">/</span>
+              <span>${esc(cats[x.c])}</span>
+            </div>
+            <h1>${esc(x.name)}</h1>
+            <p class="detail-desc">${esc(x.desc)}</p>
+            <div class="card-tags">${renderTags(x)}</div>
+          </div>
+        </div>
+        <div class="detail-actions">
+          ${externalLink(altUrl, actionLabel, 'btn-primary')}
+          <div class="btn-secondary-row">
+            <button id="saveOne" class="btn-bookmark${isSaved ? ' on' : ''}" type="button" aria-label="收藏此服务" aria-pressed="${isSaved}">${favBtnHtml(isSaved)}</button>
+            <button id="share" class="share-btn" type="button">${icon('copy', 13)}<span>分享链接</span></button>
+          </div>
+        </div>
+      </header>
+
+      <div class="detail-layout">
+        <div class="detail-main">
+          <section class="detail-section" aria-labelledby="secUses">
+            <div class="section-head">
+              <span class="section-num">01 /</span>
+              <h2 id="secUses">能做什么</h2>
+            </div>
+            <div class="duo">
+              ${g.uses
+                .map(
+                  ([title, body]) =>
+                    `<div class="duo-item"><h3>${esc(title)}</h3><p>${esc(body)}</p></div>`
+                )
+                .join('')}
+            </div>
+            <div class="prompt-box">
+              <div class="prompt-head">
+                <span>PROMPT // 可以这样问</span>
+                <button id="copyPrompt" class="copy-btn" type="button">${icon('copy', 12)}<span>复制示例</span></button>
+              </div>
+              <p>${esc(g.prompt)}</p>
+            </div>
+          </section>
+
+          <section class="detail-section" aria-labelledby="secSetup">
+            <div class="section-head">
+              <span class="section-num">02 /</span>
+              <h2 id="secSetup">怎么安装</h2>
+            </div>
+            ${
+              pending
+                ? `<div class="pending-notice">${icon('alert', 16)}<span>暂未核实完整安装步骤，以下为获取建议。</span></div>`
+                : ''
+            }
+            <ol class="steps">
+              ${g.steps.map((step) => `<li>${esc(step)}</li>`).join('')}
+            </ol>
+            ${
+              code
+                ? `<p class="code-note">${
+                    isJson
+                      ? '将示例合并到客户端的 mcpServers 配置中，在本地替换占位符。'
+                      : '在助手运行的设备上逐行执行，先核对来源并替换示例路径。'
+                  }</p>`
+                : ''
+            }
+            ${
+              code
+                ? `<div class="codebox"><div class="codebox-head"><span>${
+                    isJson ? 'MCP CONFIG · JSON' : 'TERMINAL · SHELL'
+                  }</span><button id="copyCode" class="codebox-copy" type="button">${icon('copy', 12)}<span>${
+                    isJson ? '复制配置' : '复制命令'
+                  }</span></button></div><pre><code>${highlightCode(code, isJson)}</code></pre></div>`
+                : ''
+            }
+          </section>
+
+          <section class="detail-section" aria-labelledby="secFaq">
+            <div class="section-head">
+              <span class="section-num">03 /</span>
+              <h2 id="secFaq">常见问题</h2>
+            </div>
+            <details class="faq" open>
+              <summary><span>${esc(g.question)}</span><span class="faq-chevron">${icon('chevron', 15)}</span></summary>
+              <p>${esc(g.answer)}</p>
+            </details>
+          </section>
+        </div>
+
+        <aside class="detail-rail" aria-label="服务参数">
+          <div class="rail-sticky">
+            <h3 class="rail-heading">SPEC // 档案参数</h3>
+            <dl class="spec-table">
+              <div class="spec-row"><dt>接入方式</dt><dd>${esc(g.mode)}</dd></div>
+              <div class="spec-row"><dt>前置条件</dt><dd>${esc(g.req)}</dd></div>
+              <div class="spec-row"><dt>工具类型</dt><dd><div class="card-tags">${renderTags(x)}</div></dd></div>
+              <div class="spec-row"><dt>所属场景</dt><dd><button id="railCat" class="rail-cat-btn" type="button">${esc(cats[x.c])}</button></dd></div>
+            </dl>
+            ${feeCardHtml(g)}
+            <div class="rail-sources">
+              ${externalLink(x.url, `查看原文 · ${sourceHost}`, 'ref-link')}
+              <small class="stamp">2026-12-15 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="related" aria-label="同类服务">
+        <div class="related-head">
+          <h3>同类服务</h3>
+          <span>CAT ${pad2(x.c)} · ${esc(cats[x.c])}</span>
+        </div>
+        <div class="related-grid">
+          ${related
+            .map(
+              (y) =>
+                `<a class="related-card" href="${route(y)}">` +
+                `<div class="related-top">${renderLogo(y)}<span class="related-name">${esc(y.name)}</span><span class="cell-arrow">${icon('go', 13)}</span></div>` +
+                `<p class="related-desc">${esc(y.desc)}</p>` +
+                `<div class="card-tags">${renderTags(y)}</div>` +
+                `</a>`
+            )
+            .join('')}
+        </div>
+      </section>
+    `;
+
+    const jumpCategory = () => {
+      state.fav = false;
+      state.cat = x.c;
+      oldY = 0;
+      location.hash = '';
+    };
+
+    $('#back').onclick = () => {
+      location.hash = '';
+    };
+    $('#crumbCat').onclick = jumpCategory;
+    $('#railCat').onclick = jumpCategory;
+
+    const saveBtn = $('#saveOne');
+    saveBtn.onclick = () => {
+      state.saved.has(x.url) ? state.saved.delete(x.url) : state.saved.add(x.url);
+      setStorage('saved', [...state.saved]);
+      const nowSaved = state.saved.has(x.url);
+      setPressed(saveBtn, nowSaved);
+      saveBtn.innerHTML = favBtnHtml(nowSaved);
+      syncFavBadge();
+    };
+
+    const copyPromptBtn = $('#copyPrompt');
+    copyPromptBtn.onclick = () => copyText(copyPromptBtn, g.prompt);
+
+    if (code) {
+      const copyCodeBtn = $('#copyCode');
+      copyCodeBtn.onclick = () => copyText(copyCodeBtn, code);
+    }
+
+    const shareBtn = $('#share');
+    if (location.protocol === 'file:') {
+      shareBtn.hidden = true;
+    } else {
+      shareBtn.onclick = () => copyText(shareBtn, location.href);
+    }
+
+    scrollTo(0, 0);
+  }
+
+  // Event Bindings
+  $('#brandHome').onclick = (e) => {
+    e.preventDefault();
+    resetAll(false);
+  };
+
+  $('#fav').onclick = () => {
+    if (!state.fav) {
+      resetAll(true);
+    } else {
+      state.fav = false;
+      if (location.hash) {
+        location.hash = '';
+      } else {
+        render();
+      }
+    }
+  };
+
+  $('.ledger-stats').onclick = (e) => {
+    const btn = e.target.closest('.stat-cell');
+    if (!btn) return;
+    const t = btn.dataset.statType;
+    state.type = state.type === t ? 'A' : t;
+    render();
+  };
+
+  $('#sidebar').onclick = (e) => {
+    const btn = e.target.closest('.cat-btn');
+    if (!btn) return;
+    state.cat = Number(btn.dataset.cat);
+    render();
+    if (window.scrollY > $('#hero').offsetHeight + 48) {
+      $('#workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  $('#typeTabs').onclick = (e) => {
+    const btn = e.target.closest('button[data-type]');
+    if (!btn) return;
+    state.type = btn.dataset.type;
+    render();
+  };
+
+  $('#viewToggle').onclick = (e) => {
+    const btn = e.target.closest('button[data-view]');
+    if (!btn) return;
+    applyView(Number(btn.dataset.view));
+  };
+
+  $('#feePills').onclick = (e) => {
+    const btn = e.target.closest('.fee-pill');
+    if (!btn) return;
+    const fee = btn.dataset.fee;
+    state.fee = state.fee === fee && fee !== '' ? '' : fee;
+    render();
+  };
+
+  $('#filterChips').onclick = (e) => {
+    const btn = e.target.closest('.filter-chip');
+    if (!btn) return;
+    const key = btn.dataset.clear;
+    if (key === 'fav') state.fav = false;
+    else if (key === 'cat') state.cat = 0;
+    else if (key === 'type') state.type = 'A';
+    else if (key === 'fee') state.fee = '';
+    else if (key === 'query') {
+      state.query = '';
+      qInput.value = '';
+    }
+    render();
+  };
+
+  $('#clearFilters').onclick = () => resetAll(false);
+  $('#emptyReset').onclick = () => resetAll(false);
+
+  qInput.oninput = () => {
+    state.query = qInput.value;
+    render();
+  };
+
+  clearQBtn.onclick = () => {
+    state.query = '';
+    qInput.value = '';
+    render();
+    qInput.focus();
+  };
+
+  $('#grid').onclick = (e) => {
+    const btn = e.target.closest('.star-btn');
+    if (!btn) return;
+    const id = btn.dataset.id;
+    const item = items[id];
+    if (!item) return;
+    state.saved.has(item.url) ? state.saved.delete(item.url) : state.saved.add(item.url);
+    setStorage('saved', [...state.saved]);
+    render();
+    $(`[data-id="${id}"]`)?.focus({ preventScroll: true });
+  };
+
+  $('#theme').onclick = () => {
+    applyTheme(!state.dark);
+    setStorage('dark', state.dark);
+  };
+
+  const helpDialog = $('#helpDialog');
+  $('#help').onclick = () => helpDialog.showModal();
+  $('#footerHelp').onclick = () => helpDialog.showModal();
+  $('#closeHelp').onclick = () => helpDialog.close();
+  helpDialog.onclick = (e) => {
+    if (e.target === helpDialog) helpDialog.close();
+  };
+
+  const copyDialog = $('#copyFallback');
+  $('#closeCopy').onclick = () => copyDialog.close();
+  copyDialog.onclick = (e) => {
+    if (e.target === copyDialog) copyDialog.close();
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if (helpDialog.open || copyDialog.open) return;
+    if (detailEl.hidden) {
+      if (e.key === '/' && document.activeElement !== qInput) {
+        e.preventDefault();
+        qInput.focus();
+      } else if (e.key === 'Escape' && document.activeElement === qInput) {
+        if (qInput.value) {
+          state.query = '';
+          qInput.value = '';
+          render();
+        } else {
+          qInput.blur();
+        }
+      }
+    } else if (e.key === 'Escape') {
+      location.hash = '';
+    }
+  });
+
+  window.addEventListener('scroll', () => {
+    $('#up').hidden = window.scrollY < 420;
+  });
+  $('#up').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+
+  history.scrollRestoration = 'manual';
+  window.addEventListener('hashchange', showRoute);
+  showRoute();
+})();

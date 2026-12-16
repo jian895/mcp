@@ -10,7 +10,7 @@
 
 ## 维护
 
-编辑 src/catalog.txt，每条记录一行，使用半角竖线分隔名称、类型、简述、检索别名、去掉 https:// 的链接。类型 M 表示 MCP，S 表示 Skill，C 表示 CLI，可组合。以 # 开头的行是分类。每次修改后运行 python3 build.py 并提交更新的数据和 index.html。页面样式和行为在 src/template.html，新增服务默认展示首字，新增分类请同步更新 symbols 图标列表。
+编辑 src/catalog.txt，每条记录一行，使用半角竖线分隔名称、类型、简述、检索别名、去掉 https:// 的链接。类型 M 表示 MCP，S 表示 Skill，C 表示 CLI，可组合。以 # 开头的行是分类。每次修改后运行 python3 build.py 并提交更新的数据和 index.html。页面结构在 src/template.html，样式在 src/styles.css，交互逻辑在 src/app.js；新增服务可在 BRANDS 中补充图标配置（未配置时默认展示首字），新增分类请同步更新 CATEGORY_SYMBOLS 图标列表。
 
 ## 产品规划
 
