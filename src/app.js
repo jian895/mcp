@@ -152,7 +152,8 @@
     '腾讯云开发 CloudBase': { color: '#006eff', label: '云' },
     '阿里云云效': { color: '#ff6a00', label: '效' },
     'Apifox': { color: '#f24e63', label: 'A' },
-    'OceanBase': { color: '#0068ff', label: 'O' }
+    'OceanBase': { color: '#0068ff', label: 'O' },
+    'AntV Chart Visualization Skills': { color: '#1890ff', label: 'AV', twoChar: true }
   };
 
   const CTA_ACTIONS = {

@@ -59,6 +59,7 @@ MiniMax|M|生成语音、音乐与多媒体内容|海螺|github.com/MiniMax-AI/M
 AntV 图表|MS|生成 26 种可视化统计图表、流程图、思维导图与地图|antv chart 图表 可视化|github.com/antvis/mcp-server-chart
 Vidu 生数科技|M|文生视频、图生视频与首尾帧参考视频生成|vidu shengshu 视频|github.com/shengshu-ai/vidu-mcp
 LibTV 哩布哩布|S|调用 AI 生图、生视频会话并批量下载创作结果|liblib libtv 生图 视频|github.com/libtv-labs/libtv-skills
+AntV Chart Visualization Skills|SC|AntV 官方开源的图表可视化 Skills 合集：为 Claude Code 等 Agent 提供 26+ 图表类型生成、G2 v5 / G6 v5 / X6 v3 代码生成、GPT-Vis…|antv-chart-visualization-skills|github.com/antvis/chart-visualization-skills
 #支付与金融
 支付宝|MS|了解商户支付与交易接入流程|alipay|opendocs.alipay.com/open/0h3gdq
 微信支付|S|辅助开发商户收款与支付功能|wechat pay|pay.weixin.qq.com/doc/v3/merchant/4035576700

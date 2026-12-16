@@ -2123,5 +2123,30 @@
       "MCP 服务集合 Apache-2.0 开源；自建社区版免费，连接 OBCloud 云实例按云服务配置计费。",
       "https://github.com/oceanbase/awesome-oceanbase-mcp"
     ]
+  },
+  "AntV Chart Visualization Skills": {
+    "slug": "antv-chart-visualization-skills",
+    "mode": "本地 CLI",
+    "req": "Node.js 与 npx 环境；Claude Code 或任意支持 Skills 的 Agent 客户端。",
+    "steps": [
+      "确认本机已安装 Node.js 与 npx，可直接在终端运行 npx 命令。",
+      "在终端执行 npx skills add antvis/chart-visualization-skills 安装全部技能；Claude Code 用户可改用 /plugin marketplace add antvis/chart-visualization-skills 添加插件市场。",
+      "重启或刷新 Agent 会话，用中文描述数据与图表诉求（如「把这份季度数据画成堆叠柱状图」）即可触发对应 Skill。"
+    ],
+    "prompt": "用 chart-visualization 技能把我提供的这份时间序列数据画成图表，自动选择最合适的图表类型并给出可渲染的配置。",
+    "code": "!npx skills add antvis/chart-visualization-skills~# Claude Code 内执行: /plugin marketplace add antvis/chart-visualization-skills",
+    "link": "www.npmjs.com/package/@antv/chart-visualization-skills",
+    "question": "AntV 的图表可视化 Skills 怎么安装到 Claude Code 或其他 Agent 里用？",
+    "answer": "这是 AntV 官方开源的 Skills 合集，安装有两种方式：终端跑 npx skills add antvis/chart-visualization-skills 即可给多个 Agent 安装全部技能；Claude Code 用户可在会话内执行 /plugin marketplace add antvis/chart-visualization-skills 添加插件市场。安装后包含 chart-visualization（26+ 图表类型自动选型出图）、antv-g2-chart（G2 v5 统计图表代码）、antv-g6-graph（G6 v5 关系图/树图代码）、antv-x6-editor（X6 v3 交互式图编辑器）、antv-gpt-vis（GPT-Vis 语法/代码双模式）、antv-infographic（50+ 信息图模板）、antv-t8-ntv（T8 数据叙事文本）、icon-retrieval（图标 SVG 检索）等技能，直接用自然语言下指令即可触发，无需额外配置密钥。",
+    "uses": [
+      [
+        "自然语言出图",
+        "描述数据与图表诉求，模型自动从 26+ 类型中选型并生成可渲染图表。"
+      ],
+      [
+        "前端图表代码",
+        "按 G2 v5 / G6 v5 / X6 v3 官方实践生成可直接运行的统计图与关系图代码。"
+      ]
+    ]
   }
 }
