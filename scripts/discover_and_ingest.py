@@ -15,6 +15,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
@@ -243,7 +244,7 @@ def parse_issue_form(body: str) -> dict[str, str]:
 
 
 def _parse_json_object(text: str) -> dict[str, Any]:
-    s = text.strip()
+    s = re.sub(r'<think>.*?</think>', '', text, flags=re.S).strip()
     fence = re.search(r'```(?:json)?\s*(\{.*\})\s*```', s, re.S)
     if fence:
         s = fence.group(1).strip()
@@ -261,45 +262,66 @@ def _call_chat_completions(
     model: str,
     messages: list[dict[str, str]],
 ) -> tuple[dict[str, Any] | None, str]:
-    payload: dict[str, Any] = {
+    is_opencode = 'opencode.ai' in endpoint.lower()
+    base_payload: dict[str, Any] = {
         'model': model,
         'messages': messages,
         'temperature': 0.2,
         'response_format': {'type': 'json_object'},
     }
+    if is_opencode:
+        base_payload['reasoning_effort'] = 'low'
+
     headers = {
         'Content-Type': 'application/json',
         'Authorization': f'Bearer {api_key}',
         'User-Agent': USER_AGENT,
     }
+    if is_opencode:
+        headers['x-opencode-session'] = f'ses_{uuid.uuid4().hex[:16]}'
+        headers['x-opencode-client'] = 'ga-fyi-bot'
 
-    for attempt in range(2):
-        body = json.dumps(payload).encode('utf8')
-        req = urllib.request.Request(endpoint, data=body, headers=headers, method='POST')
-        try:
-            with urllib.request.urlopen(req, timeout=45) as resp:
-                status_code = resp.getcode()
-                raw_text = resp.read().decode('utf8', errors='replace')
-                try:
-                    data = json.loads(raw_text)
-                except json.JSONDecodeError:
-                    return None, f'Non-JSON HTTP {status_code} ({len(raw_text)}B): {raw_text[:160]!r}'
-                content = ((data.get('choices') or [{}])[0].get('message') or {}).get('content') or ''
-                if not content.strip():
-                    return None, f'Empty model content (HTTP {status_code}): {raw_text[:160]!r}'
-                try:
-                    return _parse_json_object(content), ''
-                except Exception as pexc:
-                    return None, f'Invalid JSON in model reply ({type(pexc).__name__}): {content[:160]!r}'
-        except urllib.error.HTTPError as exc:
-            err_text = exc.read().decode('utf8', errors='replace')[:300]
-            if attempt == 0 and exc.code == 400 and 'response_format' in payload:
-                payload.pop('response_format', None)
-                continue
-            return None, f'HTTP {exc.code}: {err_text}'
-        except Exception as exc:
-            return None, f'{type(exc).__name__}: {exc}'
-    return None, 'Unknown LLM request failure'
+    endpoints = [endpoint]
+    if endpoint.rstrip('/') == 'https://opencode.ai/inference/go/openai/v1/chat/completions':
+        endpoints.append('https://opencode.ai/zen/go/v1/chat/completions')
+
+    last_err = 'Unknown LLM request failure'
+    for ep_idx, ep in enumerate(endpoints):
+        cur_payload = dict(base_payload)
+        for _ in range(3):
+            body = json.dumps(cur_payload).encode('utf8')
+            req = urllib.request.Request(ep, data=body, headers=headers, method='POST')
+            try:
+                with urllib.request.urlopen(req, timeout=90) as resp:
+                    status_code = resp.getcode()
+                    raw_text = resp.read().decode('utf8', errors='replace')
+                    try:
+                        data = json.loads(raw_text)
+                    except json.JSONDecodeError:
+                        return None, f'Non-JSON HTTP {status_code} ({len(raw_text)}B): {raw_text[:160]!r}'
+                    content = ((data.get('choices') or [{}])[0].get('message') or {}).get('content') or ''
+                    if not content.strip():
+                        return None, f'Empty model content (HTTP {status_code}): {raw_text[:160]!r}'
+                    try:
+                        return _parse_json_object(content), ''
+                    except Exception as pexc:
+                        return None, f'Invalid JSON in model reply ({type(pexc).__name__}): {content[:160]!r}'
+            except urllib.error.HTTPError as exc:
+                err_text = exc.read().decode('utf8', errors='replace')[:300]
+                last_err = f'HTTP {exc.code}: {err_text}'
+                if exc.code == 404 and ep_idx + 1 < len(endpoints):
+                    break
+                if exc.code == 400:
+                    if 'response_format' in cur_payload:
+                        cur_payload.pop('response_format', None)
+                        continue
+                    if 'reasoning_effort' in cur_payload:
+                        cur_payload.pop('reasoning_effort', None)
+                        continue
+                return None, last_err
+            except Exception as exc:
+                return None, f'{type(exc).__name__}: {exc}'
+    return None, last_err
 
 
 def extract_entry_with_llm(
