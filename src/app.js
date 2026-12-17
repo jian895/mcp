@@ -179,7 +179,11 @@
     'Vercel': { color: '#09090b', label: '▲' },
     'Sentry': { color: '#362d59', label: 'S' },
     'MongoDB': { color: '#00684a', label: 'M' },
-    'Neon': { color: '#00e599', label: 'N', textColor: '#042a1d' }
+    'Neon': { color: '#00e599', label: 'N', textColor: '#042a1d' },
+    'Skills CLI（skills.sh）': { color: '#000000', label: 'SK', twoChar: true },
+    'Apify MCP': { color: '#00a0a0', label: 'Ap', twoChar: true },
+    'SkillOpt': { color: '#0078d4', label: 'SO', twoChar: true },
+    'MCP Registry': { color: '#2563eb', label: 'MR', twoChar: true }
   };
 
   const CTA_ACTIONS = {
@@ -661,7 +665,7 @@
         : '') +
       `</div>` +
       `<p>${esc(note)}</p>` +
-      `<small>2026-12-16 整理 · 具体额度以账户为准</small>` +
+      `<small>2026-12-17 整理 · 具体额度以账户为准</small>` +
       `</div>`
     );
   }
@@ -819,7 +823,7 @@
             ${feeCardHtml(g)}
             <div class="rail-sources">
               ${externalLink(x.url, `查看原文 · ${sourceHost}`, 'ref-link')}
-              <small class="stamp">2026-12-16 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
+              <small class="stamp">2026-12-17 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
             </div>
           </div>
         </aside>
