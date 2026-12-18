@@ -771,31 +771,31 @@
   },
   "百度网盘": {
     "slug": "baidu-pan",
-    "mode": "SSE 或 Python",
-    "req": "百度网盘 Access Token",
+    "mode": "远程 MCP（SSE）或官方 Skill",
+    "req": "百度网盘账号（MCP 需 Access Token，Skill 需配套官方 CLI 3.9.0+）",
     "steps": [
-      "按项目指南授权百度网盘账号，取得访问令牌。",
-      "只查询文件可选 SSE，在客户端导入项目给出的连接配置。",
-      "需要上传时改用本地 Python 方式，并核对上传目标路径。"
+      "远程 MCP：在客户端配置官方 SSE 地址 https://mcp-pan.baidu.com/sse 并按开放平台文档完成账号授权。",
+      "Agent Skill：运行 npx skills add https://github.com/baidu-netdisk/bdpan-storage/skills --skill baidu-drive 安装官方 baidu-drive 技能。",
+      "首次使用先执行只读目录搜索或文件列表查询，再进行上传、转存或生成分享链接。"
     ],
     "prompt": "列出百度网盘中「合同」目录下的 PDF，不下载。",
-    "code": "",
-    "link": "github.com/baidu-netdisk/mcp",
-    "question": "能列文件却无法上传？",
-    "answer": "项目指南区分远程查询和本地上传。要上传本机文件，先确认 Python 服务能读取该路径。",
+    "code": "@https://mcp-pan.baidu.com/sse",
+    "link": "github.com/baidu-netdisk/bdpan-storage",
+    "question": "官方 MCP 和官方 baidu-drive Skill 该怎么选？",
+    "answer": "只读搜索与轻量客户端接入推荐直接连远程 SSE MCP（github.com/baidu-netdisk/mcp）；需要完整上传目录、转存分享、读取正文或跨设备记忆备份时，推荐安装官方开源的 baidu-drive Skill（配套 CLI）。",
     "uses": [
       [
         "列出文件",
         "从已授权的网盘目录检索合同、图片或其他文件。"
       ],
       [
-        "上传资料",
-        "使用本地 Python 接入时，可将选定文件上传至指定目录。"
+        "上传与转存整理",
+        "通过官方 baidu-drive Skill 与 CLI 上传目录、生成期限分享链接或跨设备读取知识。"
       ]
     ],
     "fee": [
       "待确认",
-      "网盘会员、容量、传输权益与 MCP 使用费分开核对。",
+      "网盘会员、容量、传输权益与开放平台调用规则分开核对，以百度网盘官方说明为准。",
       ""
     ]
   },
@@ -3087,6 +3087,276 @@
         "团队技能治理",
         "通过命名空间、RBAC 与审计日志管理团队技能发布、审核和分发。"
       ]
+    ]
+  },
+  "阿里云盘企业版（PDS）": {
+    "slug": "aliyun-pds",
+    "mode": "远程 MCP（Streamable HTTP）",
+    "req": "阿里云盘企业版（PDS）实例账号（OAuth 登录或管理员签发的 API Key）",
+    "steps": [
+      "向企业网盘管理员获取带企业代码的专属 MCP 服务地址（如 https://{domain-id}.cn-beijing.aliyunfile.com/v2/mcp）。",
+      "在支持远程 MCP 的客户端选择 Streamable HTTP 填入地址，通过 OAuth 登录或添加 Authorization: Bearer YOUR_API_KEY 请求头。",
+      "连接后先让助手列出可访问的个人/团队空间，再进行文件检索、整理、音视频总结或生成分享链接。"
+    ],
+    "prompt": "列出我可访问的阿里云盘企业版空间，在项目文件夹里查找最近一周的方案文档并生成摘要。",
+    "code": "@https://YOUR_DOMAIN_ID.cn-beijing.aliyunfile.com/v2/mcp",
+    "link": "www.aliyun.com/product/news/31416",
+    "question": "阿里云盘个人版也能用这个 PDS MCP 吗？",
+    "answer": "不能。该官方 MCP 仅面向阿里云网盘与相册服务（PDS）/ 阿里云盘企业版；此外当前不支持删除文件、回收站恢复与历史版本管理，图片/视频生成功能按对应服务规则计费。",
+    "uses": [
+      [
+        "检索与整理企业资料",
+        "按名称、时间或以图搜图检索个人/团队空间文件，自动归档、加标签并生成分享链接。"
+      ],
+      [
+        "文档与音视频分析",
+        "在对话中直接总结网盘报告、提炼会议录屏要点，或结合团队知识库进行问答。"
+      ]
+    ],
+    "fee": [
+      "视云服务而定",
+      "PDS MCP 接入无需单独开通，存储容量与图片/视频生成等增值能力按阿里云 PDS 企业版套餐计费。",
+      "https://help.aliyun.com/zh/pds/drive-and-photo-service-ent/product-overview/billing-overview"
+    ]
+  },
+  "Dropbox": {
+    "slug": "dropbox",
+    "mode": "远程 MCP（OAuth）",
+    "req": "Dropbox 账号（Claude Code / Cursor / ChatGPT / Codex 支持 OAuth 动态注册直连）",
+    "steps": [
+      "在支持远程 HTTP MCP 的客户端填入官方端点 https://mcp.dropbox.com/mcp（如 Claude Code 可运行 claude mcp add --transport http DropboxMCP https://mcp.dropbox.com/mcp）。",
+      "在浏览器完成 Dropbox OAuth 授权登录；若客户端不支持动态注册，可在 Dropbox App Console 新建应用配置回调地址。",
+      "先执行 WhoAmI 或 ListFolder 验证权限，再按需使用文件搜索、GetMarkdown、GetTranscript 或 Dropbox Paper/Sign 工具。"
+    ],
+    "prompt": "在我的 Dropbox 里搜索最近更新的合同 PDF，用 GetMarkdown 提取正文并总结关键条款。",
+    "code": "@https://mcp.dropbox.com/mcp",
+    "link": "help.dropbox.com/integrations/set-up-MCP-server",
+    "question": "Dropbox 官方 MCP 支持哪些特色能力？",
+    "answer": "除常规目录浏览、读写、分享与版本回滚外，内置 GetMarkdown（支持扫描件 PDF OCR 转 Markdown）、GetTranscript（音视频转带时间戳字幕），以及 Dropbox Paper 文档读写和 Dropbox Sign 电子签工具。",
+    "uses": [
+      [
+        "文档 OCR 与音视频转写",
+        "直接将云端 PDF/Word 转为 Markdown 或把音视频转成带时间戳文本，无需本地下载。"
+      ],
+      [
+        "云端协作与版本恢复",
+        "管理文件请求、外链分享、Dropbox Paper 文档与文件夹历史快照回滚。"
+      ]
+    ],
+    "fee": [
+      "有免费额度",
+      "Dropbox 个人免费账号与付费套餐均可授权接入官方远程 MCP，存储空间与高级能力随账户套餐而定。",
+      "https://www.dropbox.com/plans"
+    ]
+  },
+  "Google Drive": {
+    "slug": "google-drive",
+    "mode": "远程 MCP",
+    "req": "Google Cloud 项目（启用 Drive MCP API）及标记为 AI Agent 的 OAuth 2.0 客户端",
+    "steps": [
+      "在 Google Cloud Console 启用 Drive MCP API，并创建 OAuth 2.0 客户端（勾选 Use this client for an AI-powered agent）。",
+      "在 MCP 客户端配置 Google 官方远程端点 https://drivemcp.googleapis.com/mcp/v1 并完成 OAuth 授权。",
+      "先执行只读文件检索或摘要测试，并在 Google Cloud Console 的配额页监控每日调用量。"
+    ],
+    "prompt": "在我的 Google Drive 中搜索名为 Q4 Roadmap 的文档，读取内容并提炼三个核心里程碑。",
+    "code": "@https://drivemcp.googleapis.com/mcp/v1",
+    "link": "developers.google.com/workspace/drive/api/guides/quotas",
+    "question": "为什么用旧的 Google OAuth 客户端调用 Drive MCP 会被拒绝？",
+    "answer": "Google Workspace MCP 自 2026 年 11 月起强制要求调用方 OAuth 客户端在 Google Auth Platform 中勾选 Use this client for an AI-powered agent；旧非代理客户端需新建专用客户端。",
+    "uses": [
+      [
+        "跨云盘资料检索与摘要",
+        "让 AI 助手直接按名称或条件查找 Google Drive 文件并读取内容生成总结。"
+      ],
+      [
+        "文档创建与工作流联动",
+        "结合 Google Workspace 生态在云端创建新文档并串联研发或办公任务。"
+      ]
+    ],
+    "fee": [
+      "有免费额度",
+      "标准档提供每项目每日 5,000 次免费 MCP 请求，更高调用量可申请内部豁免或切换 Scaled 按量档（2027-04-01 起生效）。",
+      "https://developers.google.com/workspace/drive/api/guides/quotas"
+    ]
+  },
+  "Box": {
+    "slug": "box",
+    "mode": "远程 MCP（OAuth）与 Agent Skills",
+    "req": "Box 账号（企业管理员需在 Box Admin Console 开启 MCP 并配置 OAuth 凭据）",
+    "steps": [
+      "由管理员在 Box Admin Console 启用远程 MCP 服务，并按需创建 OAuth 集成凭据与权限范围。",
+      "在支持的客户端配置官方托管端点 https://mcp.box.com 并通过 OAuth 2.0 完成账号授权。",
+      "先发起只读文件搜索或 Box AI 问答测试，需要开发辅助时可同步安装官方 Box Agent Skills。"
+    ],
+    "prompt": "检索我在 Box 中有权访问的年度审计报告，结合 Box AI 提取关键风险项并列出文件来源。",
+    "code": "@https://mcp.box.com",
+    "link": "github.com/box/mcp-server-box-remote",
+    "question": "旧的开源自托管 box-community/mcp-server-box 还能用吗？",
+    "answer": "官方已明确归档弃用旧的自托管开源版，新项目应统一接入官方全托管的 https://mcp.box.com，全部访问严格继承 Box 原有用户权限。",
+    "uses": [
+      [
+        "企业内容权限感知检索",
+        "在不暴露原始密钥的前提下，基于当前用户权限安全搜索与分析企业级 Box 文件。"
+      ],
+      [
+        "多文档元数据与 AI 问答",
+        "调用 Box AI 对多份合同、制度或项目文档执行跨文件提取与结构化归纳。"
+      ]
+    ],
+    "fee": [
+      "会员或席位",
+      "需具备 Box 账号及对应企业/商业套餐权限，Box AI 等高级工具随订阅层级开放。",
+      "https://www.box.com/pricing"
+    ]
+  },
+  "Microsoft OneDrive": {
+    "slug": "microsoft-onedrive",
+    "mode": "远程 MCP（Work IQ / Preview）",
+    "req": "Microsoft 365 组织账号与 Microsoft Entra ID 授权",
+    "steps": [
+      "在 Microsoft Copilot Studio 或支持 Work IQ MCP 的企业 Agent 平台中添加 Work IQ OneDrive MCP 连接器。",
+      "使用 Microsoft Entra ID 凭据完成租户认证并确认目标 OneDrive / SharePoint 访问范围。",
+      "在测试会话中运行只读文件列表与内容检索，验证企业合规与权限边界。"
+    ],
+    "prompt": "查找我 OneDrive 最近修改的项目预算表与会议纪要，并整理一份本周进度简报。",
+    "code": "",
+    "link": "learn.microsoft.com/en-us/mcp-servers/reference/w/workiqsharepoint/",
+    "question": "个人版 OneDrive 账号可以直接连这个官方 MCP 吗？",
+    "answer": "目前 Work IQ OneDrive MCP 与 SharePoint MCP 均处于 Preview 阶段，主要面向 Microsoft 365 企业/工作租户及 Microsoft Entra ID 鉴权环境，个人消费版账号暂未开放通用公共端点。",
+    "uses": [
+      [
+        "Microsoft 365 办公资料检索",
+        "在企业合规边界内让 Copilot 或自研 Agent 检索并读取 OneDrive 与 SharePoint 文档。"
+      ],
+      [
+        "跨应用办公自动化",
+        "配合微软 Work IQ 体系串联邮件、日历、Teams 与云盘文件完成审批与汇报。"
+      ]
+    ],
+    "fee": [
+      "会员或席位",
+      "面向 Microsoft 365 与 Copilot Studio / Work IQ 订阅环境开放，具体权益随微软企业许可而定。",
+      "https://www.microsoft.com/en-us/microsoft-365/onedrive/compare-onedrive-plans"
+    ]
+  },
+  "ownCloud（oCIS）": {
+    "slug": "owncloud-ocis",
+    "mode": "本地 MCP（Go 二进制 / Docker）",
+    "req": "自建 ownCloud Infinite Scale（oCIS）实例及 App Token 或 OIDC 令牌",
+    "steps": [
+      "在 oCIS 网页端 Settings → Security → App tokens 生成应用令牌，或准备好现有 OIDC Access Token。",
+      "拉取官方镜像 owncloud/ocis-mcp-server（或下载 GitHub Release 二进制），配置 OCIS_MCP_OCIS_URL 与凭据环境变量。",
+      "重启客户端后先调用 ocis_health_check 与 ocis_list_spaces 验证连接，再使用文件、分享或工作流工具。"
+    ],
+    "prompt": "检查我的 oCIS 服务健康状态，列出所有可用 Space 并在研发空间中搜索包含架构设计的文档。",
+    "code": "!docker run -i --rm -e OCIS_MCP_OCIS_URL -e OCIS_MCP_APP_TOKEN_USER -e OCIS_MCP_APP_TOKEN_VALUE owncloud/ocis-mcp-server",
+    "link": "owncloud.com/blogs/ocis-mcp-server-v1-0-0-your-ai-assistant-just-got-a-key-to-owncloud/",
+    "question": "ownCloud 10 老版本能用这个官方 MCP 吗？",
+    "answer": "该官方 MCP 专为新一代 ownCloud Infinite Scale（oCIS）打造，通过 LibreGraph / WebDAV / OCS 公开接口提供 80 个工具，数据全程不出自有基础设施，兼容本地 Ollama 与各类 MCP 客户端。",
+    "uses": [
+      [
+        "私有云全托管文件与空间",
+        "覆盖空间管理、文件读写、版本恢复、标签检索与外链共享共 80 个官方工具。"
+      ],
+      [
+        "数据主权与本地模型协同",
+        "采用 Apache-2.0 自托管部署，可搭配本地模型在不上传第三方云的前提下管理私密文档。"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "ocis-mcp-server 以 Apache-2.0 开源协议免费自托管；商业支持与企业版 oCIS 按官方订阅计费。",
+      "https://owncloud.com/pricing/"
+    ]
+  },
+  "Egnyte": {
+    "slug": "egnyte",
+    "mode": "远程 MCP（OAuth）",
+    "req": "Egnyte 商业或企业套餐账号与域名（支持 OAuth 2.0）",
+    "steps": [
+      "在 Claude、ChatGPT 或其他支持 OAuth 的客户端添加官方远程地址 https://mcp-server.egnyte.com/mcp。",
+      "按浏览器跳转提示输入你的 Egnyte 域名并登录授权，确认仅开放当前账号有权限的目录范围。",
+      "先调用 whoami 和 list_filesystem_by_path 验证连接，再按需执行全文检索、评论或签名上传下载。"
+    ],
+    "prompt": "在 Egnyte 的项目目录中检索最新合规评审文件，生成摘要并列出相关评论记录。",
+    "code": "@https://mcp-server.egnyte.com/mcp",
+    "link": "helpdesk.egnyte.com/hc/en-us/articles/43305899030797-Egnyte-MCP-Server-Overview",
+    "question": "所有 Egnyte 套餐都能调用 AI 问答与 Agent 工具吗？",
+    "answer": "Gen 3 基础套餐未购 AI Add-On 时仅开放目录浏览、高级搜索、文件读取与签名上传下载等核心工具；Gen 4 套餐或开通 AI Add-On 后可使用文档问答、摘要与 Egnyte Agent 完整工具集。",
+    "uses": [
+      [
+        "受控企业文件检索与传输",
+        "支持按自定义元数据与时间范围高级检索，并通过一次性签名 URL 安全上传下载 200MB 以内文件。"
+      ],
+      [
+        "合规文档问答与协作",
+        "直接读取文档评论、生成受密码和过期时间保护的分享外链，并调用 Egnyte AI 带引用问答。"
+      ]
+    ],
+    "fee": [
+      "会员或席位",
+      "面向 Egnyte Gen 3/Gen 4 商业及企业套餐用户开放，AI 高级工具需对应档位或 AI Add-On。",
+      "https://www.egnyte.com/pricing"
+    ]
+  },
+  "Zoho WorkDrive": {
+    "slug": "zoho-workdrive",
+    "mode": "远程 MCP（Zoho MCP 控制台）",
+    "req": "Zoho WorkDrive 账号（目前为 Early Access，需在 Zoho MCP 门户开通并生成专属 URL）",
+    "steps": [
+      "登录 Zoho MCP 门户创建 MCP Server，按需勾选 Zoho WorkDrive 工具动作并申请 Early Access 权限。",
+      "从控制台复制专属 WorkDrive MCP Server URL，填入 Claude、Cursor、VS Code 或 Windsurf 的 MCP 配置。",
+      "完成 Zoho 账号授权后，先在测试团队文件夹验证文件检索与跨应用自动化动作。"
+    ],
+    "prompt": "帮我查找 Zoho WorkDrive 市场部文件夹里的最新活动方案，并整理出待办事项清单。",
+    "code": "",
+    "link": "help.zoho.com/portal/en/kb/workdrive/integrations/internal-integrations/articles/zoho-workdrive-zoho-mcp-integration",
+    "question": "Zoho WorkDrive 的 MCP 地址为什么不是统一固定 URL？",
+    "answer": "Zoho 通过统一的 Zoho MCP 控制台为每个组织按勾选的工具范围生成专属 Server URL，管理员可集中控制权限、DLP 防泄漏策略与审计日志，无需向模型暴露底层 API 密钥。",
+    "uses": [
+      [
+        "团队文件与跨应用联动",
+        "在一个 Zoho MCP 端点内把 WorkDrive 文件与 30+ Zoho 应用及外部 SaaS 串联执行。"
+      ],
+      [
+        "企业 DLP 安全合规访问",
+        "AI 操作自动继承原有账号权限、加密与数据防泄漏策略，适合中大型办公团队。"
+      ]
+    ],
+    "fee": [
+      "会员或席位",
+      "需配合 Zoho WorkDrive 团队/企业订阅与 Zoho MCP Early Access 资格使用。",
+      "https://www.zoho.com/workdrive/pricing.html"
+    ]
+  },
+  "Files.fm": {
+    "slug": "files-fm",
+    "mode": "远程 MCP（OAuth / API Key）",
+    "req": "Files.fm 账号（OAuth 授权，或同时勾选 API keys 与 AI assistants MCP 权限的 API Key）",
+    "steps": [
+      "在支持远程 MCP 的客户端填入官方端点 https://files.fm/mcp。",
+      "通过 OAuth 登录授权 Files.fm 账号，或在账户后台签发启用了 MCP 权限的 API Key。",
+      "先执行只读文件搜索与目录浏览验证连接，再按需进行文件上传、归档与 DMS 记录管理。"
+    ],
+    "prompt": "列出我 Files.fm 云盘里最近上传的发票资料，并按月份整理到对应子文件夹中。",
+    "code": "@https://files.fm/mcp",
+    "link": "files.fm/blog/ai-assistant-files-and-tasks-files-fm-mcp",
+    "question": "使用 API Key 连接 Files.fm MCP 需要注意什么权限？",
+    "answer": "官方文档说明，使用 API Key 访问 MCP 需在后台同时开启 API keys 与 AI assistants (MCP) 两项权限；更推荐使用标准 OAuth 流程按当前账号授权。",
+    "uses": [
+      [
+        "云盘文件上传与归档",
+        "支持在 Claude、ChatGPT、Cursor 中直接查找、读取、上传并整理云端目录。"
+      ],
+      [
+        "DMS 文档与日程协同",
+        "结合 Files.fm 文档管理系统读写记录、添加评论与管理关联任务日程。"
+      ]
+    ],
+    "fee": [
+      "有免费额度",
+      "Files.fm 提供免费基础存储账号及 Pro/Business 付费方案，可通过官方端点接入 MCP。",
+      "https://files.fm/prices"
     ]
   }
 }

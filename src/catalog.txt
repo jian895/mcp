@@ -41,7 +41,16 @@ MinerU|MSC|高精度解析 PDF、论文、图片与 Office 文档为 Markdown|op
 #网盘
 夸克网盘|S|查找并整理夸克云端文件|quark|www.quark.cn/documents/help/quark-drive-skill
 腾讯微云|S|管理微云内的文件与文件夹|weiyun|www.weiyun.com/act/openclaw
-百度网盘|M|搜索与管理网盘文件资源|baidu pan|pan.baidu.com/union/doc/mcp-server/
+百度网盘|MS|搜索、上传、分享与整理百度网盘文件，支持远程 MCP 与官方 Skill|baidu pan netdisk|pan.baidu.com/union/doc/mcp-server/
+阿里云盘企业版（PDS）|M|检索企业网盘资料、以图搜图、整理分享与分析文档音视频|aliyun pds drive aliyundrive|help.aliyun.com/zh/pds/drive-and-photo-service-ent/getting-started/connect-and-use-pds-mcp-services
+Dropbox|M|检索与读写云端文件、PDF 转 Markdown、音视频转写及 Paper 与 Sign|dropbox paper sign drive|help.dropbox.com/integrations/connect-dropbox-mcp-server
+Google Drive|M|通过 Google 官方托管远程 MCP 搜索、读取与创建云端硬盘文件|google drive workspace gdrive|developers.google.com/workspace/drive/api/guides/configure-mcp-server
+Box|MS|OAuth 安全检索企业内容云、提取元数据并调用 Box AI 多文档分析|box enterprise content cloud|developer.box.com/guides/box-mcp
+Microsoft OneDrive|M|基于微软 Work IQ MCP 在 Microsoft 365 租户内安全检索与操作云盘文件|onedrive sharepoint microsoft 365 workiq|learn.microsoft.com/en-us/mcp-servers/reference/w/workiqonedrive/
+ownCloud（oCIS）|M|自托管开源网盘官方 MCP，暴露 80 个空间、文件版本、分享与检索工具|owncloud ocis selfhosted webdav|github.com/owncloud/ocis-mcp-server
+Egnyte|M|企业内容云托管远程 MCP，支持全文检索、元数据读写、签名传输与 AI 问答|egnyte enterprise content drive|developers.egnyte.com/docs/Remote_MCP_Server
+Zoho WorkDrive|M|通过 Zoho MCP 控制台接入团队网盘，继承权限与 DLP 策略执行跨应用流程|zoho workdrive enterprise|www.zoho.com/workdrive/mcp.html
+Files.fm|M|官方远程 MCP 连接云存储与 DMS，支持文件搜索、上传、目录整理与协作管理|filesfm cloud storage dms|files.fm/api.php
 #搜索与内容
 知乎|MS|检索问答、文章与社区内容|zhihu|developer.zhihu.com/docs?key=zhihu_cli
 博查搜索|M|联网搜索网页，获取结果与摘要|bocha|github.com/BochaAI/bocha-search-mcp

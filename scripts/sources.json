@@ -130,7 +130,10 @@
     "fireworks-ai",
     "togethercomputer",
     "groq",
-    "ChromeDevTools"
+    "ChromeDevTools",
+    "baidu-netdisk",
+    "box",
+    "owncloud"
   ],
   "radar_queries": [
     "topic:mcp-server stars:>=300 archived:false fork:false",
@@ -163,7 +166,9 @@
   "ignore_repos": [
     "larksuite/lark-openapi-mcp",
     "baidu-maps/mcp",
-    "modelscope/modelscope-mcp-server"
+    "modelscope/modelscope-mcp-server",
+    "baidu-netdisk/mcp",
+    "box-community/mcp-server-box"
   ],
   "rejected_ttl_days": 90,
   "min_stars": 5,

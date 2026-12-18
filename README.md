@@ -1,6 +1,6 @@
 # ga.fyi · 全球与国内 MCP 与 Skill 导航
 
-独立静态目录（当前收录 10 大场景 100 项国内外官方服务）。打开 index.html 即可使用。页面不加载第三方脚本或字体，不需要服务器、数据库或密钥。收藏及显示偏好存在当前浏览器，不会跨设备同步。
+独立静态目录（当前收录 10 大场景 115 项国内外官方服务）。打开 index.html 即可使用。页面不加载第三方脚本或字体，不需要服务器、数据库或密钥。收藏及显示偏好存在当前浏览器，不会跨设备同步。
 
 ## 发布到 GitHub Pages
 
@@ -40,7 +40,7 @@
 
 仓库已内置基于 GitHub Actions 与 Python 标准库的零依赖自动化巡检与收录流水线：
 
-- **每日定时抓取、直推上线与每周一巡检（`.github/workflows/auto-sync.yml` + `.github/workflows/deploy-pages.yml`）**：每日北京时间 `10:27`（错峰避开整点队列）自动从三路官方源（`scripts/sources.json` 中的 111 个国内外官方 GitHub 组织、GitHub 全球/中文官方雷达查询、官方 MCP Registry）抓取新发布的 MCP、Skill 与 CLI 项目，并通过 `scripts/rejected_repos.json` 对已拒绝仓库做 90 天去重缓存；通过 `verify_build.py` 门禁校验后直接提交到 `main` 分支并自动触发 GitHub Actions 部署站点至 `https://ga.fyi/`；每周一额外执行全量目录外链及 GitHub 仓库归档/迁移健康巡检，异常条目汇总到滚动巡检 Issue。
+- **每日定时抓取、直推上线与每周一巡检（`.github/workflows/auto-sync.yml` + `.github/workflows/deploy-pages.yml`）**：每日北京时间 `10:27`（错峰避开整点队列）自动从三路官方源（`scripts/sources.json` 中的 114 个国内外官方 GitHub 组织、GitHub 全球/中文官方雷达查询、官方 MCP Registry）抓取新发布的 MCP、Skill 与 CLI 项目，并通过 `scripts/rejected_repos.json` 对已拒绝仓库做 90 天去重缓存；通过 `verify_build.py` 门禁校验后直接提交到 `main` 分支并自动触发 GitHub Actions 部署站点至 `https://ga.fyi/`；每周一额外执行全量目录外链及 GitHub 仓库归档/迁移健康巡检，异常条目汇总到滚动巡检 Issue。
 - **Issue 投稿自动收录（`.github/ISSUE_TEMPLATE/submit-service.yml` + `.github/workflows/issue-submit.yml`）**：通过「提交官方 MCP / Skill 服务」表单提交服务后，当仓库所有者创建或为其添加 `approved-for-ingest` 标签时，流水线会自动抓取官方文档、结构化入库并生成关联 PR。
 - **持续构建门禁与站点发布（`.github/workflows/ci.yml` + `.github/workflows/deploy-pages.yml`）**：在每次推送和 PR 时校验 `build.py` 编译一致性、内联 JS 语法、MCP/费用 1:1 标注与防密钥泄露规则；通过 GitHub Actions 工作流模式自动构建并发布 Pages 站点。
 - **AI 结构化入库配置（Secrets）**：在仓库 Settings → Secrets and variables → Actions 中配置 `LLM_API_KEY`（当前已接入 OpenCode Go / `deepseek-v4.1-flash`，亦兼容 DeepSeek、通义千问、OpenAI 等 OpenAI 协议接口），以及可选 `LLM_BASE_URL` 与 `LLM_MODEL` 后，每日自动发现即可读取官方 README 生成中文结构化词条、校验后直接推送上线。未配置时仍会自动完成链接健康巡检与官方候选仓库清单汇总。

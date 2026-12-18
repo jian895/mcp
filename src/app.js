@@ -185,7 +185,16 @@
     'SkillOpt': { color: '#0078d4', label: 'SO', twoChar: true },
     'MCP Registry': { color: '#2563eb', label: 'MR', twoChar: true },
     'MobileBuildMCP': { color: '#362d59', label: 'MB', twoChar: true },
-    'SkillHub（科大讯飞）': { color: '#0b63f6', label: '讯飞', twoChar: true }
+    'SkillHub（科大讯飞）': { color: '#0b63f6', label: '讯飞', twoChar: true },
+    '阿里云盘企业版（PDS）': { color: '#4f46e5', label: '云盘', twoChar: true },
+    'Dropbox': { color: '#0061ff', label: 'DB', twoChar: true },
+    'Google Drive': { color: '#1a73e8', label: 'GD', twoChar: true },
+    'Box': { color: '#0061d5', label: 'Box', twoChar: true },
+    'Microsoft OneDrive': { color: '#0078d4', label: 'OD', twoChar: true },
+    'ownCloud（oCIS）': { color: '#041e42', label: 'oC', twoChar: true },
+    'Egnyte': { color: '#00968f', label: 'Eg', twoChar: true },
+    'Zoho WorkDrive': { color: '#e42527', label: 'ZW', twoChar: true },
+    'Files.fm': { color: '#2563eb', label: 'FF', twoChar: true }
   };
 
   const CTA_ACTIONS = {
@@ -228,7 +237,15 @@
     stripe: '查看 Stripe MCP 文档',
     github: '查看官方仓库',
     vercel: '查看 Vercel MCP 文档',
-    sentry: '打开 Sentry MCP 指南'
+    sentry: '打开 Sentry MCP 指南',
+    'aliyun-pds': '查看 PDS MCP 文档',
+    dropbox: '查看 Dropbox MCP 指南',
+    'google-drive': '查看 Google Drive MCP 文档',
+    box: '查看 Box MCP 文档',
+    'microsoft-onedrive': '查看 OneDrive MCP 文档',
+    egnyte: '查看 Egnyte MCP 文档',
+    'zoho-workdrive': '了解 Zoho WorkDrive MCP',
+    'files-fm': '查看 Files.fm API 与 MCP'
   };
 
   const ENV_TEMPLATES = {
@@ -256,7 +273,12 @@
       GRAFANA_URL: 'YOUR_GRAFANA_URL',
       GRAFANA_SERVICE_ACCOUNT_TOKEN: 'YOUR_TOKEN'
     },
-    mongodb: { MDB_MCP_CONNECTION_STRING: 'YOUR_MONGODB_URI' }
+    mongodb: { MDB_MCP_CONNECTION_STRING: 'YOUR_MONGODB_URI' },
+    'owncloud-ocis': {
+      OCIS_MCP_OCIS_URL: 'https://ocis.example.com',
+      OCIS_MCP_APP_TOKEN_USER: 'YOUR_USER',
+      OCIS_MCP_APP_TOKEN_VALUE: 'YOUR_APP_TOKEN'
+    }
   };
 
   const esc = (v) =>
