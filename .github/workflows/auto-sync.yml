@@ -2,7 +2,7 @@ name: Auto Sync Catalog
 
 on:
   schedule:
-    - cron: '0 2 * * *'
+    - cron: '27 2 * * *'
   workflow_dispatch:
     inputs:
       run_health_check:
@@ -25,17 +25,19 @@ concurrency:
   group: auto-sync-catalog
   cancel-in-progress: true
 
-permissions:
-  contents: write
-  pull-requests: write
-  issues: write
-
 jobs:
   sync:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      published: ${{ steps.publish.outputs.published }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -68,37 +70,45 @@ jobs:
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
           MAX_CAND: ${{ inputs.max_candidates || '5' }}
         run: |
-          python3 scripts/discover_and_ingest.py --mode discover --max-candidates "$MAX_CAND" --pr-body /tmp/pr_body.md --report /tmp/discover.md
+          python3 scripts/discover_and_ingest.py --mode discover --max-candidates "$MAX_CAND" --report /tmp/discover.md
           cat /tmp/discover.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Open or update Pull Request if catalog changed
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish verified updates directly to main
+        id: publish
         run: |
-          if git diff --quiet -- src/ index.html; then
+          CATALOG_CHANGED=0
+          REJECTED_CHANGED=0
+          if ! git diff --quiet -- src/ index.html; then
+            CATALOG_CHANGED=1
+          fi
+          if ! git diff --quiet -- scripts/rejected_repos.json; then
+            REJECTED_CHANGED=1
+          fi
+
+          if [ "$CATALOG_CHANGED" = "0" ] && [ "$REJECTED_CHANGED" = "0" ]; then
             echo "NO_CATALOG_CHANGES=1" >> "$GITHUB_ENV"
+            echo "published=0" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          echo "NO_CATALOG_CHANGES=0" >> "$GITHUB_ENV"
-          python3 scripts/verify_build.py
+
           git config user.name "ga-fyi-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B auto/sync-catalog
-          git add src/catalog.txt src/guides.json src/app.js index.html scripts/rejected_repos.json
-          git commit -m "chore: 自动抓取更新官方 MCP 与 Skill 目录"
-          git push --force origin auto/sync-catalog
 
-          EXISTING_PR=$(gh pr list --head auto/sync-catalog --state open --json number -q '.[0].number // empty')
-          if [ -n "$EXISTING_PR" ]; then
-            gh pr edit "$EXISTING_PR" --body-file /tmp/pr_body.md
+          if [ "$CATALOG_CHANGED" = "1" ]; then
+            python3 scripts/verify_build.py
+            git add src/catalog.txt src/guides.json src/app.js index.html scripts/rejected_repos.json
+            git commit -m "chore: 自动抓取更新官方 MCP 与 Skill 目录"
+            git pull --rebase origin main
+            git push origin main
+            echo "NO_CATALOG_CHANGES=0" >> "$GITHUB_ENV"
+            echo "published=1" >> "$GITHUB_OUTPUT"
           else
-            gh pr create --base main --head auto/sync-catalog \
-              --title "chore: 自动发现与更新官方 MCP/Skill 目录" \
-              --body-file /tmp/pr_body.md \
-              --label "auto-sync" || \
-            gh pr create --base main --head auto/sync-catalog \
-              --title "chore: 自动发现与更新官方 MCP/Skill 目录" \
-              --body-file /tmp/pr_body.md
+            git add scripts/rejected_repos.json
+            git commit -m "chore: 更新已跳过候选仓库去重缓存"
+            git pull --rebase origin main
+            git push origin main
+            echo "NO_CATALOG_CHANGES=1" >> "$GITHUB_ENV"
+            echo "published=0" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Update rolling audit issue if needed
@@ -121,7 +131,7 @@ jobs:
 
           discover_md = discover_path.read_text(encoding='utf8') if discover_path.exists() else ''
           no_changes = os.environ.get('NO_CATALOG_CHANGES', '1') == '1'
-          has_pending_candidates = no_changes and ('#### 本次候选仓库明细' in discover_md)
+          has_pending_candidates = no_changes and ('等待接入 AI' in discover_md or 'AI 提取失败' in discover_md)
 
           if not broken and not has_pending_candidates:
               print('No broken links or pending candidates; skipping issue update.')
@@ -156,3 +166,12 @@ jobs:
               if r.returncode != 0:
                   subprocess.run(['gh', 'issue', 'create', '--title', title, '--body-file', str(body_file)], check=True)
           PY
+
+  deploy:
+    needs: sync
+    if: ${{ needs.sync.outputs.published == '1' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-pages.yml
