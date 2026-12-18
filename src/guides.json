@@ -2928,5 +2928,110 @@
       "官方远程 MCP 免费通过 OAuth 接入，数据库计算与存储按 Neon 套餐计费（含免费额度）。",
       "https://neon.tech/pricing"
     ]
+  },
+  "Skills CLI（skills.sh）": {
+    "slug": "skills-cli",
+    "mode": "CLI",
+    "req": "Node.js = 22.20（通过 npx 运行）",
+    "steps": [
+      "确认本机 Node.js 版本不低于 22.20，可直接用 npx 调用 npx skills --help 查看全部子命令与参数。",
+      "在项目目录执行 npx skills add 仓库/路径 交互式安装技能；加 -g 可做全局用户级安装，加 -a claude-code 可指定目标 Agent。",
+      "用 npx skills list / check / update 管理已装技能，配合 skills-lock.json 与 npx skills install 还原团队环境，必要时设置 DISABLE_TELEMETRY=1 关闭匿名遥测。"
+    ],
+    "prompt": "用 skills CLI 帮我把 vercel-labs/agent-skills 里的 web-design-guidelines 技能装到 claude-code，并生成 skills-lock.json 方便团队还原。",
+    "code": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code",
+    "link": "github.com/vercel-labs/skills/blob/main/docs/commands.md",
+    "question": "skills CLI 和 MCP Server 是同一类东西吗？",
+    "answer": "不是。skills CLI 是管理 Agent Skills（SKILL.md 指令包）的命令行工具，负责从 Git 仓库或 npm 依赖中搜索、安装、同步与锁定技能文件；它不提供远程 MCP 端点，也不涉及 API 密钥，因此没有远程地址与计费档位信息。",
+    "uses": [
+      [
+        "技能批量安装",
+        "为新项目一键拉取多个开源技能包并锁定 commit，避免成员环境不一致。"
+      ],
+      [
+        "团队环境还原",
+        "借助 skills-lock.json 与 hash 校验，在 CI 或新机器上还原团队成员所用的技能集合。"
+      ]
+    ]
+  },
+  "Apify MCP": {
+    "slug": "apify-mcp",
+    "mode": "远程 MCP + 本地 stdio",
+    "req": "需 Apify 账号；远程端点推荐使用 OAuth 登录，也支持携带 API Token 作为 Bearer 头；本地 stdio 需要 Node.js 22+ 和 APIFY_TOKEN。",
+    "steps": [
+      "打开 https://mcp.apify.com 配置器，选择你的客户端与需要加载的工具。",
+      "将生成的配置、deeplink 或命令复制到客户端；例如在 Claude Code 中执行 `claude mcp add apify \"https://mcp.apify.com\" -t http`。",
+      "在弹出的浏览器窗口中登录 Apify 账号并完成授权，若无账号可在此时免费注册。"
+    ],
+    "prompt": "用 Apify 的 Google 搜索结果爬虫抓取近一周关于 AI Agent 的新闻标题、链接与发布时间，输出成 CSV。",
+    "code": "@https://mcp.apify.com (可选 Bearer YOUR_APIFY_TOKEN)",
+    "link": "mcp.apify.com",
+    "question": "Apify MCP 有哪些接入方式？",
+    "answer": "Apify 官方推荐接入 OAuth 远程托管端 https://mcp.apify.com，也支持用 @apify/actors-mcp-server 在本地以 stdio 运行（Node.js 22+）。官方配置器可按 Claude Code、Cursor、VS Code、ChatGPT 等客户端生成对应配置，也可执行 `apify mcp install client` 一键写入。",
+    "uses": [
+      [
+        "网页抓取",
+        "通过上千个现成 Actor 抓取任意站点的页面与结构化数据，无需为每个网站单独接入 MCP 服务"
+      ],
+      [
+        "社媒与电商",
+        "提取社交媒体、电商平台与搜索引擎的线索、评论和榜单数据，用于竞品与舆情分析"
+      ]
+    ],
+    "fee": [
+      "有免费额度",
+      "Apify 提供免费账号额度，超出后按平台套餐或 Actor 用量计费",
+      "https://apify.com/pricing"
+    ]
+  },
+  "SkillOpt": {
+    "slug": "skillopt",
+    "mode": "本地 CLI",
+    "req": "Python 环境；需按所选后端配置模型 API Key；训练与评估会产生模型调用费用",
+    "steps": [
+      "执行 pip install skillopt 安装官方 Python 包与 CLI",
+      "按官方文档准备数据集、YAML 配置及目标模型与优化器后端",
+      "运行训练与评估流程，产出可部署的 best_skill.md 并加载到目标智能体中使用"
+    ],
+    "prompt": "如何用 SkillOpt 优化我的 Agent Skill？请说明安装、配置、训练验证与部署 best_skill.md 的基本流程。",
+    "code": "pip install skillopt",
+    "link": "github.com/microsoft/SkillOpt/blob/main/docs/index.md",
+    "question": "SkillOpt 是什么？",
+    "answer": "SkillOpt 是微软开源的文本空间技能优化器，将技能文档视为可训练状态，通过轨迹驱动编辑与验证门控生成 best_skill.md，无需修改目标模型权重。",
+    "uses": [
+      [
+        "技能自动优化",
+        "用带验证门控的轨迹编辑自动优化自然语言技能，无需微调模型权重。"
+      ],
+      [
+        "跨代理迁移",
+        "将训练好的 best_skill.md 迁移到 Codex、Claude Code 等执行环境复用。"
+      ]
+    ]
+  },
+  "MCP Registry": {
+    "slug": "mcp-registry",
+    "mode": "CLI",
+    "req": "本地运行注册表需 Docker、Go、ko 与 golangci-lint；发布 MCP Server 需构建并使用 mcp-publisher CLI 并按其指南操作。",
+    "steps": [
+      "克隆官方仓库并进入目录：git clone https://github.com/modelcontextprotocol/registry && cd registry",
+      "构建发布 CLI：make publisher",
+      "查看发布帮助并按指南发布服务：./bin/mcp-publisher --help"
+    ],
+    "prompt": "请帮我了解如何用 MCP Registry 的 mcp-publisher 发布一个 MCP Server，并说明需要准备的环境与步骤。",
+    "code": "make publisher~./bin/mcp-publisher --help",
+    "link": "github.com/modelcontextprotocol/registry/tree/main/docs",
+    "question": "MCP Registry 和 MCP 官方参考服务有什么区别？",
+    "answer": "MCP Registry 是官方维护的注册表服务和发布 CLI，用于发现、发布 MCP Server；MCP 官方参考服务是协议参考实现，二者定位不同。",
+    "uses": [
+      [
+        "服务发布",
+        "开发者通过 mcp-publisher CLI 将自建 MCP Server 注册到官方注册表"
+      ],
+      [
+        "服务发现",
+        "MCP 客户端调用注册表 API 检索可用的 MCP Server 列表与元数据"
+      ]
+    ]
   }
 }
