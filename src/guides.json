@@ -3033,5 +3033,60 @@
         "MCP 客户端调用注册表 API 检索可用的 MCP Server 列表与元数据"
       ]
     ]
+  },
+  "MobileBuildMCP": {
+    "slug": "mobilebuildmcp",
+    "mode": "本地 stdio",
+    "req": "macOS 14.5+、Xcode 16+、Node.js 18+（Homebrew 安装则无需 Node.js）；设备类工具需在 Xcode 中配置签名，无需 API Key",
+    "steps": [
+      "安装：brew tap getsentry/xcodebuildmcp && brew install mobilebuildmcp，或 npm install -g mobilebuildmcp@latest",
+      "执行 mobilebuildmcp init 安装 MCP Skill 与 CLI Skill，并用 mobilebuildmcp --help 验证安装成功",
+      "按官方 MCP Clients 文档在客户端配置 npx -y mobilebuildmcp@latest mcp，并确认系统为 macOS 14.5+ 与 Xcode 16+"
+    ],
+    "prompt": "用 MobileBuildMCP 为 ./MyApp.xcodeproj 的 MyApp scheme 在 iPhone 17 模拟器上构建并运行测试，失败时读取构建日志定位编译错误。",
+    "code": "!npx -y mobilebuildmcp@latest mcp",
+    "link": "",
+    "question": "MobileBuildMCP 只能在 macOS 上运行吗？",
+    "answer": "是的。官方要求 macOS 14.5+ 与 Xcode 16+（Node.js 18+ 或 Homebrew 安装），因为它通过 xcodebuild 与模拟器/设备交互；项目以 MIT 协议开源，无需 API Key。",
+    "uses": [
+      [
+        "模拟器构建",
+        "让 Agent 调用 xcodebuild 编译工程，自动跳过 Swift 宏校验错误"
+      ],
+      [
+        "自动化测试",
+        "先构建测试产物再在指定模拟器执行测试，失败时读取日志定位问题"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "MIT 开源，MCP Server 与 CLI 均免费使用，无按量计费",
+      ""
+    ]
+  },
+  "SkillHub（科大讯飞）": {
+    "slug": "skillhub",
+    "mode": "本地 CLI",
+    "req": "Node.js；自托管需 Docker Compose 或 Kubernetes",
+    "steps": [
+      "安装官方 CLI：npm install -g @astron-team/skillhub",
+      "使用访问令牌登录：skillhub login --token YOUR_ACCESS_TOKEN --registry https://skill.xfyun.cn",
+      "检索并安装技能：skillhub search pdf；skillhub install pdf-parser --agent codex"
+    ],
+    "prompt": "请用 SkillHub 帮我查找并安装适合当前 Agent 的 PDF 解析技能，并说明所需权限。",
+    "code": "npm install -g @astron-team/skillhub~skillhub login --token YOUR_ACCESS_TOKEN --registry https://skill.xfyun.cn~skillhub search pdf",
+    "link": "skill.xfyun.cn",
+    "question": "SkillHub 可以部署在公司内网吗？",
+    "answer": "可以。SkillHub 面向私有化部署，支持 Docker Compose 与 Kubernetes，并可在防火墙内管理技能发布、版本、命名空间、RBAC 和审计日志。",
+    "uses": [
+      [
+        "私有技能仓库",
+        "在企业内网发布和检索可复用 Agent Skill 包，统一版本与权限管理。"
+      ],
+      [
+        "团队技能治理",
+        "通过命名空间、RBAC 与审计日志管理团队技能发布、审核和分发。"
+      ]
+    ]
   }
 }

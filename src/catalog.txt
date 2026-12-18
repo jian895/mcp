@@ -112,3 +112,5 @@ Neon|M|管理 Serverless Postgres 分支、数据库 Schema 迁移与 SQL 查询
 Skills CLI（skills.sh）|C|Vercel Labs 官方开源的 Agent Skills 命令行工具：在 skills.sh 检索技能，用 npx skills add 从 Git 仓库安装、同步并用 skills-loc…|skills CLI|github.com/vercel-labs/skills
 SkillOpt|C|微软开源的文本空间技能优化器，将技能文档视为可训练参数，通过轨迹驱动编辑与验证门控生成可部署的 best_skill.md，无需修改模型权重。|skillopt|github.com/microsoft/SkillOpt
 MCP Registry|C|官方 MCP 服务器注册表及发布 CLI，提供服务发现 API 与 mcp-publisher 发布工具，帮助开发者发布、检索和管理 MCP Server。|MCP 注册表|github.com/modelcontextprotocol/registry
+MobileBuildMCP|MSC|Sentry 官方开源的 iOS/macOS 项目构建 MCP Server 与 CLI，让 Agent 直接调用 xcodebuild 完成模拟器构建、测试与设备调试。|XcodeBuildMCP|github.com/getsentry/MobileBuildMCP
+SkillHub（科大讯飞）|SC|科大讯飞开源的企业级 Agent Skill 私有化注册中心，支持技能发布、版本管理、检索安装、RBAC 与审计日志。|讯飞 SkillHub、Astron SkillHub|github.com/iflytek/skillhub
