@@ -194,7 +194,11 @@
     'ownCloud（oCIS）': { color: '#041e42', label: 'oC', twoChar: true },
     'Egnyte': { color: '#00968f', label: 'Eg', twoChar: true },
     'Zoho WorkDrive': { color: '#e42527', label: 'ZW', twoChar: true },
-    'Files.fm': { color: '#2563eb', label: 'FF', twoChar: true }
+    'Files.fm': { color: '#2563eb', label: 'FF', twoChar: true },
+    'Qwen Code': { color: '#6b4fbb', label: 'Q' },
+    'Azure MCP': { color: '#0078d4', label: 'Az', twoChar: true },
+    'Browserbase Skills': { color: '#f97316', label: 'BB', twoChar: true },
+    'Microsoft Skills': { color: '#0067b8', label: 'MS', twoChar: true }
   };
 
   const CTA_ACTIONS = {
@@ -689,7 +693,7 @@
         : '') +
       `</div>` +
       `<p>${esc(note)}</p>` +
-      `<small>2026-12-18 整理 · 具体额度以账户为准</small>` +
+      `<small>2026-12-19 整理 · 具体额度以账户为准</small>` +
       `</div>`
     );
   }
@@ -847,7 +851,7 @@
             ${feeCardHtml(g)}
             <div class="rail-sources">
               ${externalLink(x.url, `查看原文 · ${sourceHost}`, 'ref-link')}
-              <small class="stamp">2026-12-18 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
+              <small class="stamp">2026-12-19 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
             </div>
           </div>
         </aside>

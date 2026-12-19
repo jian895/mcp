@@ -2,5 +2,9 @@
   "microsoft/mcp-for-beginners": {
     "date": "2026-12-17",
     "reason": "该项目是微软维护的 MCP 入门课程仓库（跨语言教学示例与文档），属于纯教程/学习资料，并非面向用户的第一方 MCP Server、Agent Skill 或官方 CLI 工具，按收录规则不予收录。"
+  },
+  "openai/mcpfs": {
+    "date": "2026-12-19",
+    "reason": "该仓库是 OpenAI 官方维护的开发者演示（developer demo），官方明确说明非生产就绪；按收录规则，纯 Demo 不收录，且不是面向最终用户的官方 MCP Server、Agent Skill 或生产级官方 CLI 工具。"
   }
 }

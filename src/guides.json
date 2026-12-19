@@ -3358,5 +3358,110 @@
       "Files.fm 提供免费基础存储账号及 Pro/Business 付费方案，可通过官方端点接入 MCP。",
       "https://files.fm/prices"
     ]
+  },
+  "Qwen Code": {
+    "slug": "qwen-code",
+    "mode": "CLI",
+    "req": "需 Qwen 账号订阅（Plus/Pro）或配置 OpenAI、Anthropic、Gemini、Qwen 等 API Key",
+    "steps": [
+      "运行官方安装脚本或使用 npm 全局安装 @qwen-code/qwen-code",
+      "进入项目目录执行 qwen，在会话内运行 /auth 选择 Qwen 订阅登录或配置 API Key",
+      "用自然语言让 Qwen Code 解释仓库、修改代码并调用 MCP、Skills 与子代理"
+    ],
+    "prompt": "解释这个仓库并告诉我从哪里开始。",
+    "code": "curl -fsSL https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/install-qwen-standalone.sh | bash~cd /path/to/your-project~qwen~# 会话内运行 /auth 选择 Qwen 订阅登录或配置 API Key",
+    "link": "qwenlm.github.io/qwen-code-docs/zh/users/overview",
+    "question": "Qwen Code 是什么？",
+    "answer": "Qwen Code 是通义千问团队开源的 AI 编程代理，支持终端、IDE、桌面、Web 与聊天集成，内置 MCP、子代理、Skills 和多模型切换。",
+    "uses": [
+      [
+        "安装并启动",
+        "在终端安装 Qwen Code 后进入项目目录，用自然语言解释代码库并定位起点。"
+      ],
+      [
+        "多模型切换",
+        "使用 OpenAI、Anthropic、Gemini、Qwen 或本地 Ollama/vLLM 模型，在会话中按需切换。"
+      ]
+    ]
+  },
+  "Azure MCP": {
+    "slug": "azure-mcp",
+    "mode": "待核实",
+    "req": "Azure 订阅及 Microsoft Entra ID 账号（部分远程服务仅支持用户账号登录）",
+    "steps": [
+      "打开仓库 servers/Azure.Mcp.Server 说明页，按官方指引完成本地安装或安装 VS Code 的 Azure MCP 扩展。",
+      "使用 Microsoft Entra ID 账号登录 Azure，确认对目标订阅与资源具备访问权限。",
+      "在 MCP 客户端（如 GitHub Copilot for Azure）中启用该服务器，并调用资源查询工具验证连接。"
+    ],
+    "prompt": "列出我当前 Azure 订阅下的所有资源组，并标注每个资源组所在的区域与关键资源数量。",
+    "code": "",
+    "link": "learn.microsoft.com/azure/developer/azure-mcp-server/",
+    "question": "Azure MCP 是本地运行还是远程托管的服务器？",
+    "answer": "官方资料标注 Azure MCP Server 为 Local 类型，由本地进程运行并连接 Azure 服务；同仓库目录还收录了 Remote 类型的 Foundry MCP（https://mcp.ai.azure.com）与 Azure Resource Manager MCP（https://mcp.management.azure.com）等远程服务。",
+    "uses": [
+      [
+        "Azure 资源盘点",
+        "让 AI 助手检索订阅内的资源组、资源清单与配置信息，辅助快速盘点与问题排查。"
+      ],
+      [
+        "云服务运维任务",
+        "以自然语言调用 Azure 服务工具，完成部署查看、状态查询等日常运维操作。"
+      ]
+    ],
+    "fee": [
+      "视云服务而定",
+      "MCP 服务器由微软官方提供，实际调用按所接入的 Azure 服务与订阅计费",
+      ""
+    ]
+  },
+  "Browserbase Skills": {
+    "slug": "browserbase-skills",
+    "mode": "本地 CLI",
+    "req": "需 Browserbase 账号与 API Key 以启用远程会话；本地调试可加 --local 复用本机 Chrome。",
+    "steps": [
+      "在 Claude Code 中添加插件市场：/plugin marketplace add browserbase/skills，或用 npx skills add browserbase/skills 安装到其他编码代理",
+      "选择并安装 browse 插件（/plugin install browse@browserbase），完成后重启 Claude Code 生效",
+      "用 browse 命令验证，例如 browse open https://example.com --local；涉及远程会话时先完成 Browserbase 账号鉴权"
+    ],
+    "prompt": "用 browse CLI 打开 Hacker News 首页，抓取置顶帖的评论并总结要点，最后把结果输出为 JSON。",
+    "code": "npx skills add browserbase/skills~npx skills add browserbase/skills --skill verified-eval",
+    "link": "www.browserbase.com/SKILL.md",
+    "question": "Browserbase Skills 需要 MCP Server 吗？",
+    "answer": "不需要。它是以 Agent Skill 加官方 browse CLI 的形式提供，安装后由 Claude Code 等代理直接调用命令行完成浏览、抓取与测试；云端会话需要 Browserbase 账号鉴权。",
+    "uses": [
+      [
+        "网页自动化",
+        "让代理自动打开页面、点击填表、处理验证码与登录态，完成端到端网页任务。"
+      ],
+      [
+        "抓取与情报",
+        "用搜索与抓取技能批量获取公司信息、竞品分析与结构化数据报告。"
+      ]
+    ]
+  },
+  "Microsoft Skills": {
+    "slug": "microsoft-skills",
+    "mode": "本地",
+    "req": "需 Node.js 环境以执行 npx；需配合支持 Agent Skills 的编码代理（如 GitHub Copilot、VS Code、Claude Code 等）；实际调用 Azure 资源时需自备 Azure 订阅与登录凭据。",
+    "steps": [
+      "在项目根目录执行 npx skills add microsoft/skills 启动技能选择向导",
+      "在向导中按需勾选技能，可按语言后缀（-py / -dotnet / -ts / -java / -rust）或 Azure、Foundry 插件筛选",
+      "确认技能写入代理目录（如 .github/skills/），重启编码代理后即可在对话中触发"
+    ],
+    "prompt": "用 Azure SDK 帮我写一个 Cosmos DB 客户端，并把智能体部署到 Microsoft Foundry 托管环境。",
+    "code": "npx skills add microsoft/skills",
+    "link": "microsoft.github.io/skills/",
+    "question": "Microsoft Skills 和 Azure MCP 有什么区别？",
+    "answer": "Microsoft Skills 主要提供 Agent Skills（SKILL.md 知识包）、Custom Agents、AGENTS.md 模板以及预置的 MCP 配置样例，作用是为编码代理补充 Azure SDK 与 Foundry 的领域知识与操作范式；Azure MCP 则是可直接被调用的 MCP 服务端。两者可配合使用：技能负责指导编码代理如何正确调用 SDK 与 CLI，MCP 提供工具通道。",
+    "uses": [
+      [
+        "Azure SDK 开发",
+        "为各语言 SDK 生成符合最新模式的 Azure 项目代码"
+      ],
+      [
+        "Foundry 智能体部署",
+        "按技能指引配置并部署 Microsoft Foundry 托管智能体"
+      ]
+    ]
   }
 }
