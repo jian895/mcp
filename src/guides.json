@@ -3463,5 +3463,80 @@
         "按技能指引配置并部署 Microsoft Foundry 托管智能体"
       ]
     ]
+  },
+  "MCP Inspector": {
+    "slug": "mcp-inspector",
+    "mode": "本地",
+    "req": "Node ^22.23.4 || ^24.22.1 || =26.12.1（各版本线的补丁版）；无需 API Key，凭据由 OS 钥匙串或本地 secrets.json 托管",
+    "steps": [
+      "确认本机 Node 版本满足 ^22.23.4 || ^24.22.1 || =26.12.1",
+      "执行 npx @modelcontextprotocol/inspector 启动 Web UI，或加 --cli 进入脚本化 CLI 模式",
+      "在界面或命令中填入待测 MCP Server 的启动命令或远程地址，连接后查看 tools 列表并调用验证"
+    ],
+    "prompt": "用 MCP Inspector 的 CLI 模式连接我的 MCP Server，先列出可用的 tools 与 resources，再逐个调用并校验返回结构，最后以 JSON 格式输出测试结论与失败的调用明细。",
+    "code": "npx @modelcontextprotocol/inspector",
+    "link": "github.com/modelcontextprotocol/inspector/blob/main/docs/cli-smoke-testing.md",
+    "question": "MCP Inspector 和直接用 MCP Server 自带的调试页面有什么区别？",
+    "answer": "Inspector 是协议层面的通用客户端：它不绑定某一家的服务，而是直接走 MCP 规范去连接本地 stdio 或远程 HTTP/SSE 服务，能统一查看 tools、resources、prompts 并做调用断言；CLI 模式还输出 JSON 与退出码，可直接放进 CI 或自动化脚本里做冒烟测试。",
+    "uses": [
+      [
+        "接入前调试",
+        "连接本地或远程 MCP Server，查看工具清单并逐个调用，确认参数与返回结构是否符合预期。"
+      ],
+      [
+        "CI 冒烟测试",
+        "在流水线中用 CLI 模式连接、列出并断言调用结果，配合 JSON 输出与退出码判定是否通过。"
+      ]
+    ]
+  },
+  "Supabase Agent Skills": {
+    "slug": "supabase-agent-skills",
+    "mode": "本地 Skill 安装",
+    "req": "需要 Node.js 环境以运行 npx skills 命令；若用插件方式则需已安装 Claude Code CLI。",
+    "steps": [
+      "确保本机具备 Node.js 环境，在项目目录执行 npx skills add supabase/agent-skills 安装全部 Skill。",
+      "如需只装单个能力，可追加 --skill supabase 或 --skill supabase-postgres-best-practices 参数。",
+      "Claude Code 用户可先添加 supabase/agent-skills 插件市场，再用 claude plugin install 安装对应插件。"
+    ],
+    "prompt": "请按 Supabase 官方最佳实践帮我优化这条 Postgres 查询，并检查相关索引、连接池与 RLS 设置是否符合规范。",
+    "code": "npx skills add supabase/agent-skills",
+    "link": "supabase.com/docs/guides/getting-started/ai-skills",
+    "question": "Supabase Agent Skills 与 Supabase MCP Server 有什么区别？",
+    "answer": "Skills 是供代理阅读的指令、规范与参考文件，安装后由代理在写代码、审 SQL 时自动调用，不直接连接数据库；MCP Server 则是实时访问项目数据的连接器。两者可搭配使用：先用 Skills 掌握官方范式，再用 MCP 读写真实项目。",
+    "uses": [
+      [
+        "全栈开发接入",
+        "让代理按官方范式使用 Auth、Edge Functions、Realtime 与 SSR 集成脚手架。"
+      ],
+      [
+        "SQL 性能调优",
+        "为查询与索引审查提供按影响分级的 Postgres 优化清单与 RLS 安全建议。"
+      ]
+    ]
+  },
+  "Apify Agent Skills": {
+    "slug": "apify-agent-skills",
+    "mode": "Skill",
+    "req": "需使用 Apify 平台账号与令牌；客户端需支持 Agent Skills，如 Claude Code、Cursor、Windsurf、Codex 或 Gemini CLI。",
+    "steps": [
+      "准备支持 Agent Skills 的 AI 编码客户端，并登录 Apify 平台账号。",
+      "运行 npx skills add https://github.com/apify/agent-skills --skill apify-ultimate-scraper 安装抓取技能。",
+      "在对话中用自然语言描述抓取目标，由智能体选择 Actor、运行并整理结果。"
+    ],
+    "prompt": "抓取 Google Maps 上“AI coding tools”前 50 条结果，并保存为 CSV。",
+    "code": "npx skills add https://github.com/apify/agent-skills --skill apify-ultimate-scraper",
+    "link": "skills.sh/apify/agent-skills",
+    "question": "Apify Agent Skills 和 Apify MCP 有什么区别？",
+    "answer": "Apify Agent Skills 是面向 AI 编码智能体的官方技能包，覆盖 Actor 选择、开发、部署与集成；Apify MCP 是 MCP 协议服务，两者可配合使用。",
+    "uses": [
+      [
+        "网页数据抓取",
+        "让智能体从社交、搜索、地图与电商平台抓取结构化数据并导出。"
+      ],
+      [
+        "Actor 开发部署",
+        "按官方 SDK 模式生成、调试并部署 JavaScript、TypeScript 或 Python Actor。"
+      ]
+    ]
   }
 }

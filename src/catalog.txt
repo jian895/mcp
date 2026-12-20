@@ -127,3 +127,6 @@ Qwen Code|C|通义千问团队开源的终端 AI 编程代理，支持多模型�
 Azure MCP|M|微软官方维护的 MCP 服务器仓库，核心为 Azure MCP Server：把 Azure 各类服务工具聚合到单个 MCP 服务中，让 AI 助手以自然语言查询与管理 Azure 资源，同仓库…|Microsoft MCP|github.com/microsoft/mcp
 Browserbase Skills|SC|Browserbase 官方 Agent Skills 合集，配合官方 browse CLI 为 Claude Code 提供云端浏览器自动化、网页抓取搜索与 UI 测试能力。|browserbase|github.com/browserbase/skills
 Microsoft Skills|S|微软官方维护的 Agent Skills 仓库，为编码代理提供 175 个 Azure SDK 与 Microsoft Foundry 领域技能、自定义代理、AGENTS.md 模板及 MCP…|Azure Skills, Microsoft Agent Skills, microsoft/skills|github.com/microsoft/skills
+MCP Inspector|SC|MCP 官方出品的 MCP Server 调试与测试工具，单一 npm 包提供 Web、CLI、TUI 与实验性 mcpdo 连接四种形态，可连接本地 stdio 或远程服务，完成连接、列工具…|mcp-inspector, Inspector|github.com/modelcontextprotocol/inspector
+Supabase Agent Skills|S|Supabase 官方推出的 Agent Skills 集合，覆盖全产品线开发指引与 Postgres 性能优化规范，可通过 npx skills 或 Claude Code 插件一键装入 18…|supabase/agent-skills|github.com/supabase/agent-skills
+Apify Agent Skills|S|Apify 官方智能体技能包，覆盖网页抓取、Actor 开发部署、代码 Actor 化与平台集成，适合 AI 编码代理直接调用。|Apify 官方技能包|github.com/apify/agent-skills
