@@ -478,6 +478,7 @@ def add_entry_to_repo_files(entry: dict[str, Any], date_str: str) -> None:
     if not added:
         raise ValueError(f'Category {cat_name!r} not found in catalog.txt')
 
+    entry['guide']['added'] = date_str
     guides[cat_item['name']] = entry['guide']
     write_catalog(sections)
     write_guides(guides)

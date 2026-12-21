@@ -373,6 +373,19 @@
     return `<span class="fee-badge" data-fee-tone="${tone}"><span class="fee-dot" data-tone="${tone}" aria-hidden="true"></span>${esc(tag)}</span>`;
   }
 
+  const NEW_DAYS = 3;
+  function isNew(item) {
+    const added = guide(item).added;
+    if (!added) return false;
+    const t = Date.parse(added + 'T00:00:00');
+    if (Number.isNaN(t)) return false;
+    const ageDays = Math.floor((Date.now() - t) / 86400000);
+    return ageDays >= 0 && ageDays < NEW_DAYS;
+  }
+  function renderNewBadge(item) {
+    return isNew(item) ? '<span class="new-badge" title="最近新增">NEW</span>' : '';
+  }
+
   function renderTags(item) {
     return Array.from(item.type, (k) => `<span class="tag tag-${k}">${TYPES[k]}</span>`).join('');
   }
@@ -596,6 +609,7 @@
           `<div class="cell-top">` +
           `<span class="cell-num">NO. ${pad2(x.id + 1)}</span>` +
           `<span class="cell-cat-tag">${esc(cats[x.c])}</span>` +
+          renderNewBadge(x) +
           `<button class="star-btn${isSaved ? ' on' : ''}" type="button" data-id="${x.id}" aria-label="${isSaved ? '取消收藏' : '收藏'} ${esc(x.name)}" aria-pressed="${isSaved}">${icon('star', 15)}</button>` +
           `</div>` +
           `<div class="cell-head">` +
@@ -766,7 +780,7 @@
             </div>
             <h1>${esc(x.name)}</h1>
             <p class="detail-desc">${esc(x.desc)}</p>
-            <div class="card-tags">${renderTags(x)}</div>
+            <div class="card-tags">${renderTags(x)}${renderNewBadge(x)}</div>
           </div>
         </div>
         <div class="detail-actions">

@@ -1131,6 +1131,21 @@ body.dark .cat-btn.on {
   font-family: var(--font-mono);
 }
 
+.new-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: #e5484d;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 .cell-right {
   display: inline-flex;
   align-items: center;

@@ -117,6 +117,10 @@ def main() -> int:
             if 'fee' in g:
                 print(f'ERROR: Non-MCP entry {name!r} unexpectedly has fee', file=sys.stderr)
                 return 1
+        added = g.get('added')
+        if not isinstance(added, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', added):
+            print(f'ERROR: Entry {name!r} has invalid or missing added date: {added!r}', file=sys.stderr)
+            return 1
         if 'S' in tags:
             s_cnt += 1
         if 'C' in tags:
