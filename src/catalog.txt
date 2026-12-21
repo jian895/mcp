@@ -62,11 +62,13 @@ Exa|M|面向 AI 的语义网页搜索、代码上下文检索与正文抓取|exa
 Tavily|M|实时联网搜索、网页正文抽取与站点地图爬取|tavily search extract crawl|github.com/tavily-ai/tavily-mcp
 Perplexity|M|调用 Perplexity 联网搜索与深度研究问答 API|perplexity search research|github.com/perplexityai/modelcontextprotocol
 Apify MCP|M|Apify 官方 MCP 服务器，可让 AI 智能体通过 Apify Store 中数千个现成的爬虫、抓取与自动化 Actor 完成网页抓取、数据提取和浏览器自动化。|Apify|github.com/apify/apify-mcp-server
+Qdrant MCP Server|M|Qdrant 官方 Model Context Protocol 服务，用于在 Qdrant 向量搜索引擎中存储与检索语义记忆。|Qdrant MCP, Qdrant 向量记忆, mcp-server-qdrant|github.com/qdrant/mcp-server-qdrant
 #企业数据
 企查查|M|查企业工商信息与关联关系|qcc|agent.qcc.com/guide
 天眼查|M|检索企业背景与商业关系|tyc|github.com/tyc-tech/tyc-cli
 华宇元典|MS|检索法律法规、裁判文书、企业司法风险与证券合规|yuandian 法律 法规 案例|open.chineselaw.com/mcp-config/
 TextIn 合合信息|M|文档 OCR 识别、票据证照提取与 PDF 转 Markdown|intsig ocr 发票 解析|github.com/intsig-textin/textin-mcp
+Microsoft Fabric Skills|MS|微软官方为 Microsoft Fabric 打造的 Agent Skills 与 MCP 组合包，覆盖 SQL 数仓、Eventhouse KQL、语义模型与 Power BI 报表制作，可通…|Fabric Skills|github.com/microsoft/skills-for-fabric
 #设计与创作
 MasterGo|M|读取设计稿结构，辅助前端开发|设计|mastergo.com/help/ai-features/magic-mcp.html
 墨刀|M|连接产品原型与设计协作流程|modao|modao.cc/feature/ai-mcp.html
@@ -130,3 +132,6 @@ Microsoft Skills|S|微软官方维护的 Agent Skills 仓库，为编码代理�
 MCP Inspector|SC|MCP 官方出品的 MCP Server 调试与测试工具，单一 npm 包提供 Web、CLI、TUI 与实验性 mcpdo 连接四种形态，可连接本地 stdio 或远程服务，完成连接、列工具…|mcp-inspector, Inspector|github.com/modelcontextprotocol/inspector
 Supabase Agent Skills|S|Supabase 官方推出的 Agent Skills 集合，覆盖全产品线开发指引与 Postgres 性能优化规范，可通过 npx skills 或 Claude Code 插件一键装入 18…|supabase/agent-skills|github.com/supabase/agent-skills
 Apify Agent Skills|S|Apify 官方智能体技能包，覆盖网页抓取、Actor 开发部署、代码 Actor 化与平台集成，适合 AI 编码代理直接调用。|Apify 官方技能包|github.com/apify/agent-skills
+MCP Apps|MS|MCP 官方扩展规范与 SDK，让 MCP 工具在对话内呈现图表、表单、看板等交互式 UI，并附带四个 Agent Skills 辅助开发。|ext-apps|github.com/modelcontextprotocol/ext-apps
+skill-up|SC|阿里巴巴开源的 Agent Skills/Agent/工作区评测 CLI，并附带 skill-upper Skill 以对话方式生成用例、诊断失败并迭代回归。|skill-upper|github.com/alibaba/skill-up
+Terraform MCP Server|M|HashiCorp 官方开源的 Terraform MCP Server，集成 Terraform Registry、HCP Terraform 与 Terraform Enterprise，支…|Terraform MCP|github.com/hashicorp/terraform-mcp-server

@@ -3538,5 +3538,150 @@
         "按官方 SDK 模式生成、调试并部署 JavaScript、TypeScript 或 Python Actor。"
       ]
     ]
+  },
+  "MCP Apps": {
+    "slug": "mcp-apps",
+    "mode": "待核实",
+    "req": "Node.js 20+ 环境；使用 Agent Skills 还需使用支持 Agent Skills 规范的编程代理，可在 Claude Code 中通过插件市场安装",
+    "steps": [
+      "确认本地 Node.js 版本满足 20+，并准备 zod 等 peer 依赖",
+      "使用 npm 安装 @modelcontextprotocol/ext-apps 及对应的 client、server、node 或 express 包",
+      "在 Claude Code 中执行 /plugin marketplace add modelcontextprotocol/ext-apps 与 /plugin install mcp-apps@modelcontextprotocol-ext-apps 安装技能，再让代理按技能引导你的开发"
+    ],
+    "prompt": "使用 MCP Apps 提供的 create-mcp-app 技能，为我的 MCP 工具构建一个可在对话中内嵌渲染的交互式 UI（例如图表或表单）。",
+    "code": "npm install -S @modelcontextprotocol/ext-apps @modelcontextprotocol/client@^2.0.0 zod@^4.2.0",
+    "link": "apps.extensions.modelcontextprotocol.io/api/",
+    "question": "MCP Apps 是做什么的？",
+    "answer": "MCP Apps 是 Model Context Protocol 的官方扩展，允许 MCP 工具通过 ui:// 资源声明 HTML 界面，由宿主在沙箱 iframe 中内嵌渲染，并支持宿主与界面之间双向通信；该仓库提供协议规范、适配 View、宿主和服务端角色的 SDK。",
+    "uses": [
+      [
+        "内嵌交互界面",
+        "让 MCP 工具在 Claude、ChatGPT 等客户端内联渲染图表、表单与看板"
+      ],
+      [
+        "技能化构建迁移",
+        "借助随仓库提供的 Agent Skills 新建 MCP App，或迁移既有 OpenAI App"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "开源规范、SDK 与技能包可直接安装使用，资料未提及任何付费托管或席位收费",
+      ""
+    ]
+  },
+  "Qdrant MCP Server": {
+    "slug": "qdrant-mcp-server",
+    "mode": "stdio（默认），可选 SSE / Streamable HTTP",
+    "req": "需要可访问的 Qdrant 服务（QDRANT_URL）或本地存储路径（QDRANT_LOCAL_PATH）；可选 QDRANT_API_KEY 与 COLLECTION_NAME。",
+    "steps": [
+      "在 MCP 客户端中添加本地 stdio 服务，命令使用 uvx mcp-server-qdrant。",
+      "设置 QDRANT_URL（或 QDRANT_LOCAL_PATH）、COLLECTION_NAME，以及必要的 QDRANT_API_KEY。",
+      "重启客户端后调用 qdrant-store 与 qdrant-find 工具进行记忆存取和语义检索。"
+    ],
+    "prompt": "请用 qdrant-store 将以下信息存入集合，再用 qdrant-find 按语义查询相关内容：你的文本",
+    "code": "QDRANT_URL=\"http://localhost:6333\"~COLLECTION_NAME=\"my-collection\"~QDRANT_API_KEY=\"YOUR_API_KEY\"~uvx mcp-server-qdrant",
+    "link": "",
+    "question": "Qdrant MCP Server 提供哪些工具？",
+    "answer": "提供 qdrant-store（存储信息）和 qdrant-find（按语义检索信息）两个工具，可配合 Qdrant 集合作为 LLM 的语义记忆层。",
+    "uses": [
+      [
+        "语义记忆",
+        "在对话中保存项目背景与偏好，后续会话可按语义检索召回。"
+      ],
+      [
+        "知识检索",
+        "将文档或笔记写入向量集合，按自然语言查询返回相关片段辅助问答。"
+      ]
+    ],
+    "fee": [
+      "待确认",
+      "资料未明确收费标准，Qdrant 服务费用需参考官网",
+      ""
+    ]
+  },
+  "skill-up": {
+    "slug": "skill-up",
+    "mode": "CLI 与 Agent Skill",
+    "req": "Node.js（npx 安装）与 Codex/Claude Code 客户端",
+    "steps": [
+      "通过 npx skills add 命令将 skill-upper 安装到 Codex 或 Claude Code。",
+      "在包含 SKILL.md 的项目中让 Agent 调用 skill-upper 生成 evals 配置并运行 skill-up。",
+      "根据 result.json 或报告定位失败用例，修复 Skill 并补充回归用例后重跑。"
+    ],
+    "prompt": "使用 skill-upper 评估当前项目的 Skill：读取 SKILL.md，生成评测用例并运行 skill-up，汇总结果与主要失败原因，并给出回归验证建议。",
+    "code": "npx skills add https://github.com/alibaba/skill-up/tree/main/skills/skill-upper -g -a codex -y~npx skills add https://github.com/alibaba/skill-up/tree/main/skills/skill-upper -g -a claude-code -y",
+    "link": "alibaba.github.io/skill-up/zh/",
+    "question": "skill-up 是什么？",
+    "answer": "skill-up 是阿里巴巴开源的 Agent Skills、Agent 与工作区评测 CLI，并附带 skill-upper Skill，可通过对话生成评测用例、诊断失败并完成回归迭代。",
+    "uses": [
+      [
+        "Skill 行为评测",
+        "对比安装与不安装 Skill 的运行结果，检查回复、工具调用与文件变更。"
+      ],
+      [
+        "失败回归迭代",
+        "根据评测报告定位失败用例，修复 Skill 或补充用例后重跑验证。"
+      ]
+    ]
+  },
+  "Terraform MCP Server": {
+    "slug": "terraform-mcp-server",
+    "mode": "待核实",
+    "req": "Docker（用于容器化运行）及支持 MCP 的 AI 客户端；访问 HCP Terraform/Terraform Enterprise 时需配置 TFE_TOKEN。",
+    "steps": [
+      "安装并运行 Docker，准备支持 Model Context Protocol 的 AI 客户端。",
+      "选择 Stdio 或 StreamableHTTP 传输方式启动 Terraform MCP Server，具体启动命令以官方 README 为准。",
+      "在客户端中配置该 MCP Server；如需访问 HCP Terraform/Terraform Enterprise，设置 TFE_TOKEN 并确认 TFE_ADDRESS。"
+    ],
+    "prompt": "请用 Terraform MCP Server 帮我查询 Terraform Registry 中的 Provider/Module，并查看或管理 HCP Terraform 工作区。",
+    "code": "",
+    "link": "github.com/hashicorp/terraform-mcp-server",
+    "question": "Terraform MCP Server 主要支持哪些功能？",
+    "answer": "它支持 Terraform Registry 集成、HCP Terraform/Terraform Enterprise 工作区与私有 Registry 访问、工作区创建/更新/删除、变量与标签管理，并提供 Stdio 与 StreamableHTTP 双传输模式及工具过滤、OTel 指标等能力。",
+    "uses": [
+      [
+        "Registry 查询",
+        "在对话中检索 Terraform Registry 的 Provider、Module 与 Policy 信息"
+      ],
+      [
+        "工作区管理",
+        "通过 HCP Terraform/Terraform Enterprise 创建、更新、删除工作区并管理变量与运行"
+      ]
+    ],
+    "fee": [
+      "待确认",
+      "MCP Server 开源；HCP Terraform/Terraform Enterprise 费用视对应服务计划而定",
+      ""
+    ]
+  },
+  "Microsoft Fabric Skills": {
+    "slug": "skills-for-fabric",
+    "mode": "本地",
+    "req": "需 GitHub Copilot CLI、Claude Code 等可信技能宿主或 APM CLI；实际访问数据需具备 Microsoft Fabric 容量 / Power BI 权限",
+    "steps": [
+      "在 Copilot CLI 中执行 /plugin marketplace add microsoft/skills-for-fabric 添加官方技能市场",
+      "执行 /plugin install fabric-skills@fabric-collection 安装主技能包（或 fabric-iq 聚焦包、powerbi-authoring 报表包）",
+      "如需单个技能，安装 APM CLI 后执行 apm install microsoft/skills-for-fabric --skill 技能名 --target copilot 并配置 Fabric 凭据"
+    ],
+    "prompt": "请用 Fabric 技能帮我梳理当前 SQL 数仓中各表的行数与最近更新时间，并给出常用查询示例。",
+    "code": "/plugin marketplace add microsoft/skills-for-fabric ~ /plugin install fabric-skills@fabric-collection ~ apm install microsoft/skills-for-fabric --skill sqldw-cli --target copilot",
+    "link": "microsoft.github.io/apm/consumer/",
+    "question": "装完 Fabric 技能包后 Copilot CLI 里找不到 SQL / Power BI 相关能力？",
+    "answer": "确认使用的是 /plugin marketplace add microsoft/skills-for-fabric 后的 fabric-skills@fabric-collection；若用 APM 装单个技能，Copilot CLI 场景需加 -g 或对应用户级配置，否则 MCP 状态只写入项目级 .vscode/mcp.json，CLI 无法感知。",
+    "uses": [
+      [
+        "数仓与 KQL 查询",
+        "在 Copilot 或 Claude 中按 Fabric 最佳实践编写 SQL 数仓查询与 Eventhouse KQL 模板"
+      ],
+      [
+        "语义模型与报表",
+        "借助 Power BI 技能完成语义模型编辑、报表编写与 PBIP 工作流落地"
+      ]
+    ],
+    "fee": [
+      "视云服务而定",
+      "技能包与插件开源免费，实际查询依赖已开通的 Microsoft Fabric 容量或 Power BI 许可",
+      ""
+    ]
   }
 }
