@@ -206,7 +206,12 @@
     'Qdrant MCP Server': { color: '#dc244c', label: 'Qd', twoChar: true },
     'skill-up': { color: '#ff6a00', label: '阿里', twoChar: true },
     'Terraform MCP Server': { color: '#7b42bc', label: 'TF', twoChar: true },
-    'Microsoft Fabric Skills': { color: '#0f7b6c', label: 'FB', twoChar: true }
+    'Microsoft Fabric Skills': { color: '#0f7b6c', label: 'FB', twoChar: true },
+    'Azure DevOps MCP': { color: '#0078d4', label: 'AD', twoChar: true },
+    'Azure Skills': { color: '#0078d4', label: 'Az', twoChar: true },
+    'Power BI 建模 MCP': { color: '#f2c811', label: 'PB', twoChar: true },
+    'Cloudflare API MCP': { color: '#f38020', label: 'CF', twoChar: true },
+    'Power Platform Skills': { color: '#0078d4', label: 'PP', twoChar: true }
   };
 
   const CTA_ACTIONS = {
@@ -715,7 +720,7 @@
         : '') +
       `</div>` +
       `<p>${esc(note)}</p>` +
-      `<small>2026-12-21 整理 · 具体额度以账户为准</small>` +
+      `<small>2026-12-22 整理 · 具体额度以账户为准</small>` +
       `</div>`
     );
   }
@@ -873,7 +878,7 @@
             ${feeCardHtml(g)}
             <div class="rail-sources">
               ${externalLink(x.url, `查看原文 · ${sourceHost}`, 'ref-link')}
-              <small class="stamp">2026-12-21 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
+              <small class="stamp">2026-12-22 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
             </div>
           </div>
         </aside>

@@ -69,6 +69,7 @@ Qdrant MCP Server|M|Qdrant 官方 Model Context Protocol 服务，用于在 Qdra
 华宇元典|MS|检索法律法规、裁判文书、企业司法风险与证券合规|yuandian 法律 法规 案例|open.chineselaw.com/mcp-config/
 TextIn 合合信息|M|文档 OCR 识别、票据证照提取与 PDF 转 Markdown|intsig ocr 发票 解析|github.com/intsig-textin/textin-mcp
 Microsoft Fabric Skills|MS|微软官方为 Microsoft Fabric 打造的 Agent Skills 与 MCP 组合包，覆盖 SQL 数仓、Eventhouse KQL、语义模型与 Power BI 报表制作，可通…|Fabric Skills|github.com/microsoft/skills-for-fabric
+Power BI 建模 MCP|M|微软官方 Power BI 语义模型建模 MCP 服务器，支持用自然语言创建和修改表、列、度量值、关系，批量重构以及执行和验证 DAX 查询，可连接 Power BI Desktop、Fabri…|Power BI Authoring MCP Server / Power BI Modeling MCP|github.com/microsoft/powerbi-modeling-mcp
 #设计与创作
 MasterGo|M|读取设计稿结构，辅助前端开发|设计|mastergo.com/help/ai-features/magic-mcp.html
 墨刀|M|连接产品原型与设计协作流程|modao|modao.cc/feature/ai-mcp.html
@@ -135,3 +136,7 @@ Apify Agent Skills|S|Apify 官方智能体技能包，覆盖网页抓取、Actor
 MCP Apps|MS|MCP 官方扩展规范与 SDK，让 MCP 工具在对话内呈现图表、表单、看板等交互式 UI，并附带四个 Agent Skills 辅助开发。|ext-apps|github.com/modelcontextprotocol/ext-apps
 skill-up|SC|阿里巴巴开源的 Agent Skills/Agent/工作区评测 CLI，并附带 skill-upper Skill 以对话方式生成用例、诊断失败并迭代回归。|skill-upper|github.com/alibaba/skill-up
 Terraform MCP Server|M|HashiCorp 官方开源的 Terraform MCP Server，集成 Terraform Registry、HCP Terraform 与 Terraform Enterprise，支…|Terraform MCP|github.com/hashicorp/terraform-mcp-server
+Azure DevOps MCP|M|微软官方 Azure DevOps MCP Server，让 AI Agent 直接查询项目、工作项、仓库、流水线、测试计划与 Wiki，并提供免安装的官方远程 MCP 端点。|ADO MCP|github.com/microsoft/azure-devops-mcp
+Azure Skills|MS|微软官方 Azure 技能插件，将 Azure 专家工作流与 Azure MCP Server、Foundry MCP 打包在一起，让编码代理直接完成部署、诊断、成本优化与 AI 资源管理。|Azure 技能插件|github.com/microsoft/azure-skills
+Cloudflare API MCP|M|Cloudflare 官方基于 Code Mode 的全量 API MCP 服务，用约 1k token 覆盖 2500 多个端点，可在 Workers、KV、R2、D1、DNS、防火墙等产品上…|cloudflare-api|github.com/cloudflare/mcp
+Power Platform Skills|S|Microsoft 官方 Power Platform 插件市场，为 GitHub Copilot 与 Claude Code 提供 Power Pages、Power Apps、Power A…|Power Platform 技能|github.com/microsoft/power-platform-skills

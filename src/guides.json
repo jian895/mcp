@@ -3810,5 +3810,155 @@
       "技能包与插件开源免费，实际查询依赖已开通的 Microsoft Fabric 容量或 Power BI 许可",
       ""
     ]
+  },
+  "Azure DevOps MCP": {
+    "slug": "azure-devops-mcp",
+    "mode": "远程 MCP（HTTP，官方推荐）｜本地 stdio 可选",
+    "req": "可访问的 Azure DevOps 组织与 Microsoft 账号授权；本地 stdio 方式另需 Node.js 20+",
+    "steps": [
+      "在项目下新建 .vscode/mcp.json，加入远程服务地址 https://mcp.dev.azure.com/{organization}（替换为你的组织名）",
+      "保存后在 VS Code 的 MCP 视图启动 ado-remote-mcp 服务，并按提示用微软账号完成授权",
+      "在 GitHub Copilot Chat 切换到 Agent 模式，勾选 Azure DevOps 工具后输入 “List ADO projects” 验证"
+    ],
+    "prompt": "列出 Contoso 项目当前迭代的工作项，并按状态汇总数量",
+    "code": "@https://mcp.dev.azure.com/YOUR_ORGANIZATION (可选 Bearer 占位符)",
+    "link": "learn.microsoft.com/en-us/azure/devops/mcp-server/remote-mcp-server",
+    "question": "Azure DevOps MCP 必须本地安装吗？",
+    "answer": "不必。官方推荐直接使用托管远程服务器 https://mcp.dev.azure.com/{organization}，无需安装且优先获得新功能，只需微软账号授权；仅当场景必须使用 stdio 时，才用 npx -y @azure-devops/mcp {organization} 本地运行（需 Node.js 20+）。",
+    "uses": [
+      [
+        "工作项管理",
+        "查询与创建迭代内的需求、任务与缺陷，快速汇总团队待办"
+      ],
+      [
+        "仓库与流水线",
+        "列出项目仓库、构建与流水线记录，辅助定位失败构建原因"
+      ]
+    ],
+    "fee": [
+      "待确认",
+      "官方文档未说明 MCP 服务计费方式，使用前提是具备 Azure DevOps 组织访问权限",
+      ""
+    ],
+    "added": "2026-12-22"
+  },
+  "Azure Skills": {
+    "slug": "azure-skills",
+    "mode": "本地",
+    "req": "需要 Azure 订阅；Node.js 18+（npx 用于启动 MCP）；已安装 Azure CLI 并执行 az login；使用部署工作流还需 Azure Developer CLI 并执行 azd auth login。",
+    "steps": [
+      "安装 Azure CLI 并执行 az login，确认 Azure 订阅与所需权限可用。",
+      "按所用宿主安装插件，例如 apm install microsoft/azure-skills，或在 Claude Code 中执行 /plugin install azure@claude-plugins-official。",
+      "重启编码代理后调用 azure-prepare、azure-validate、azure-deploy 等技能，验证技能层与 MCP 执行层已连通。"
+    ],
+    "prompt": "用 Azure Skills 帮我规划一个 Web 应用上云：先给出服务选型与成本估算，再生成部署脚本并在测试环境完成校验。",
+    "code": "apm install microsoft/azure-skills~/plugin install azure@claude-plugins-official",
+    "link": "microsoft.github.io/azure-skills/",
+    "question": "Azure Skills 插件和单独的 Azure MCP Server 有什么区别？",
+    "answer": "插件同时包含技能层与执行层：技能层提供 azure-prepare、azure-deploy、azure-cost 等工作流、决策树与护栏，执行层则接入 Azure MCP Server（200+ 工具、40+ 服务）与 Foundry MCP，一次安装即可让代理既懂方法论又能操作真实 Azure 资源。",
+    "uses": [
+      [
+        "部署前准备与校验",
+        "用 azure-prepare 与 azure-validate 生成部署方案并做上线前校验，降低配置错误风险。"
+      ],
+      [
+        "成本与架构优化",
+        "调用 azure-cost 与 azure-compute 分析资源开销与规格，给出可落地的降本建议。"
+      ]
+    ],
+    "fee": [
+      "视云服务而定",
+      "插件与技能本身免费，实际调用的 Azure 资源按云服务用量计费。",
+      ""
+    ],
+    "added": "2026-12-22"
+  },
+  "Power BI 建模 MCP": {
+    "slug": "powerbi-modeling-mcp",
+    "mode": "本地 stdio（另有官方托管远程服务）",
+    "req": "需 Node.js（使用 npx）或下载对应平台二进制；首次使用需接受官方 EULA；本地服务不支持 macOS，Mac 请使用官方托管服务。",
+    "steps": [
+      "安装 Node.js，在 MCP 客户端中添加 stdio 配置：command 为 npx，args 为 -y @microsoft/powerbi-modeling-mcp@latest --start。",
+      "首次使用先阅读并接受 Power BI Authoring MCP Server EULA，可让代理调用 accept_eula，或显式传入 --accepteula。",
+      "连接 Power BI Desktop、Fabric 语义模型或 PBIP 文件夹，然后用自然语言执行建模、批量重构与 DAX 验证。"
+    ],
+    "prompt": "分析当前 Power BI 模型的命名规范，并为 Sales 表应用统一的批量重命名建议。",
+    "code": "!npx -y @microsoft/powerbi-modeling-mcp@latest --start",
+    "link": "learn.microsoft.com/power-bi/developer/mcp/power-bi-authoring-mcp",
+    "question": "Power BI 建模 MCP 支持 macOS 吗？",
+    "answer": "官方资料说明本地服务器不支持 macOS；Mac 用户应改用 Microsoft 托管的 Power BI Authoring MCP 服务。",
+    "uses": [
+      [
+        "自然语言建模",
+        "通过对话创建或修改表、列、度量值与关系，降低手工建模成本。"
+      ],
+      [
+        "批量重构模型",
+        "对数百个对象执行批量重命名、翻译与安全规则变更，并支持事务与错误处理。"
+      ]
+    ],
+    "fee": [
+      "待确认",
+      "官方资料未说明收费方式，使用前需接受 Power BI Authoring MCP Server EULA。",
+      ""
+    ],
+    "added": "2026-12-22"
+  },
+  "Cloudflare API MCP": {
+    "slug": "cloudflare-api-mcp",
+    "mode": "远程 MCP",
+    "req": "需要 Cloudflare 账号；推荐用 OAuth 授权并按需勾选权限，或使用 Cloudflare API Token（账号令牌需包含 Account Resources: Read 以自动识别 account_id）。",
+    "steps": [
+      "在 MCP 客户端中添加远程服务地址 https://mcp.cloudflare.com/mcp",
+      "优先走 OAuth 授权并按需选择权限，或在 Cloudflare 控制台创建具备所需权限的 API Token",
+      "连接后让 Agent 先用 search 定位端点、再用 execute 调用，例如列出 Workers 或新建 KV 命名空间"
+    ],
+    "prompt": "请列出我账号下所有的 Workers 脚本，并帮我创建一个名为 my-cache 的 KV 命名空间。",
+    "code": "@https://mcp.cloudflare.com/mcp (可选 Bearer YOUR_ACCESS_TOKEN)",
+    "link": "dash.cloudflare.com/profile/api-tokens",
+    "question": "Cloudflare API MCP 一定要手动配置 API Token 吗？",
+    "answer": "不一定。推荐直接连接远程地址并走 OAuth 授权，按需选择权限即可；CI/CD 或自动化场景可改用 Cloudflare API Token 作为 Bearer 认证，账号令牌建议附带 Account Resources: Read 权限以自动识别 account_id，且启用了 Client IP Address Filtering 的令牌当前不受支持。",
+    "uses": [
+      [
+        "资源巡检",
+        "让 Agent 搜索并列出 Workers、KV、R2、D1、Pages 等资源与当前配置"
+      ],
+      [
+        "DNS 与安全变更",
+        "通过代码模式调用 API 新增 DNS 记录、调整防火墙与负载均衡规则"
+      ]
+    ],
+    "fee": [
+      "视云服务而定",
+      "MCP 服务本身不额外收费，实际资源操作按 Cloudflare 对应产品计费。",
+      ""
+    ],
+    "added": "2026-12-22"
+  },
+  "Power Platform Skills": {
+    "slug": "power-platform-skills",
+    "mode": "本地插件",
+    "req": "需要 Node.js、GitHub Copilot CLI 或 Claude Code，以及可用的 Power Platform 环境；部分插件还需 pac CLI、Azure CLI 或 .NET SDK。",
+    "steps": [
+      "安装 Node.js，并准备 GitHub Copilot CLI 或 Claude Code",
+      "运行官方安装脚本，按需追加 --include-dataverse 安装 Dataverse 插件",
+      "在 AI 助手中用自然语言描述要构建或修改的 Power Platform 应用"
+    ],
+    "prompt": "帮我用 Power Pages 创建一个 React 求职网站，并说明需要哪些权限和前置步骤。",
+    "code": "curl -fsSL https://raw.githubusercontent.com/microsoft/power-platform-skills/main/scripts/install.js | node~curl -fsSL https://raw.githubusercontent.com/microsoft/power-platform-skills/main/scripts/install.js | node - --include-dataverse",
+    "link": "microsoft.github.io/power-platform-skills/",
+    "question": "Power Platform Skills 支持哪些 AI 助手？",
+    "answer": "官方说明支持 GitHub Copilot app、GitHub Copilot CLI 和 Claude Code，并通过插件市场安装 Power Pages、Model-driven apps、Canvas apps、Power Automate、Dataverse、PCF、MCP Apps 等插件。",
+    "uses": [
+      [
+        "应用快速搭建",
+        "用自然语言生成 Power Pages 网站、模型驱动应用或画布应用"
+      ],
+      [
+        "流程与数据分析",
+        "创建 Power Automate 流程，分析流程瓶颈并处理 Dataverse 数据"
+      ]
+    ],
+    "added": "2026-12-22"
   }
 }
