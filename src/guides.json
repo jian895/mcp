@@ -3960,5 +3960,145 @@
       ]
     ],
     "added": "2026-12-22"
+  },
+  "Sentry Skills": {
+    "slug": "sentry-skills",
+    "mode": "本地安装",
+    "req": "需 Node.js（npx）或支持 marketplace 插件的 Claude Code 等 Agent 客户端",
+    "steps": [
+      "在终端执行 npx skills add getsentry/skills 安装全部技能",
+      "或先 claude plugin marketplace add getsentry/skills，再 install sentry-skills@sentry-skills",
+      "重启 Claude Code，相关技能会在匹配场景下自动激活"
+    ],
+    "prompt": "用 Sentry 的 code-review 技能审查我当前分支的改动并列出问题",
+    "code": "npx skills add getsentry/skills~claude plugin marketplace add getsentry/skills~claude plugin install sentry-skills@sentry-skills",
+    "link": "github.com/getsentry/skills/tree/main/skills",
+    "question": "Sentry Skills 是官方维护的吗？包含哪些技能、怎么安装？",
+    "answer": "是。仓库由 Sentry 团队（getsentry）官方维护，遵循 agentskills.io 的 Agent Skills 开放格式，内含 code-review、commit、find-bugs、pr-writer、skill-writer 等 30 余项技能及 2 个子 Agent。可用 npx skills add getsentry/skills 安装，或通过 Claude Code 的 plugin marketplace 添加 getsentry/skills 后安装 sentry-skills 插件，技能在相关场景自动激活。",
+    "uses": [
+      [
+        "代码审查",
+        "用内置 code-review 等技能审查分支改动并发现潜在缺陷"
+      ],
+      [
+        "提交与 PR 文案",
+        "按 Sentry 规范生成 commit 信息、PR 标题与描述并可关联 Issue"
+      ]
+    ],
+    "added": "2026-12-23"
+  },
+  "mcpc": {
+    "slug": "mcpc",
+    "mode": "本地",
+    "req": "Node.js 或 Bun 运行环境（也可用 Homebrew / Nix 安装）；连接远程服务器需按服务端要求完成 OAuth 登录",
+    "steps": [
+      "安装 Node.js 或 Bun 后执行 npm install -g @apify/mcpc 全局安装（Bun 可用 bun install -g @apify/mcpc）",
+      "执行 mcpc login mcp.apify.com 完成 OAuth 登录，凭据保存在系统钥匙串中供后续复用",
+      "执行 mcpc connect mcp.apify.com @test 建立持久会话，再用 mcpc @test tools-list 查看可用工具"
+    ],
+    "prompt": "请用 mcpc 连接 mcp.apify.com 并创建 @test 会话，列出该服务器的工具清单，并调用其中与搜索相关的工具查询“网站爬虫”。",
+    "code": "npm install -g @apify/mcpc~mcpc login mcp.apify.com~mcpc connect mcp.apify.com @test~mcpc @test tools-list",
+    "link": "npmjs.com/package/@apify/mcpc",
+    "question": "mcpc 和普通的 MCP 客户端有什么区别？",
+    "answer": "mcpc 是 Apify 官方维护的通用 MCP CLI 客户端。它不依赖 LLM，而是把 MCP 协议操作直接映射成 shell 命令，因此任何带 Bash 能力的 AI Agent 只需一次工具调用即可驱动任意 MCP 服务器；同时它提供跨服务器的持久会话、渐进式工具发现、--json 脚本化输出、grep 工具检索、代理隔离，并完整支持 OAuth 2.1 与系统钥匙串凭据存储。",
+    "uses": [
+      [
+        "脚本化调用",
+        "一条命令完成 MCP 工具调用，JSON 输出可对接 jq 与管道"
+      ],
+      [
+        "工具渐进发现",
+        "在多个活跃会话中用 grep 检索工具与说明，按需加载节省 token"
+      ]
+    ],
+    "added": "2026-12-23"
+  },
+  "Wassette": {
+    "slug": "wassette",
+    "mode": "待核实",
+    "req": "需在本地安装 Wassette，并按官方 Quick Start 在 MCP 客户端（GitHub Copilot、Claude Code、Codex CLI 等）中注册",
+    "steps": [
+      "使用官方一键安装脚本在 Linux/macOS 安装 Wassette（Windows、Homebrew、Nix、Docker 见安装指南）",
+      "参考官方 Quick Start 或 MCP Clients 指南，将 Wassette 注册到你的 MCP 客户端",
+      "在对话中让 Agent 加载 OCI 上的 Wasm 组件，例如 oci://ghcr.io/microsoft/time-server-js:latest"
+    ],
+    "prompt": "请加载 oci://ghcr.io/microsoft/time-server-js:latest 时间组件，然后告诉我当前时间。",
+    "code": "curl -fsSL https://raw.githubusercontent.com/microsoft/wassette/main/scripts/install.sh | bash",
+    "link": "microsoft.github.io/wassette/latest/quick-start.html",
+    "question": "Wassette 是什么？它和普通 MCP Server 有什么区别？",
+    "answer": "Wassette 是微软开源的 MCP 运行时，它把通用的 WebAssembly 组件加载为 Agent 可调用的工具，并基于 Wasmtime 沙箱实现浏览器级隔离与权限控制；由于 Wasm 组件本身与 MCP 无耦合，可复用性更强。",
+    "uses": [
+      [
+        "安全沙箱运行工具",
+        "借助 Wasmtime 隔离执行第三方 Wasm 组件，降低 Agent 调用外部工具的安全风险"
+      ],
+      [
+        "对话中动态装配能力",
+        "让 Agent 直接在会话内加载 OCI 上的 Wasm 组件作为新工具，无需重配客户端"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "MIT 开源项目，本地运行不涉及付费，官方提示仍处早期开发阶段",
+      ""
+    ],
+    "added": "2026-12-23"
+  },
+  "Microsoft MCP Gateway": {
+    "slug": "microsoft-mcp-gateway",
+    "mode": "待核实",
+    "req": "Kubernetes 集群；Azure 订阅（可选）；Entra ID 应用角色与 Bearer Token（用于鉴权）",
+    "steps": [
+      "按官方文档在本地 Kubernetes 或 Azure 部署 MCP Gateway，并记录网关访问地址。",
+      "配置 Entra ID 应用角色与 Bearer 令牌，或按部署说明启用数据面与控制面认证。",
+      "通过管理门户或 /adapters、/tools API 注册 MCP 服务器或工具，再将客户端指向 /adapters/{name}/mcp 或 /mcp。"
+    ],
+    "prompt": "请帮我检查 MCP Gateway 当前已注册的适配器与工具，并查看指定适配器的部署状态和运行日志。",
+    "code": "",
+    "link": "microsoft.github.io/mcp-gateway/",
+    "question": "MCP Gateway 是可直接连接的公有云 MCP 服务吗？",
+    "answer": "不是。它是微软开源的 MCP 反向代理与管理层，需要自行部署到 Kubernetes 或 Azure；部署后通过网关暴露的 /adapters/{name}/mcp 或 /mcp 路由接入。",
+    "uses": [
+      [
+        "统一路由",
+        "在 Kubernetes 中按请求将多个 MCP 服务器和工具动态路由到就绪实例。"
+      ],
+      [
+        "生命周期管理",
+        "通过 REST API 或管理门户部署、更新、查看日志并删除 MCP 服务器与工具。"
+      ]
+    ],
+    "fee": [
+      "视云服务而定",
+      "开源网关可自托管免费使用；选择 Azure 一键部署时费用取决于所用云资源。",
+      ""
+    ],
+    "added": "2026-12-23"
+  },
+  "Secure MCP Tunnel 客户端": {
+    "slug": "openai-tunnel-client",
+    "mode": "本地 CLI 运行",
+    "req": "需要控制平面 API Key 与隧道 ID，并通过环境变量 CONTROL_PLANE_API_KEY、CONTROL_PLANE_TUNNEL_ID 传入。",
+    "steps": [
+      "获取控制平面 API Key 与目标隧道 ID（Tunnel ID）。",
+      "设置环境变量 CONTROL_PLANE_API_KEY 与 CONTROL_PLANE_TUNNEL_ID。",
+      "运行 tunnel-client run 启用隧道客户端，并按需开启 /healthz 等健康检查端点。"
+    ],
+    "prompt": "请根据官方文档配置 CONTROL_PLANE_API_KEY 与 CONTROL_PLANE_TUNNEL_ID，运行 tunnel-client 将本地 MCP 服务器接入 OpenAI 托管隧道。",
+    "code": "export CONTROL_PLANE_API_KEY=\"YOUR_API_KEY\" ~ export CONTROL_PLANE_TUNNEL_ID=\"YOUR_TUNNEL_ID\" ~ tunnel-client run --embedded-stateless-mcp-stub --health.listen-addr 127.0.0.1:0",
+    "link": "github.com/openai/tunnel-client/blob/main/docs/onboarding.md",
+    "question": "如何把本地 MCP 服务器安全接入 ChatGPT 或 Codex？",
+    "answer": "使用 OpenAI 官方 tunnel-client 运行隧道客户端，配置 API Key 与隧道 ID，即可通过 OpenAI 托管的隧道端点访问本地 MCP 服务器，无需暴露公网端口。",
+    "uses": [
+      [
+        "本地 MCP 接入",
+        "让 ChatGPT 或 Codex 访问运行在 localhost 的 MCP 服务器"
+      ],
+      [
+        "内网服务暴露",
+        "无需开放公网端口即可将内网 MCP 服务接入 OpenAI 托管端点"
+      ]
+    ],
+    "added": "2026-12-23"
   }
 }

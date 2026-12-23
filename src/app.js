@@ -211,7 +211,12 @@
     'Azure Skills': { color: '#0078d4', label: 'Az', twoChar: true },
     'Power BI 建模 MCP': { color: '#f2c811', label: 'PB', twoChar: true },
     'Cloudflare API MCP': { color: '#f38020', label: 'CF', twoChar: true },
-    'Power Platform Skills': { color: '#0078d4', label: 'PP', twoChar: true }
+    'Power Platform Skills': { color: '#0078d4', label: 'PP', twoChar: true },
+    'Sentry Skills': { color: '#362d59', label: 'SE', twoChar: true },
+    'mcpc': { color: '#ff9012', label: 'mc', twoChar: true },
+    'Wassette': { color: '#0078d4', label: 'WS', twoChar: true },
+    'Microsoft MCP Gateway': { color: '#0078d4', label: 'MS', twoChar: true },
+    'Secure MCP Tunnel 客户端': { color: '#10a37f', label: 'OA', twoChar: true }
   };
 
   const CTA_ACTIONS = {
@@ -720,7 +725,7 @@
         : '') +
       `</div>` +
       `<p>${esc(note)}</p>` +
-      `<small>2026-12-22 整理 · 具体额度以账户为准</small>` +
+      `<small>2026-12-23 整理 · 具体额度以账户为准</small>` +
       `</div>`
     );
   }
@@ -878,7 +883,7 @@
             ${feeCardHtml(g)}
             <div class="rail-sources">
               ${externalLink(x.url, `查看原文 · ${sourceHost}`, 'ref-link')}
-              <small class="stamp">2026-12-22 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
+              <small class="stamp">2026-12-23 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
             </div>
           </div>
         </aside>

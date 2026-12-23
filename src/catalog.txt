@@ -140,3 +140,8 @@ Azure DevOps MCP|M|微软官方 Azure DevOps MCP Server，让 AI Agent 直接查
 Azure Skills|MS|微软官方 Azure 技能插件，将 Azure 专家工作流与 Azure MCP Server、Foundry MCP 打包在一起，让编码代理直接完成部署、诊断、成本优化与 AI 资源管理。|Azure 技能插件|github.com/microsoft/azure-skills
 Cloudflare API MCP|M|Cloudflare 官方基于 Code Mode 的全量 API MCP 服务，用约 1k token 覆盖 2500 多个端点，可在 Workers、KV、R2、D1、DNS、防火墙等产品上…|cloudflare-api|github.com/cloudflare/mcp
 Power Platform Skills|S|Microsoft 官方 Power Platform 插件市场，为 GitHub Copilot 与 Claude Code 提供 Power Pages、Power Apps、Power A…|Power Platform 技能|github.com/microsoft/power-platform-skills
+Sentry Skills|S|Sentry 官方开源的 Agent Skills 集合，预置代码审查、提交规范、PR 撰写、安全与缺陷排查等 30 余项工程技能，可直接装入 Claude Code 等兼容 Agent。|getsentry/skills|github.com/getsentry/skills
+mcpc|C|Apify 官方开源的通用 MCP 命令行客户端，把 MCP 的 Tools、Resources、Prompts、Tasks、Skills、Completions 等操作映射为直观的 shell…|MCP 命令行客户端 / Apify mcpc|github.com/apify/mcpc
+Wassette|MC|微软官方开源的、基于 MCP 运行 WebAssembly 组件的安全沙箱运行时，可让 AI Agent 在对话中按需加载并执行 Wasm 工具。|微软 Wassette|github.com/microsoft/wassette
+Microsoft MCP Gateway|M|微软开源的 MCP 反向代理与管理层，面向 Kubernetes 环境提供无状态请求路由、工具动态路由、适配器与工具生命周期管理及 Entra ID 鉴权。|MCP Gateway|github.com/microsoft/mcp-gateway
+Secure MCP Tunnel 客户端|C|OpenAI 官方隧道客户端，将私有或本地 MCP 服务器安全接入 ChatGPT、Codex 与 Responses API。|tunnel-client|github.com/openai/tunnel-client
