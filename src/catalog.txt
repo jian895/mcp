@@ -29,6 +29,7 @@ Notion|M|检索与编辑工作区页面、数据库和项目文档|notion wiki d
 Atlassian|M|连接 Jira、Confluence、Bitbucket 与 Loom 团队协作数据|jira confluence bitbucket rovo|github.com/atlassian/atlassian-mcp-server
 Linear|M|搜索、创建与更新研发 Issue、项目周期和评论|linear issue project|linear.app/docs/mcp
 Slack|M|检索频道消息、整理讨论内容并创建 Slack Canvas|slack message team|docs.slack.dev/ai/slack-mcp-server
+K-12 教师 Skills|S|Anthropic 与 Learning Commons 联合推出的 K-12 教师 Agent Skills 集合，含教案生成、分层教学、备课与学情检测四项技能，并附带完整评测框架。|Claude for Teachers Skills|github.com/anthropics/k12-teacher-skills
 #笔记
 Get笔记|MS|记录想法，检索个人知识库|biji|www.biji.com/skill
 flomo|M|查找旧笔记，保存讨论结论|浮墨|help.flomoapp.com/advance/mcp
@@ -81,6 +82,7 @@ AntV 图表|MS|生成 26 种可视化统计图表、流程图、思维导图与�
 Vidu 生数科技|M|文生视频、图生视频与首尾帧参考视频生成|vidu shengshu 视频|github.com/shengshu-ai/vidu-mcp
 LibTV 哩布哩布|S|调用 AI 生图、生视频会话并批量下载创作结果|liblib libtv 生图 视频|github.com/libtv-labs/libtv-skills
 Figma|M|读取设计稿图层、样式变量与组件上下文辅助前端还原|figma design ui devmode|developers.figma.com/docs/figma-mcp-server/
+ElevenLabs Skills|S|ElevenLabs 官方 Agent Skills 合集，包含文本转语音、语音转文字、实时语音对话、音效生成、AI 音乐创作、变声、人声分离与多语言配音等技能，可直接用于兼容 Agent Sk…|ElevenLabs 语音技能|github.com/elevenlabs/skills
 #支付与金融
 支付宝|MS|了解商户支付与交易接入流程|alipay|opendocs.alipay.com/open/0h3gdq
 微信支付|S|辅助开发商户收款与支付功能|wechat pay|pay.weixin.qq.com/doc/v3/merchant/4035576700
@@ -145,3 +147,5 @@ mcpc|C|Apify 官方开源的通用 MCP 命令行客户端，把 MCP 的 Tools、
 Wassette|MC|微软官方开源的、基于 MCP 运行 WebAssembly 组件的安全沙箱运行时，可让 AI Agent 在对话中按需加载并执行 Wasm 工具。|微软 Wassette|github.com/microsoft/wassette
 Microsoft MCP Gateway|M|微软开源的 MCP 反向代理与管理层，面向 Kubernetes 环境提供无状态请求路由、工具动态路由、适配器与工具生命周期管理及 Entra ID 鉴权。|MCP Gateway|github.com/microsoft/mcp-gateway
 Secure MCP Tunnel 客户端|C|OpenAI 官方隧道客户端，将私有或本地 MCP 服务器安全接入 ChatGPT、Codex 与 Responses API。|tunnel-client|github.com/openai/tunnel-client
+mcp-handler|C|Vercel Labs 官方开源的 MCP HTTP 适配器，将工具注册为 Web 标准 (Request)=PromiseResponse 处理器，可挂载到 Next.js、Nuxt/Nitr…|mcp-handler / Vercel MCP 服务端适配器|github.com/vercel-labs/mcp-handler
+Docker Skills|S|Docker 官方维护的 AI 编码代理技能集，覆盖 Dockerfile 构建、Compose 编排、沙盒与 Agent 配置。|docker/skills|github.com/docker/skills

@@ -4100,5 +4100,109 @@
       ]
     ],
     "added": "2026-12-23"
+  },
+  "mcp-handler": {
+    "slug": "mcp-handler",
+    "mode": "待核实",
+    "req": "Node.js 20+；需自行准备支持 Web Request/Response 的框架（Next.js 13+、Nuxt 3+ 等）；需 @modelcontextprotocol/server ^2 与 zod ^4（1.x 需配 @modelcontextprotocol/sdk 1.x）。",
+    "steps": [
+      "安装依赖：npm install mcp-handler@^2 @modelcontextprotocol/server@^2 zod@^4",
+      "在 Next.js Route Handler、Nuxt fromWebHandler 或 SvelteKit 服务端路由中调用 createMcpHandler 注册工具，并导出 GET/POST 处理器",
+      "将自建路由地址（如 http://localhost:3000/api/mcp）提供给支持 Streamable HTTP 的客户端；仅支持 stdio 的客户端可通过 npx -y mcp-remote 转接"
+    ],
+    "prompt": "请用 mcp-handler 帮我在现有 Next.js/Nuxt/SvelteKit 项目中挂载一个 MCP Server：用 createMcpHandler 注册工具（输入用 zod 对象作为 inputSchema），把路由地址告诉我，并说明如何用 Authorization（withMcpAuth / protectedResourceHandler）做 Bearer Token 校验。",
+    "code": "npm install mcp-handler@^2 @modelcontextprotocol/server@^2 zod@^4",
+    "link": "github.com/vercel-labs/mcp-handler/blob/main/docs/CLIENTS.md",
+    "question": "mcp-handler 是现成的 MCP 服务吗？需要单独部署或订阅吗？",
+    "answer": "不是现成服务，而是让你在自己的 Web 应用里托管 MCP Server 的官方适配库；下载后由你自己部署在已有框架路由上，仓库以 Apache-2.0 开源，未提及收费方案。",
+    "uses": [
+      [
+        "自建 MCP 服务",
+        "在 Next.js/Nuxt/Hono 等现有 Web 应用里用 createMcpHandler 注册工具，一键暴露 MCP 端点。"
+      ],
+      [
+        "双协议兼容",
+        "同一处理器同时服务 2026-07-28 无状态规范与 2025 版 Streamable HTTP 客户端，便于老客户端平滑接入。"
+      ]
+    ],
+    "added": "2026-12-24"
+  },
+  "K-12 教师 Skills": {
+    "slug": "k12-teacher-skills",
+    "mode": "本地 Skill 插件",
+    "req": "Claude Code 或 Claude for Teachers 账号；学术标准对齐依赖 Learning Commons Knowledge Graph 连接器",
+    "steps": [
+      "在 Claude for Teachers 账号中无需安装，四项 K-12 教学技能已内置；直接对话即可调用",
+      "在其他环境中先克隆仓库：git clone https://github.com/anthropics/k12-teacher-skills",
+      "进入目录后执行 claude plugin marketplace add ./k12-teacher-skills 与 claude plugin install k12-education@k12-teacher-skills，再按需启用 plugin/ 中教师向第三方 MCP 服务"
+    ],
+    "prompt": "用 k12-lesson-plan-creation 为七年级数学设计一节 45 分钟、对齐州标准的教案，并同时给出低于、达到、高于熟练度的三个分层版本。",
+    "code": "git clone https://github.com/anthropics/k12-teacher-skills~claude plugin marketplace add ./k12-teacher-skills~claude plugin install k12-education@k12-teacher-skills",
+    "link": "claude.com/solutions/teachers",
+    "question": "K-12 教师 Skills 是免费的吗？需要额外安装吗？",
+    "answer": "该仓库由 Anthropic 官方开源，代码本身可自由获取；Claude for Teachers 账号已直接内置这四项技能，无需额外安装，其他环境按 Quick start 手动添加插件市场即可。仓库中包含评测框架（evals/），可帮助教师按自己的课程标准进行定制。",
+    "uses": [
+      [
+        "教案生成",
+        "按课程标准产出可直接上课的教案，并可对齐教师自有的大纲与进度。"
+      ],
+      [
+        "分层教学改编",
+        "把现有教案改为低于、达到、高于熟练度三层版本，保持核心内容一致。"
+      ]
+    ],
+    "added": "2026-12-24"
+  },
+  "Docker Skills": {
+    "slug": "docker-skills",
+    "mode": "Skill",
+    "req": "Node.js（npx）",
+    "steps": [
+      "运行 npx skills add docker/skills --list 浏览官方技能清单",
+      "按需安装指定技能并选择目标 AI 编码代理",
+      "运行 npx skills update 保持已安装技能更新"
+    ],
+    "prompt": "帮我为当前项目编写一份生产可用的 Dockerfile 和 compose.yaml，并说明构建优化与安全加固要点。",
+    "code": "npx skills add docker/skills --list~npx skills add docker/skills --skill docker-compose-patterns --yes~npx skills update",
+    "link": "docs.docker.com/ai/skills/",
+    "question": "Docker Skills 是什么？",
+    "answer": "Docker 官方维护的面向 AI 编码代理的知识技能集合，以可移植的 SKILL.md 目录发布，帮助代理完成 Dockerfile 构建、Compose 编排、Sandboxes 和 Docker Agent 配置等任务。",
+    "uses": [
+      [
+        "容器化项目",
+        "为尚无 Docker 配置的项目生成并优化 Dockerfile 与构建策略。"
+      ],
+      [
+        "编排多容器",
+        "为多服务应用编写可维护的 Docker Compose 配置与网络策略。"
+      ]
+    ],
+    "added": "2026-12-24"
+  },
+  "ElevenLabs Skills": {
+    "slug": "elevenlabs-skills",
+    "mode": "本地",
+    "req": "需在环境中配置 ElevenLabs API Key（ELEVENLABS_API_KEY）",
+    "steps": [
+      "前往 ElevenLabs 控制台 API Keys 页面创建密钥",
+      "执行 npx skills add elevenlabs/skills 将技能添加到项目",
+      "导出 ELEVENLABS_API_KEY 后按技能说明发起首个语音请求"
+    ],
+    "prompt": "请使用 ElevenLabs Skills 中的 text-to-speech 技能，把 /path/to/input.txt 中的文案转为自然逼真的英文语音，并将结果保存到 /path/to/output.mp3。",
+    "code": "npx skills add elevenlabs/skills~~export ELEVENLABS_API_KEY=\"YOUR_API_KEY\"",
+    "link": "elevenlabs.io",
+    "question": "ElevenLabs Skills 是 MCP Server 吗？需要自己写封装吗？",
+    "answer": "不是。它是遵循 Agent Skills 规范的第一方技能集合，安装后由兼容的 AI 编程助手自动按需调用，无需自行编写封装；只需准备一个 ElevenLabs API Key 即可使用。",
+    "uses": [
+      [
+        "语音合成",
+        "将文案批量转为多语言自然语音，用于有声内容与产品配音"
+      ],
+      [
+        "音效与音乐",
+        "根据文字描述生成音效或音乐片段，快速补齐视频配乐"
+      ]
+    ],
+    "added": "2026-12-24"
   }
 }

@@ -216,7 +216,11 @@
     'mcpc': { color: '#ff9012', label: 'mc', twoChar: true },
     'Wassette': { color: '#0078d4', label: 'WS', twoChar: true },
     'Microsoft MCP Gateway': { color: '#0078d4', label: 'MS', twoChar: true },
-    'Secure MCP Tunnel 客户端': { color: '#10a37f', label: 'OA', twoChar: true }
+    'Secure MCP Tunnel 客户端': { color: '#10a37f', label: 'OA', twoChar: true },
+    'mcp-handler': { color: '#000000', label: 'MH', twoChar: true },
+    'K-12 教师 Skills': { color: '#d97757', label: '教' },
+    'Docker Skills': { color: '#2496ed', label: 'Dk', twoChar: true },
+    'ElevenLabs Skills': { color: '#111111', label: 'EL', twoChar: true }
   };
 
   const CTA_ACTIONS = {
@@ -725,7 +729,7 @@
         : '') +
       `</div>` +
       `<p>${esc(note)}</p>` +
-      `<small>2026-12-23 整理 · 具体额度以账户为准</small>` +
+      `<small>2026-12-24 整理 · 具体额度以账户为准</small>` +
       `</div>`
     );
   }
@@ -883,7 +887,7 @@
             ${feeCardHtml(g)}
             <div class="rail-sources">
               ${externalLink(x.url, `查看原文 · ${sourceHost}`, 'ref-link')}
-              <small class="stamp">2026-12-23 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
+              <small class="stamp">2026-12-24 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
             </div>
           </div>
         </aside>
