@@ -4204,5 +4204,88 @@
       ]
     ],
     "added": "2026-12-24"
+  },
+  "Redis MCP Server": {
+    "slug": "redis-mcp-server",
+    "mode": "本地 stdio（默认，可切换 streamable-http）",
+    "req": "一个可连接的 Redis 实例（redis:// 或 rediss:// 连接串）",
+    "steps": [
+      "用 uvx 从 PyPI 启动 redis-mcp-server，并通过 --url 传入你的 Redis 连接串（本地示例 redis://localhost:6379/0）。",
+      "在 Claude Desktop、VS Code Copilot 等 MCP 客户端中写入 mcpServers 配置，command 为 uvx，args 含 --from、redis-mcp-server@latest 与 --url。",
+      "重启客户端并询问“列出当前 Redis 数据库中的键”，确认工具调用成功返回数据。"
+    ],
+    "prompt": "请把我刚才这段对话以 Stream 形式写入 Redis，并告诉我生成的条目数量。",
+    "code": "!uvx --from redis-mcp-server@latest redis-mcp-server --url redis://localhost:6379/0",
+    "link": "redis.io/docs/latest/integrate/redis-mcp/",
+    "question": "Redis MCP Server 需要自己准备 Redis 实例吗？支持哪些传输方式？",
+    "answer": "需要，它本身只是连接 Redis 的 MCP 服务，需通过 --url（如 redis://localhost:6379/0，加密连接用 rediss://）或命令行/环境变量参数提供实例地址；传输方式支持默认的 stdio 与 streamable-http 两种。",
+    "uses": [
+      [
+        "会话缓存管理",
+        "让代理把对话上下文、会话数据带过期时间写入 Redis 并随时读取"
+      ],
+      [
+        "向量检索问答",
+        "管理向量索引并执行向量搜索，为 RAG 场景提供检索后端"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "开源 MCP Server 可免费安装使用，只需自备 Redis 实例；使用 Redis Cloud 等托管服务时费用视所选云服务而定",
+      ""
+    ],
+    "added": "2026-12-25"
+  },
+  "Elastic Agent Skills": {
+    "slug": "elastic-agent-skills",
+    "mode": "待核实",
+    "req": "支持 Agent Skills 的 AI 编码代理；操作 Elastic Cloud 时需配置 elastic CLI 的 Cloud 上下文与 API Key（占位符 YOUR_API_KEY）。",
+    "steps": [
+      "在 GitHub 打开 elastic/agent-skills 仓库，选择所需技能的 SKILL.md 文件。",
+      "将对应技能文件夹加载到支持 Agent Skills 标准的客户端或 AI 编码代理中。",
+      "配置 elastic CLI 与 Elastic Cloud API Key 后，在对话中描述任务即可触发对应技能。"
+    ],
+    "prompt": "请用 Elasticsearch 集群健康技能，帮我诊断当前 yellow 状态的集群并给出修复建议。",
+    "code": "",
+    "link": "",
+    "question": "Elastic 官方 Agent Skills 主要覆盖哪些场景？",
+    "answer": "覆盖 Elasticsearch 索引设计、ES|QL 查询、批量导入、集群健康诊断、查询优化与重索引，以及 Kibana 告警、Agent Builder 和 Elastic Cloud 项目开通与运维等场景。",
+    "uses": [
+      [
+        "集群故障排查",
+        "诊断非绿色集群状态，定位分片未分配或副本问题并给出修复建议。"
+      ],
+      [
+        "ES|QL 查询编写",
+        "按集群版本生成可执行 ES|QL 查询，完成日志与指标聚合分析。"
+      ]
+    ],
+    "added": "2026-12-25"
+  },
+  "AntV 图表 Skills": {
+    "slug": "antv-chart-visualization-skills",
+    "mode": "Skills 安装",
+    "req": "Claude Code 或支持 Skills 的 Agent 客户端，使用 npx 时需 Node.js 环境",
+    "steps": [
+      "在 Claude Code 中添加插件市场：/plugin marketplace add antvis/chart-visualization-skills",
+      "或直接通过 Skills CLI 为多个 Agent 安装：npx skills add antvis/chart-visualization-skills",
+      "在对话中按需调用 chart-visualization、antv-g2-chart、antv-infographic 等技能生成图表与可视化代码"
+    ],
+    "prompt": "用 AntV 图表 Skills 把我的数据转换为最合适的图表并输出可视化结果或可运行代码。",
+    "code": "npx skills add antvis/chart-visualization-skills~/plugin marketplace add antvis/chart-visualization-skills",
+    "link": "",
+    "question": "AntV 图表 Skills 支持哪些可视化能力？",
+    "answer": "该仓库包含 chart-visualization（26+ 图表类型智能生成）、antv-g2-chart（G2 v5 统计图表代码）、antv-g6-graph（G6 v5 关系图/树图代码）、antv-x6-editor（X6 v3 交互式图编辑器）、antv-gpt-vis（GPT-Vis 语法或代码模式）、antv-infographic（50+ 模板信息图）、antv-t8-ntv（结构化叙事文本可视化）与 icon-retrieval（图标 SVG 检索）共 8 个技能。",
+    "uses": [
+      [
+        "统计图表生成",
+        "根据数据自动挑选 26 种以上图表类型，输出高质量图表图片，适合日报、周报等场景。"
+      ],
+      [
+        "关系图与流程图代码",
+        "用 G6 v5 与 X6 v3 生成网络图、树图、流程图、脑图等可运行 JavaScript 代码。"
+      ]
+    ],
+    "added": "2026-12-25"
   }
 }

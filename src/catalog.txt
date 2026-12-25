@@ -71,6 +71,7 @@ Qdrant MCP Server|M|Qdrant 官方 Model Context Protocol 服务，用于在 Qdra
 TextIn 合合信息|M|文档 OCR 识别、票据证照提取与 PDF 转 Markdown|intsig ocr 发票 解析|github.com/intsig-textin/textin-mcp
 Microsoft Fabric Skills|MS|微软官方为 Microsoft Fabric 打造的 Agent Skills 与 MCP 组合包，覆盖 SQL 数仓、Eventhouse KQL、语义模型与 Power BI 报表制作，可通…|Fabric Skills|github.com/microsoft/skills-for-fabric
 Power BI 建模 MCP|M|微软官方 Power BI 语义模型建模 MCP 服务器，支持用自然语言创建和修改表、列、度量值、关系，批量重构以及执行和验证 DAX 查询，可连接 Power BI Desktop、Fabri…|Power BI Authoring MCP Server / Power BI Modeling MCP|github.com/microsoft/powerbi-modeling-mcp
+Elastic Agent Skills|S|Elastic 官方维护的 Agent Skills 库，将 Elasticsearch、Kibana、Elastic Cloud 与 Observability/Security 的平台知识封…|Elastic Skills|github.com/elastic/agent-skills
 #设计与创作
 MasterGo|M|读取设计稿结构，辅助前端开发|设计|mastergo.com/help/ai-features/magic-mcp.html
 墨刀|M|连接产品原型与设计协作流程|modao|modao.cc/feature/ai-mcp.html
@@ -83,6 +84,7 @@ Vidu 生数科技|M|文生视频、图生视频与首尾帧参考视频生成|vi
 LibTV 哩布哩布|S|调用 AI 生图、生视频会话并批量下载创作结果|liblib libtv 生图 视频|github.com/libtv-labs/libtv-skills
 Figma|M|读取设计稿图层、样式变量与组件上下文辅助前端还原|figma design ui devmode|developers.figma.com/docs/figma-mcp-server/
 ElevenLabs Skills|S|ElevenLabs 官方 Agent Skills 合集，包含文本转语音、语音转文字、实时语音对话、音效生成、AI 音乐创作、变声、人声分离与多语言配音等技能，可直接用于兼容 Agent Sk…|ElevenLabs 语音技能|github.com/elevenlabs/skills
+AntV 图表 Skills|S|AntV 官方开源的 Agent Skills 合集，内置 8 个技能，支持 26 种以上图表类型的智能选择与生成、G2/G6/X6/GPT-Vis 代码生成以及信息图与图标检索，覆盖统计、关系…|chart-visualization-skills|github.com/antvis/chart-visualization-skills
 #支付与金融
 支付宝|MS|了解商户支付与交易接入流程|alipay|opendocs.alipay.com/open/0h3gdq
 微信支付|S|辅助开发商户收款与支付功能|wechat pay|pay.weixin.qq.com/doc/v3/merchant/4035576700
@@ -149,3 +151,4 @@ Microsoft MCP Gateway|M|微软开源的 MCP 反向代理与管理层，面向 Ku
 Secure MCP Tunnel 客户端|C|OpenAI 官方隧道客户端，将私有或本地 MCP 服务器安全接入 ChatGPT、Codex 与 Responses API。|tunnel-client|github.com/openai/tunnel-client
 mcp-handler|C|Vercel Labs 官方开源的 MCP HTTP 适配器，将工具注册为 Web 标准 (Request)=PromiseResponse 处理器，可挂载到 Next.js、Nuxt/Nitr…|mcp-handler / Vercel MCP 服务端适配器|github.com/vercel-labs/mcp-handler
 Docker Skills|S|Docker 官方维护的 AI 编码代理技能集，覆盖 Dockerfile 构建、Compose 编排、沙盒与 Agent 配置。|docker/skills|github.com/docker/skills
+Redis MCP Server|M|Redis 官方开源 MCP Server，让 AI 代理用自然语言读写 Redis 中的字符串、哈希、列表、集合、有序集合、Stream、JSON 与向量索引，并支持发布订阅与文档检索。|redis-mcp-server|github.com/redis/mcp-redis

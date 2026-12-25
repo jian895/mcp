@@ -220,7 +220,10 @@
     'mcp-handler': { color: '#000000', label: 'MH', twoChar: true },
     'K-12 教师 Skills': { color: '#d97757', label: '教' },
     'Docker Skills': { color: '#2496ed', label: 'Dk', twoChar: true },
-    'ElevenLabs Skills': { color: '#111111', label: 'EL', twoChar: true }
+    'ElevenLabs Skills': { color: '#111111', label: 'EL', twoChar: true },
+    'Redis MCP Server': { color: '#dc382d', label: 'R' },
+    'Elastic Agent Skills': { color: '#00bfb3', label: 'EL', twoChar: true },
+    'AntV 图表 Skills': { color: '#ff6a00', label: 'An', twoChar: true }
   };
 
   const CTA_ACTIONS = {
@@ -729,7 +732,7 @@
         : '') +
       `</div>` +
       `<p>${esc(note)}</p>` +
-      `<small>2026-12-24 整理 · 具体额度以账户为准</small>` +
+      `<small>2026-12-25 整理 · 具体额度以账户为准</small>` +
       `</div>`
     );
   }
@@ -887,7 +890,7 @@
             ${feeCardHtml(g)}
             <div class="rail-sources">
               ${externalLink(x.url, `查看原文 · ${sourceHost}`, 'ref-link')}
-              <small class="stamp">2026-12-24 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
+              <small class="stamp">2026-12-25 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
             </div>
           </div>
         </aside>

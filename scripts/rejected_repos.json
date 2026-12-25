@@ -1,4 +1,12 @@
 {
+  "anthropics/claude-ai-mcp": {
+    "date": "2026-12-25",
+    "reason": "该仓库是 Anthropic 官方用于沟通 Claude.ai 中 MCP 集成的社区枢纽，仅用于发布公告、反馈 Bug 和提交功能请求，本身不提供可安装的 MCP Server、Agent Skill 或官方 CLI 工具，也没有任何接入"
+  },
+  "firecrawl/cli": {
+    "date": "2026-12-25",
+    "reason": "已收录 Firecrawl，本仓库为同一产品的官方 CLI 与 Agent Skills，存在重复产品冲突，建议合并到现有 Firecrawl 条目而非新增。"
+  },
   "microsoft/mcp-for-beginners": {
     "date": "2026-12-17",
     "reason": "该项目是微软维护的 MCP 入门课程仓库（跨语言教学示例与文档），属于纯教程/学习资料，并非面向用户的第一方 MCP Server、Agent Skill 或官方 CLI 工具，按收录规则不予收录。"
