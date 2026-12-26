@@ -4287,5 +4287,150 @@
       ]
     ],
     "added": "2026-12-25"
+  },
+  "Skills for Copilot Studio": {
+    "slug": "copilot-studio-skills",
+    "mode": "插件安装",
+    "req": "Node.js 18+；Claude Code、GitHub Copilot CLI 或 VS Code 之一；push/pull/clone 操作需 VS Code 并安装 Copilot Studio Extension。",
+    "steps": [
+      "安装 Node.js 18+，并准备 Claude Code、GitHub Copilot CLI 或 VS Code 中任一运行环境",
+      "执行 /plugin marketplace add microsoft/skills-for-copilot-studio，再安装 copilot-studio 插件",
+      "用 /copilot-studio:copilot-studio-manage clone 克隆代理，按作者、测试、顾问流程迭代后 push"
+    ],
+    "prompt": "/copilot-studio:copilot-studio-author 帮我创建一个处理 IT 服务请求的主题，并校验生成的 YAML 是否符合 schema。",
+    "code": "/plugin marketplace add microsoft/skills-for-copilot-studio ~ /plugin install copilot-studio@skills-for-copilot-studio",
+    "link": "github.com/microsoft/skills-for-copilot-studio/blob/main/SETUP_GUIDE.md",
+    "question": "Skills for Copilot Studio 是微软正式支持的商业产品吗？如何获取和计费？",
+    "answer": "官方仓库声明该插件为实验性研究项目，并非微软正式支持的产品，Copilot Studio 的 YAML schema 可能随时变更，推送前需要自行校验生成内容。插件从官方仓库或插件市场安装获取，Copilot Studio 环境本身的使用与计费按微软许可政策执行（具体收费待确认）。",
+    "uses": [
+      [
+        "代理 YAML 编写",
+        "在终端用自然语言生成并校验 Copilot Studio 的主题、动作、知识与触发器 YAML"
+      ],
+      [
+        "云端同步与测试",
+        "克隆、拉取、推送代理内容，并对已发布代理执行点测、批量测试与评测分析"
+      ]
+    ],
+    "added": "2026-12-26"
+  },
+  "IAM Policy Autopilot": {
+    "slug": "iam-policy-autopilot",
+    "mode": "本地 CLI（MCP 启动命令待核实）",
+    "req": "待核实（官方 README 说明安装与使用方式，需本地项目源码与受支持的 AWS SDK）",
+    "steps": [
+      "准备本地代码仓库，确认代码使用受支持的 AWS SDK（Python Boto3、Go v2、Java v2、JS/TS v3、Rust、AWS CLI 或 Terraform 计划 JSON）。",
+      "按官方 README 安装 iam-policy-autopilot，并按文档在 AI 编码助手中配置其 MCP Server（具体注册命令以官方文档为准）。",
+      "让助手分析指定文件或用 CLI 加 --service-hints 缩小服务范围，生成后用 --explain 复核每条 action 的来源与访问级别再上线。"
+    ],
+    "prompt": "扫描 ./src 目录下代码里的 AWS SDK 调用，生成应用角色的基线 IAM 身份策略，并用 --explain 说明每条 action 来自哪些操作、访问级别是什么。",
+    "code": "iam-policy-autopilot generate-policies ./src/app.py --pretty",
+    "link": "pypi.org/project/iam-policy-autopilot/",
+    "question": "IAM Policy Autopilot 能生成资源型策略、SCP 或权限边界吗？",
+    "answer": "不能。官方说明它只生成身份型（identity-based）IAM 策略，不支持 S3 桶策略、KMS 密钥策略等资源型策略，也不支持 RCP、SCP 与权限边界；运行时才决定的资源（如由变量传入的 bucket 名）无法预测，需要自行细化。此外静态分析可能匹配到同名方法对应的多个 AWS 服务，建议用 --service-hints 缩小范围，并在部署前人工复核生成结果。",
+    "uses": [
+      [
+        "代码生成策略",
+        "扫描应用中的 AWS SDK 与 AWS CLI 调用，输出应用角色可用的基线 IAM 策略"
+      ],
+      [
+        "权限来源溯源",
+        "通过 --explain 追溯每条 IAM action 的代码来源与访问级别，便于安全复核"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "AWS 开源项目，安装与使用本身无官方收费说明",
+      ""
+    ],
+    "added": "2026-12-26"
+  },
+  "UModel": {
+    "slug": "unifiedmodel",
+    "mode": "待核实",
+    "req": "Go 1.22+、Make、Node.js 22+、pnpm 9+（或 corepack/npm exec）",
+    "steps": [
+      "克隆仓库并在本地执行 make quickstart 启动 API 与 Web UI，预加载 demo 工作区",
+      "执行 umctl agent discover demo 发现工作区模型与 AgentGateway 能力",
+      "通过 umodel-mcp 将 MCP 客户端连接到本地 UModel 服务"
+    ],
+    "prompt": "请通过 UModel 的 MCP 工具查询 demo 工作区中的服务、实体关系与拓扑，并结合指标和日志完成一次根因分析。",
+    "code": "",
+    "link": "",
+    "question": "UModel 的 MCP 服务是否免费使用？",
+    "answer": "UModel 采用 Apache-2.0 开源协议，公开核心可在本地免费运行；云托管控制面、多租户授权等不在开源核心内。",
+    "uses": [
+      [
+        "企业语义建模",
+        "定义实体、关系与拓扑模型，让 AI 理解跨平台企业数据含义"
+      ],
+      [
+        "故障根因分析",
+        "基于对象图查询指标与日志，辅助 Agent 完成服务定位与根因排查"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "Apache-2.0 开源，本地核心免费运行",
+      ""
+    ],
+    "added": "2026-12-26"
+  },
+  "Postman MCP Server": {
+    "slug": "postman-mcp-server",
+    "mode": "远程 + 本地",
+    "req": "OAuth 或 Postman API Key",
+    "steps": [
+      "在支持 MCP 的客户端中添加远程地址 https://mcp.postman.com/minimal，或按需将路径改为 /code 或 /mcp。",
+      "本地使用时运行 npx @postman/postman-mcp-server，并设置 POSTMAN_API_KEY 环境变量。",
+      "在客户端完成 OAuth 授权或配置 Bearer YOUR_API_KEY，然后验证 Postman 工具是否可用。"
+    ],
+    "prompt": "请使用 Postman MCP 查看我的工作区集合，并帮我为当前项目生成一份 API 调用示例。",
+    "code": "@https://mcp.postman.com/minimal (可选 Bearer YOUR_API_KEY)",
+    "link": "www.postman.com/product/mcp-server/",
+    "question": "Postman MCP Server 支持哪些工具模式和接入方式？",
+    "answer": "支持 Minimal（默认）、Code、Full、Learn 四种配置；可连接 https://mcp.postman.com 的远程服务，也可通过 npx @postman/postman-mcp-server 本地运行。远程默认推荐 OAuth，欧盟区域与本地服务使用 Postman API Key。",
+    "uses": [
+      [
+        "管理集合环境",
+        "在编辑器中创建、更新和标记 Postman 集合与环境变量。"
+      ],
+      [
+        "生成接口客户端代码",
+        "基于 OpenAPI 规范为项目生成符合约定的调用代码。"
+      ]
+    ],
+    "fee": [
+      "待确认",
+      "公开资料未说明 MCP 服务单独收费标准，使用需绑定 Postman 账户。",
+      ""
+    ],
+    "added": "2026-12-26"
+  },
+  "Qdrant Skills": {
+    "slug": "qdrant-skills",
+    "mode": "本地",
+    "req": "Node.js 与 npx（skills CLI）；在 Claude Code / Cursor / Codex 等支持 Skills 的编码代理中使用",
+    "steps": [
+      "执行 npx skills add qdrant/skills 安装全部技能，或仅安装 npx skills add qdrant/skills/meta/qdrant-advisor 获取实时更新的 Advisor 元技能。",
+      "Claude Code 用户改用 /plugin marketplace add qdrant/skills 后 /plugin install qdrant@qdrant；Cursor 可在 Marketplace 或 Remote Rule 中填入 qdrant/skills。",
+      "在会话中直接提问 Qdrant 相关问题（如扩缩容、检索不准、迁移停机），Advisor 会自动触发并从 skills.qdrant.tech 加载对应分支的技能指引。"
+    ],
+    "prompt": "我有 5000 万向量跑在单节点上，搜索很慢，应该加节点还是先做量化？请按 Qdrant 官方技能指引给出判断与实施顺序。",
+    "code": "npx skills add qdrant/skills ~ npx skills add qdrant/skills/meta/qdrant-advisor",
+    "link": "skills.qdrant.tech",
+    "question": "Qdrant Skills 和 Qdrant MCP Server 有什么区别，需要都装吗？",
+    "answer": "MCP Server 负责让代理直接读写 Qdrant 实例（集合、点、查询等操作），Skills 负责让代理做出正确的工程决策（量化、分片、多租户、迁移等“何时用、为何用”）。两者互补：做运维和检索调优建议时同时使用效果最好，只做数据操作则单独接 MCP 即可。",
+    "uses": [
+      [
+        "扩缩容与容量规划",
+        "评估数据量、QPS 与延迟，决定垂直/水平扩容与量化时机，并在部署前估算内存、磁盘与节点数。"
+      ],
+      [
+        "检索质量调优与迁移",
+        "诊断召回不准的问题、设计混合检索策略，并在不中断服务的前提下切换 Embedding 模型或升级版本。"
+      ]
+    ],
+    "added": "2026-12-26"
   }
 }
