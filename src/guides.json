@@ -4432,5 +4432,140 @@
       ]
     ],
     "added": "2026-12-26"
+  },
+  "MCPBench": {
+    "slug": "mcpbench",
+    "mode": "待核实",
+    "req": "Python = 3.11, Node.js, jq",
+    "steps": [
+      "安装依赖：conda create -n mcpbench python=3.11 -y && conda activate mcpbench && pip install -r requirements.txt",
+      "配置要评测的 MCP 服务器信息到 configs 目录下的 JSON 文件",
+      "运行评测脚本：sh evaluation_websearch.sh YOUR_CONFIG_FILE（或 evaluation_db.sh / evaluation_gaia.sh）"
+    ],
+    "prompt": "请介绍 MCPBench 并说明如何使用。",
+    "code": "conda create -n mcpbench python=3.11 -y~conda activate mcpbench~pip install -r requirements.txt",
+    "link": "",
+    "question": "MCPBench 是什么？",
+    "answer": "MCPBench 是 ModelScope 开源的 MCP 服务器评测框架，支持对 Web Search、Database Query 和 GAIA 任务进行性能评测。",
+    "uses": [
+      [
+        "评测 MCP 服务器",
+        "对本地或远程 MCP 服务器进行 Web Search、数据库查询等任务的性能评测"
+      ],
+      [
+        "比较不同服务器",
+        "在相同 LLM 和 Agent 配置下比较不同 MCP 服务器的准确率、延迟和 token 消耗"
+      ]
+    ],
+    "added": "2026-12-27"
+  },
+  "iFly-Skills": {
+    "slug": "ifly-skills",
+    "mode": "待核实",
+    "req": "需准备科大讯飞开放平台应用凭证（IFLY_APP_ID、IFLY_API_KEY、IFLY_API_SECRET），具体环境变量以各技能 SKILL.md 为准。",
+    "steps": [
+      "进入目标技能目录（如 skills/iflytek-hyper-tts）并阅读 SKILL.md，确认接口与参数。",
+      "配置 IFLY_APP_ID、IFLY_API_KEY、IFLY_API_SECRET 等环境变量。",
+      "运行技能自带 Python 脚本，或按说明接入 Agent/自托管 n8n 工作流。"
+    ],
+    "prompt": "请使用 iFly-Skills 的发票 OCR 技能，识别附件中的发票图片，输出结构化字段并保存到 /path/to/output/invoice.json。",
+    "code": "",
+    "link": "github.com/iflytek/iFly-Skills/blob/main/README_zh.md",
+    "question": "iFly-Skills 是 MCP 服务吗？",
+    "answer": "不是。仓库当前以 SKILL.md、脚本和自托管 n8n 社区节点形式提供能力，未提供官方远程 MCP 地址，接入时需自行在支持 Skills 的 Agent 中配置。",
+    "uses": [
+      [
+        "语音与多模态",
+        "用 Hyper TTS 合成配音、做高速转写，或调用图像理解解析图片内容。"
+      ],
+      [
+        "文档与合同处理",
+        "通过发票/PDF OCR 提取字段，并用合同智能审阅检测条款风险与合规问题。"
+      ]
+    ],
+    "added": "2026-12-27"
+  },
+  "Firecrawl Skills": {
+    "slug": "firecrawl-skills",
+    "mode": "本地命令行安装",
+    "req": "Firecrawl 账号或自托管部署，云端使用需 FIRECRAWL_API_KEY",
+    "steps": [
+      "在终端执行 npx skills add firecrawl/skills（可加 --skill 指定单个技能）",
+      "按需执行 npx -y firecrawl-cli@latest init 完成 CLI 与核心技能初始化",
+      "在项目或环境中设置 FIRECRAWL_API_KEY（官网 firecrawl.dev/app 获取）后再让智能体调用技能"
+    ],
+    "prompt": "请使用 Firecrawl Skills 中的 core 技能抓取并整理这个网页的正文与关键链接；若我要把 Firecrawl 接入现有代码，则改用 build 技能给出 SDK 集成方案。",
+    "code": "npx skills add firecrawl/skills ~ npx -y firecrawl-cli@latest init",
+    "link": "docs.firecrawl.dev/agent-source-of-truth/node",
+    "question": "Firecrawl Skills 和 Firecrawl MCP Server 有什么区别？",
+    "answer": "Firecrawl Skills 是一套按 Agent Skills 格式分发的官方技能目录（含 core、build、workflows、alexandria 四类），教智能体调用 Firecrawl CLI 或 API 完成实时搜索、抓取、爬取与交互，并提供 Claude Code、Cursor、Codex 插件；Firecrawl MCP Server 则是把 Firecrawl 能力以 MCP 工具形式暴露给客户端。本仓库插件中也附带官方 MCP 配置，可配合 FIRECRAWL_API_KEY 一并接入。",
+    "uses": [
+      [
+        "实时网页检索与抓取",
+        "在编码会话中让智能体即时搜索、抓取并清洗网页正文与链接"
+      ],
+      [
+        "API 集成与工作流复用",
+        "按 build 技能把 /search、/scrape、/interact 接入代码，或用 workflows 完成线索获取与深度调研"
+      ]
+    ],
+    "added": "2026-12-27"
+  },
+  "Brave 搜索 API Skills": {
+    "slug": "brave-search-skills",
+    "mode": "官方 Skills",
+    "req": "需配置 BRAVE_SEARCH_API_KEY 环境变量（从 Brave Search API 获取）",
+    "steps": [
+      "在 https://api.search.brave.com 获取 Brave Search API Key",
+      "按所用代理的配置方式设置 BRAVE_SEARCH_API_KEY 环境变量",
+      "使用代理支持的 Skills 安装方式安装 brave-search-skills"
+    ],
+    "prompt": "请安装 Brave 官方搜索 Skills，并配置 BRAVE_SEARCH_API_KEY 环境变量。",
+    "code": "/plugin marketplace add brave/brave-search-skills~/plugin install brave-search-skills@brave-search",
+    "link": "",
+    "question": "如何在 AI 编程代理中接入 Brave 搜索能力？",
+    "answer": "该仓库提供 Brave 官方 Agent Skills，配置 BRAVE_SEARCH_API_KEY 后，可按官方安装说明在支持的代理中使用 Brave Search API。",
+    "uses": [
+      [
+        "代理搜索接入",
+        "在 Claude Code、Cursor 等代理中安装官方 Skills 调用 Brave 搜索"
+      ],
+      [
+        "密钥环境配置",
+        "按官方说明设置 BRAVE_SEARCH_API_KEY 环境变量，供代理读取调用"
+      ]
+    ],
+    "added": "2026-12-27"
+  },
+  "GitHub Agentic Workflows MCP Gateway": {
+    "slug": "gh-aw-mcpg",
+    "mode": "本地",
+    "req": "需要 Docker（支持 Podman 无 Docker 模式）；访问 GitHub MCP 时需下游凭证如 GITHUB_PERSONAL_ACCESS_TOKEN",
+    "steps": [
+      "拉取镜像：docker pull ghcr.io/github/gh-aw-mcpg:latest",
+      "编写 config.json：必填 gateway 的 port、domain 与 agentId（或 agentIds），并在 mcpServers 中声明下游服务",
+      "以 -i 传入 JSON 配置、挂载 docker.sock 与日志目录运行容器，通过 8000 端口路由 MCP 请求"
+    ],
+    "prompt": "帮我用 GitHub Agentic Workflows MCP Gateway 起一个本地网关容器，把 GitHub MCP Server 作为下游服务接进去，并说明 config.json 里 gateway 段各字段的含义。",
+    "code": "docker pull ghcr.io/github/gh-aw-mcpg:latest~docker run --rm -i -e MCP_GATEWAY_PORT=8000 -e MCP_GATEWAY_DOMAIN=localhost -e MCP_GATEWAY_AGENT_ID=YOUR_AGENT_ID -v /var/run/docker.sock:/var/run/docker.sock -v /path/to/logs:/tmp/gh-aw/mcp-logs -p 8000:8000 ghcr.io/github/gh-aw-mcpg:latest  config.json",
+    "link": "github.com/github/gh-aw-mcpg/blob/main/docs/CONFIGURATION.md",
+    "question": "这个网关和 GitHub Agentic Workflows 是什么关系，能单独用来跑本地 MCP 吗？",
+    "answer": "它是 GitHub Agentic Workflows 通过 sandbox.mcp 配置使用的官方 MCP 网关，负责在沙箱中把 MCP 请求路由到下游服务并施加策略；也可以单独用 awmg CLI 或容器方式在本地运行，容器内默认以路由模式监听 http://0.0.0.0:8000，直接运行 awmg 未指定 --listen 时默认监听 http://127.0.0.1:3000。注意 stdin 传入 JSON 配置需带 --config-stdin，文档也提示镜像可用性需自行确认。",
+    "uses": [
+      [
+        "统一接入",
+        "在沙箱工作流中用单一网关挂载 GitHub 等多个 MCP 服务，统一代理请求"
+      ],
+      [
+        "策略管控",
+        "按仓库可见性与 allow-only 策略限制代理可调用的工具范围，降低越权风险"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "开源免费，自行为网关容器与下游服务付费凭证",
+      ""
+    ],
+    "added": "2026-12-27"
   }
 }

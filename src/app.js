@@ -228,7 +228,12 @@
     'IAM Policy Autopilot': { color: '#ff9900', label: 'IP', twoChar: true },
     'UModel': { color: '#ff6a00', label: 'UM', twoChar: true },
     'Postman MCP Server': { color: '#ff6c37', label: 'PM', twoChar: true },
-    'Qdrant Skills': { color: '#dc244c', label: 'QD', twoChar: true }
+    'Qdrant Skills': { color: '#dc244c', label: 'QD', twoChar: true },
+    'MCPBench': { color: '#4b0082', label: 'MB', twoChar: true },
+    'iFly-Skills': { color: '#0072ce', label: '讯飞', twoChar: true },
+    'Firecrawl Skills': { color: '#ff5a1f', label: 'FC', twoChar: true },
+    'Brave 搜索 API Skills': { color: '#fb542b', label: 'Br', twoChar: true },
+    'GitHub Agentic Workflows MCP Gateway': { color: '#24292f', label: 'GH', twoChar: true }
   };
 
   const CTA_ACTIONS = {
@@ -737,7 +742,7 @@
         : '') +
       `</div>` +
       `<p>${esc(note)}</p>` +
-      `<small>2026-12-26 整理 · 具体额度以账户为准</small>` +
+      `<small>2026-12-27 整理 · 具体额度以账户为准</small>` +
       `</div>`
     );
   }
@@ -895,7 +900,7 @@
             ${feeCardHtml(g)}
             <div class="rail-sources">
               ${externalLink(x.url, `查看原文 · ${sourceHost}`, 'ref-link')}
-              <small class="stamp">2026-12-26 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
+              <small class="stamp">2026-12-27 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
             </div>
           </div>
         </aside>
