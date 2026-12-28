@@ -162,3 +162,6 @@ Postman MCP Server|M|Postman 官方 MCP Server，将 AI 代理连接至 Postman 
 Qdrant Skills|S|Qdrant 官方 Agent Skills 集合，为编码助手提供向量检索的工程决策指引：扩缩容、量化与性能优化、检索质量诊断、多租户隔离、监控排障、模型迁移与版本升级，并含 Qdrant Ad…|Qdrant 官方 Agent Skills|github.com/qdrant/skills
 MCPBench|C|ModelScope 开源的 MCP 服务器评测框架，支持对本地和远程 MCP 服务器进行 Web Search、Database Query 和 GAIA 任务的性能评测，衡量任务完成准确率…|MCP 评测基准|github.com/modelscope/MCPBench
 GitHub Agentic Workflows MCP Gateway|MC|GitHub 官方 MCP 网关：以单个容器统一代理多个 MCP 服务，为沙箱中的 AI 代理提供受策略约束的工具访问。|awmg|github.com/github/gh-aw-mcpg
+Redis Agent Skills|MS|Redis 官方 Agent Skills 合集，覆盖数据结构、连接池、RediSearch 向量检索、语义缓存、集群、安全与可观测性，并随插件附带官方文档 MCP。|Redis Skills|github.com/redis/agent-skills
+Neon Agent Skills|S|Neon 官方 Agent Skills 合集，覆盖 Lakebase Postgres 分支工作流、Neon Auth、对象存储、AI Gateway、Functions 与 Realtime…|Neon 技能|github.com/neondatabase/agent-skills
+阿里云容器服务 ACK MCP Server|M|阿里云容器服务 ACK 官方 MCP Server，将 ACK 集群与资源管理、kubectl 原生操作、Prometheus 指标查询、控制面 SLS 日志、审计日志、集群诊断与健康巡检等容器…|ACK MCP|github.com/aliyun/alibabacloud-ack-mcp-server

@@ -233,7 +233,10 @@
     'iFly-Skills': { color: '#0072ce', label: '讯飞', twoChar: true },
     'Firecrawl Skills': { color: '#ff5a1f', label: 'FC', twoChar: true },
     'Brave 搜索 API Skills': { color: '#fb542b', label: 'Br', twoChar: true },
-    'GitHub Agentic Workflows MCP Gateway': { color: '#24292f', label: 'GH', twoChar: true }
+    'GitHub Agentic Workflows MCP Gateway': { color: '#24292f', label: 'GH', twoChar: true },
+    'Redis Agent Skills': { color: '#dc382d', label: 'RD', twoChar: true },
+    'Neon Agent Skills': { color: '#00e599', label: 'Ne', twoChar: true },
+    '阿里云容器服务 ACK MCP Server': { color: '#ff6a00', label: '阿' }
   };
 
   const CTA_ACTIONS = {
@@ -317,7 +320,8 @@
       OCIS_MCP_OCIS_URL: 'https://ocis.example.com',
       OCIS_MCP_APP_TOKEN_USER: 'YOUR_USER',
       OCIS_MCP_APP_TOKEN_VALUE: 'YOUR_APP_TOKEN'
-    }
+    },
+    'ack-mcp-server': { ACCESS_KEY_ID: 'YOUR_ACCESS_KEY_ID', ACCESS_KEY_SECRET: 'YOUR_ACCESS_KEY_SECRET' }
   };
 
   const esc = (v) =>
@@ -742,7 +746,7 @@
         : '') +
       `</div>` +
       `<p>${esc(note)}</p>` +
-      `<small>2026-12-27 整理 · 具体额度以账户为准</small>` +
+      `<small>2026-12-28 整理 · 具体额度以账户为准</small>` +
       `</div>`
     );
   }
@@ -900,7 +904,7 @@
             ${feeCardHtml(g)}
             <div class="rail-sources">
               ${externalLink(x.url, `查看原文 · ${sourceHost}`, 'ref-link')}
-              <small class="stamp">2026-12-27 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
+              <small class="stamp">2026-12-28 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
             </div>
           </div>
         </aside>

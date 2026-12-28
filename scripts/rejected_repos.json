@@ -7,6 +7,14 @@
     "date": "2026-12-25",
     "reason": "已收录 Firecrawl，本仓库为同一产品的官方 CLI 与 Agent Skills，存在重复产品冲突，建议合并到现有 Firecrawl 条目而非新增。"
   },
+  "googleapis/mcp-toolbox-sdk-python": {
+    "date": "2026-12-28",
+    "reason": "该仓库是 MCP Toolbox for Databases 的 Python 客户端 SDK（toolbox-core / toolbox-adk / toolbox-langchain / toolbox-llamaindex 四个库）"
+  },
+  "microsoft/cat-agent-skills": {
+    "date": "2026-12-28",
+    "reason": "该仓库是面向 Copilot Studio / Cowork / Scout 的社区技能画廊（类似 awesome-* 的合集站点）：绝大部分内容来自社区投稿，站点本身只是 Astro 静态目录，并提供 SKILL.md 与 zip 文件下"
+  },
   "microsoft/mcp-for-beginners": {
     "date": "2026-12-17",
     "reason": "该项目是微软维护的 MCP 入门课程仓库（跨语言教学示例与文档），属于纯教程/学习资料，并非面向用户的第一方 MCP Server、Agent Skill 或官方 CLI 工具，按收录规则不予收录。"
