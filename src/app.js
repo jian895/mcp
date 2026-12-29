@@ -236,7 +236,9 @@
     'GitHub Agentic Workflows MCP Gateway': { color: '#24292f', label: 'GH', twoChar: true },
     'Redis Agent Skills': { color: '#dc382d', label: 'RD', twoChar: true },
     'Neon Agent Skills': { color: '#00e599', label: 'Ne', twoChar: true },
-    '阿里云容器服务 ACK MCP Server': { color: '#ff6a00', label: '阿' }
+    '阿里云容器服务 ACK MCP Server': { color: '#ff6a00', label: '阿' },
+    'Vidu 生数科技 Skills': { color: '#6b4eff', label: 'Vd', twoChar: true },
+    '腾讯云开发 CloudBase Skills': { color: '#006eff', label: 'CB', twoChar: true }
   };
 
   const CTA_ACTIONS = {
@@ -746,7 +748,7 @@
         : '') +
       `</div>` +
       `<p>${esc(note)}</p>` +
-      `<small>2026-12-28 整理 · 具体额度以账户为准</small>` +
+      `<small>2026-12-29 整理 · 具体额度以账户为准</small>` +
       `</div>`
     );
   }
@@ -904,7 +906,7 @@
             ${feeCardHtml(g)}
             <div class="rail-sources">
               ${externalLink(x.url, `查看原文 · ${sourceHost}`, 'ref-link')}
-              <small class="stamp">2026-12-28 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
+              <small class="stamp">2026-12-29 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
             </div>
           </div>
         </aside>

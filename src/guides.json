@@ -4655,5 +4655,57 @@
       ""
     ],
     "added": "2026-12-28"
+  },
+  "Vidu 生数科技 Skills": {
+    "slug": "vidu-skills",
+    "mode": "本地",
+    "req": "Node.js ≥ 14、vidu-cli v0.2.36+、环境变量 VIDU_TOKEN（国内 vidu.cn / 海外 vidu.com 获取）",
+    "steps": [
+      "运行 npx skills add shengshu-ai/vidu-skills 安装 Skill（支持 Claude Code、Cursor、Copilot 等 40+ Agent）",
+      "运行 npm install -g vidu-cli@latest 安装 CLI，并用 vidu-cli --version 确认版本不低于 v0.2.36",
+      "登录 vidu.cn 或 vidu.com，在头像账号菜单点击「Vidu Token」复制令牌并写入环境变量 VIDU_TOKEN"
+    ],
+    "prompt": "用 Vidu 生成一段 5 秒 1080p 的视频：海浪拍打沙滩，模型用 viduq2-drama-std 并开启音频，等待完成后下载到 ./output 目录。",
+    "code": "npx skills add shengshu-ai/vidu-skills~npm install -g vidu-cli@latest~export VIDU_TOKEN=YOUR_API_KEY",
+    "link": "github.com/shengshu-ai/vidu-skills/blob/main/README.zh.md",
+    "question": "使用 Vidu Skills 前需要准备什么？数据和密钥安全上要注意什么？",
+    "answer": "需要 Node.js ≥ 14、vidu-cli v0.2.36 及以上版本，以及 VIDU_TOKEN。令牌在 vidu.cn（国内）或 vidu.com（海外）登录后由头像账号菜单的「Vidu Token」获取；国内默认接口为 service.vidu.cn，海外为 service.vidu.com，可用 VIDU_BASE_URL 覆盖。Skill 会把提示词、模型参数以及本地图片／视频／音频素材上传到 Vidu 服务器，克隆音色录音也会上传审核，建议先用低权限令牌测试，并确认符合自身隐私与知识产权要求。",
+    "uses": [
+      [
+        "文生视频",
+        "提交 text2video 任务，设定时长分辨率，生成后自动下载到本地。"
+      ],
+      [
+        "配音与克隆",
+        "用官方音色池或自建克隆音色做 TTS，并为角色视频生成对口型音频。"
+      ]
+    ],
+    "added": "2026-12-29"
+  },
+  "腾讯云开发 CloudBase Skills": {
+    "slug": "tencentcloudbase-cloudbase-skills",
+    "mode": "Skills CLI 安装",
+    "req": "Node.js 与 npx；或手动复制到 Claude Desktop / Cursor 的 skills 目录",
+    "steps": [
+      "运行 npx skills add tencentcloudbase/cloudbase-skills 安装技能集合。",
+      "按需将 skills 目录复制到 Claude Desktop 的 ~/.config/claude/skills/ 或 Cursor 的 .cursor/skills/。",
+      "打开对应 AI 助手，安装的技能会自动可用。"
+    ],
+    "prompt": "请使用 CloudBase Skills 协助我完成 CloudBase 云函数开发，并遵循其中的认证与校验指引。",
+    "code": "npx skills add tencentcloudbase/cloudbase-skills",
+    "link": "",
+    "question": "如何安装 CloudBase AI Agent Skills？",
+    "answer": "运行 npx skills add tencentcloudbase/cloudbase-skills，或将所需 skills 目录复制到 Claude Desktop 的 ~/.config/claude/skills/ 或 Cursor 的 .cursor/skills/。",
+    "uses": [
+      [
+        "后端开发",
+        "为云函数、CloudRun 与数据库开发提供 CloudBase 官方技能指引"
+      ],
+      [
+        "认证集成",
+        "覆盖 Web、小程序与 Node.js 场景的身份认证和用户管理技能"
+      ]
+    ],
+    "added": "2026-12-29"
   }
 }

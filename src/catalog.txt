@@ -89,6 +89,7 @@ LibTV 哩布哩布|S|调用 AI 生图、生视频会话并批量下载创作结�
 Figma|M|读取设计稿图层、样式变量与组件上下文辅助前端还原|figma design ui devmode|developers.figma.com/docs/figma-mcp-server/
 ElevenLabs Skills|S|ElevenLabs 官方 Agent Skills 合集，包含文本转语音、语音转文字、实时语音对话、音效生成、AI 音乐创作、变声、人声分离与多语言配音等技能，可直接用于兼容 Agent Sk…|ElevenLabs 语音技能|github.com/elevenlabs/skills
 AntV 图表 Skills|S|AntV 官方开源的 Agent Skills 合集，内置 8 个技能，支持 26 种以上图表类型的智能选择与生成、G2/G6/X6/GPT-Vis 代码生成以及信息图与图标检索，覆盖统计、关系…|chart-visualization-skills|github.com/antvis/chart-visualization-skills
+Vidu 生数科技 Skills|SC|生数科技官方 Vidu Agent Skill 与 vidu-cli：在 Claude Code、Cursor、Copilot 等 Agent 中生成 Vidu 图片、视频、TTS／对口型与多轨…|vidu-skills|github.com/shengshu-ai/vidu-skills
 #支付与金融
 支付宝|MS|了解商户支付与交易接入流程|alipay|opendocs.alipay.com/open/0h3gdq
 微信支付|S|辅助开发商户收款与支付功能|wechat pay|pay.weixin.qq.com/doc/v3/merchant/4035576700
@@ -165,3 +166,4 @@ GitHub Agentic Workflows MCP Gateway|MC|GitHub 官方 MCP 网关：以单个容�
 Redis Agent Skills|MS|Redis 官方 Agent Skills 合集，覆盖数据结构、连接池、RediSearch 向量检索、语义缓存、集群、安全与可观测性，并随插件附带官方文档 MCP。|Redis Skills|github.com/redis/agent-skills
 Neon Agent Skills|S|Neon 官方 Agent Skills 合集，覆盖 Lakebase Postgres 分支工作流、Neon Auth、对象存储、AI Gateway、Functions 与 Realtime…|Neon 技能|github.com/neondatabase/agent-skills
 阿里云容器服务 ACK MCP Server|M|阿里云容器服务 ACK 官方 MCP Server，将 ACK 集群与资源管理、kubectl 原生操作、Prometheus 指标查询、控制面 SLS 日志、审计日志、集群诊断与健康巡检等容器…|ACK MCP|github.com/aliyun/alibabacloud-ack-mcp-server
+腾讯云开发 CloudBase Skills|S|腾讯云开发 CloudBase 官方 Agent Skills 集合，覆盖云函数、数据库、认证、AI 模型与 CLI 等开发场景。|CloudBase Skills|github.com/TencentCloudBase/skills

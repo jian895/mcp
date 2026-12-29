@@ -15,6 +15,10 @@
     "date": "2026-12-28",
     "reason": "该仓库是面向 Copilot Studio / Cowork / Scout 的社区技能画廊（类似 awesome-* 的合集站点）：绝大部分内容来自社区投稿，站点本身只是 Astro 静态目录，并提供 SKILL.md 与 zip 文件下"
   },
+  "microsoft/mcp-dotnet-samples": {
+    "date": "2026-12-29",
+    "reason": "该仓库是微软维护的 .NET MCP 示例与教程集合，包含多个示例项目，并非单一可直接收录的第一方官方 MCP Server、Agent Skill 或 CLI 工具；按规则，纯教程、Demo 和模板类项目不收录。"
+  },
   "microsoft/mcp-for-beginners": {
     "date": "2026-12-17",
     "reason": "该项目是微软维护的 MCP 入门课程仓库（跨语言教学示例与文档），属于纯教程/学习资料，并非面向用户的第一方 MCP Server、Agent Skill 或官方 CLI 工具，按收录规则不予收录。"
@@ -22,5 +26,9 @@
   "openai/mcpfs": {
     "date": "2026-12-19",
     "reason": "该仓库是 OpenAI 官方维护的开发者演示（developer demo），官方明确说明非生产就绪；按收录规则，纯 Demo 不收录，且不是面向最终用户的官方 MCP Server、Agent Skill 或生产级官方 CLI 工具。"
+  },
+  "posthog/skills": {
+    "date": "2026-12-29",
+    "reason": "该仓库由 PostHog 官方维护，但官方说明它是面向 PostHog 内部员工的团队自用技能，用于客户成功、销售和客户引导等内部工作，并明确声明不接受外部贡献。它属于内部工作技能仓库，并非面向外部用户的第一方 Agent Skill 产品"
   }
 }
