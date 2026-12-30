@@ -4707,5 +4707,124 @@
       ]
     ],
     "added": "2026-12-29"
+  },
+  "Vercel Agent Skills": {
+    "slug": "vercel-agent-skills",
+    "mode": "待核实",
+    "req": "支持 Agent Skills 格式的 AI 编码代理（如 Claude Code、Cursor 等）",
+    "steps": [
+      "在终端执行 npx skills add vercel-labs/agent-skills 安装技能包",
+      "让代理读取目标项目代码，触发对应技能规则审查",
+      "按代理输出的问题清单与优化建议逐条修复后再部署"
+    ],
+    "prompt": "请用已安装的 Vercel Agent Skills 审查我的 Next.js 项目：先运行 react-best-practices 与 web-design-guidelines 找出性能与无障碍问题，再给出按影响排序的优化清单。",
+    "code": "npx skills add vercel-labs/agent-skills",
+    "link": "skills.sh/vercel-labs/agent-skills",
+    "question": "这个技能包需要 API Key 或单独付费吗？",
+    "answer": "无需 API Key，技能本身以 MIT 协议开源、安装免费；其中 deploy-to-vercel 会调用你本机已登录的 Vercel 账号，实际部署产生的用量按 Vercel 自身套餐计费。",
+    "uses": [
+      [
+        "部署上线",
+        "让编码代理直接完成 Vercel 项目预览或生产部署，并返回可访问链接"
+      ],
+      [
+        "性能与成本优化",
+        "审计已部署的 Vercel 项目，定位高成本或高延迟路由与缓存问题"
+      ]
+    ],
+    "added": "2026-12-30"
+  },
+  "Postgres Skills": {
+    "slug": "postgres-skills",
+    "mode": "本地",
+    "req": "支持插件的 AI 编码智能体（Claude Code / GitHub Copilot CLI / Codex CLI）、Node.js LTS 与 npx，以及可连接的 PostgreSQL 数据库",
+    "steps": [
+      "确认已安装 Claude Code、GitHub Copilot CLI 或 Codex CLI，并准备 Node.js LTS（含 npx）。",
+      "在终端用对应智能体的 plugin marketplace add 与 plugin install 命令安装 postgres-skills，再开启新的智能体会话。",
+      "按指引以只读账号连接数据库，准备主机、端口、库名与用户名，密码仅在隐藏提示中输入。"
+    ],
+    "prompt": "帮我用只读配置连接 PostgreSQL，列出表名和大致占用空间，并分析这条从 200ms 变慢到 8 秒的查询的执行计划。",
+    "code": "claude plugin marketplace add microsoft/postgres-skills ~ claude plugin install postgres-skills@postgres-skills",
+    "link": "",
+    "question": "Postgres Skills 是什么？能做什么？",
+    "answer": "微软官方维护的 PostgreSQL 智能体插件，打包了 postgresql-best-practices、pg-graph 与 migrate-oracle-app 三个技能，并内置本地 PostgreSQL MCP 服务器，可用于慢查询诊断、索引与分区设计、向量检索与 RAG、行级安全租户隔离、Apache AGE 图工作流以及 Oracle 依赖应用评估迁移；也可通过 skills.sh 仅安装技能而不启用 MCP 数据库工具。",
+    "uses": [
+      [
+        "慢查询诊断",
+        "读取实时表结构、实例设置与执行计划，定位性能瓶颈并给出带影响评估的索引或改写建议"
+      ],
+      [
+        "图数据与迁移",
+        "用 Apache AGE 构建知识图谱并执行 openCypher 查询，或评估并迁移 Oracle 依赖应用"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "插件与本地 MCP 服务器随仓库免费获取，数据库与 Azure 资源按各自服务计费",
+      ""
+    ],
+    "added": "2026-12-30"
+  },
+  "Netlify MCP Server": {
+    "slug": "netlify",
+    "mode": "本地 stdio（npx 启动）",
+    "req": "需要 Node.js 22 及以上版本、Netlify 账号，以及支持 MCP 的客户端（如 Cursor、Windsurf、Claude、Copilot）；未完成 OAuth 授权时，可临时使用个人访问令牌（PAT）。",
+    "steps": [
+      "确认本机 Node.js 版本不低于 22（node --version），并登录或注册 Netlify 账号",
+      "在 MCP 客户端配置中写入 netlify 服务器：command 为 npx，args 为 -y 与 @netlify/mcp；必要时增加 NETLIFY_PERSONAL_ACCESS_TOKEN 环境变量",
+      "在 Netlify 仪表盘的 User settings  OAuth 中创建个人访问令牌，或完成 OAuth 授权后重启客户端，刷新工具目录"
+    ],
+    "prompt": "用 Netlify MCP 创建一个新站点，配置好环境变量后触发构建与部署，并告诉我最近一次部署的状态和预览链接。",
+    "code": "!npx -y @netlify/mcp",
+    "link": "docs.netlify.com/welcome/build-with-ai/netlify-mcp-server/",
+    "question": "Netlify MCP Server 连接时提示认证失败怎么办？",
+    "answer": "可先在 Netlify 仪表盘的 User settings  OAuth  New access token 生成个人访问令牌（PAT），在 MCP 配置的 env 中临时加入 NETLIFY_PERSONAL_ACCESS_TOKEN（值为你的令牌），重启或刷新客户端重试；问题解决后请移除该令牌，避免提交到代码仓库。",
+    "uses": [
+      [
+        "站点部署管理",
+        "用自然语言创建站点、修改访问控制并触发构建部署"
+      ],
+      [
+        "Agent Runner 跟踪",
+        "启动运行任务并在卡片中查看阶段、任务步骤与预览链接"
+      ]
+    ],
+    "fee": [
+      "待确认",
+      "官方资料未列明 MCP Server 的计费标准，需以 Netlify 官网定价为准",
+      ""
+    ],
+    "added": "2026-12-30"
+  },
+  "华为云 DevKit": {
+    "slug": "huaweicloud-devkit",
+    "mode": "本地 CLI 安装 / MCP",
+    "req": "Node.js = 22.19；需在支持的 AI 编程代理中使用，实际云操作需华为云账号与凭证。",
+    "steps": [
+      "安装 Node.js 22.19 或更高版本，国内网络可按官方说明配置华为云 npm 镜像。",
+      "运行 npx --yes huaweicloud-devkit install --target all 安装到已支持的 AI 编程代理。",
+      "重启对应代理会话，在对话中提及 @huaweicloud-devkit 或直接描述华为云任务。"
+    ],
+    "prompt": "请使用华为云 DevKit 检查当前项目的云资源配置，给出可部署的华为云方案，并说明需要准备哪些凭证。",
+    "code": "npx --yes huaweicloud-devkit install --target all",
+    "link": "github.com/huaweicloud/huaweicloud-devkit/blob/main/README.zh-CN.md",
+    "question": "华为云 DevKit 支持哪些 AI 编程代理？",
+    "answer": "官方说明支持 OpenCode、Codex、CodeArts Agent、WorkBuddy、DeepSeek Harness（DSH）、OfficeAce、Hermes、OpenClaw、AtomCode 等；可使用 --target 指定代理，或使用 --target all 一键安装。",
+    "uses": [
+      [
+        "云资源部署",
+        "让 AI 代理生成并部署华为云资源方案，同时遵循安全护栏。"
+      ],
+      [
+        "安全运维排查",
+        "在 AI 编程代理中执行华为云 CLI 诊断与合规检查，降低误操作风险。"
+      ]
+    ],
+    "fee": [
+      "视云服务而定",
+      "插件与技能工具免费，实际使用华为云资源按云服务计费",
+      ""
+    ],
+    "added": "2026-12-30"
   }
 }

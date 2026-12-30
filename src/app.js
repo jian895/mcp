@@ -238,7 +238,11 @@
     'Neon Agent Skills': { color: '#00e599', label: 'Ne', twoChar: true },
     '阿里云容器服务 ACK MCP Server': { color: '#ff6a00', label: '阿' },
     'Vidu 生数科技 Skills': { color: '#6b4eff', label: 'Vd', twoChar: true },
-    '腾讯云开发 CloudBase Skills': { color: '#006eff', label: 'CB', twoChar: true }
+    '腾讯云开发 CloudBase Skills': { color: '#006eff', label: 'CB', twoChar: true },
+    'Vercel Agent Skills': { color: '#000000', label: 'V' },
+    'Postgres Skills': { color: '#0078d4', label: 'PG', twoChar: true },
+    'Netlify MCP Server': { color: '#00c7b7', label: 'NL', twoChar: true },
+    '华为云 DevKit': { color: '#c7000b', label: '华' }
   };
 
   const CTA_ACTIONS = {
@@ -323,7 +327,8 @@
       OCIS_MCP_APP_TOKEN_USER: 'YOUR_USER',
       OCIS_MCP_APP_TOKEN_VALUE: 'YOUR_APP_TOKEN'
     },
-    'ack-mcp-server': { ACCESS_KEY_ID: 'YOUR_ACCESS_KEY_ID', ACCESS_KEY_SECRET: 'YOUR_ACCESS_KEY_SECRET' }
+    'ack-mcp-server': { ACCESS_KEY_ID: 'YOUR_ACCESS_KEY_ID', ACCESS_KEY_SECRET: 'YOUR_ACCESS_KEY_SECRET' },
+    netlify: { NETLIFY_PERSONAL_ACCESS_TOKEN: 'YOUR_ACCESS_TOKEN' }
   };
 
   const esc = (v) =>
@@ -748,7 +753,7 @@
         : '') +
       `</div>` +
       `<p>${esc(note)}</p>` +
-      `<small>2026-12-29 整理 · 具体额度以账户为准</small>` +
+      `<small>2026-12-30 整理 · 具体额度以账户为准</small>` +
       `</div>`
     );
   }
@@ -906,7 +911,7 @@
             ${feeCardHtml(g)}
             <div class="rail-sources">
               ${externalLink(x.url, `查看原文 · ${sourceHost}`, 'ref-link')}
-              <small class="stamp">2026-12-29 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
+              <small class="stamp">2026-12-30 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
             </div>
           </div>
         </aside>

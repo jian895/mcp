@@ -7,6 +7,10 @@
     "date": "2026-12-25",
     "reason": "已收录 Firecrawl，本仓库为同一产品的官方 CLI 与 Agent Skills，存在重复产品冲突，建议合并到现有 Firecrawl 条目而非新增。"
   },
+  "googleapis/mcp-toolbox-sdk-js": {
+    "date": "2026-12-30",
+    "reason": "该仓库是 Google 官方维护的 MCP Toolbox JavaScript 客户端 SDK（@toolbox-sdk/core、@toolbox-sdk/adk），属于开发库而非独立 MCP Server、Agent Skill 或 "
+  },
   "googleapis/mcp-toolbox-sdk-python": {
     "date": "2026-12-28",
     "reason": "该仓库是 MCP Toolbox for Databases 的 Python 客户端 SDK（toolbox-core / toolbox-adk / toolbox-langchain / toolbox-llamaindex 四个库）"

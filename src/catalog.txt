@@ -167,3 +167,7 @@ Redis Agent Skills|MS|Redis 官方 Agent Skills 合集，覆盖数据结构、�
 Neon Agent Skills|S|Neon 官方 Agent Skills 合集，覆盖 Lakebase Postgres 分支工作流、Neon Auth、对象存储、AI Gateway、Functions 与 Realtime…|Neon 技能|github.com/neondatabase/agent-skills
 阿里云容器服务 ACK MCP Server|M|阿里云容器服务 ACK 官方 MCP Server，将 ACK 集群与资源管理、kubectl 原生操作、Prometheus 指标查询、控制面 SLS 日志、审计日志、集群诊断与健康巡检等容器…|ACK MCP|github.com/aliyun/alibabacloud-ack-mcp-server
 腾讯云开发 CloudBase Skills|S|腾讯云开发 CloudBase 官方 Agent Skills 集合，覆盖云函数、数据库、认证、AI 模型与 CLI 等开发场景。|CloudBase Skills|github.com/TencentCloudBase/skills
+Vercel Agent Skills|S|Vercel 官方 Agent Skills 合集，提供 Vercel 项目成本与性能优化、React/Next.js 最佳实践、Web 设计规范、文档写作规范及一键 Deploy 等 8 个技能。|vercel-labs agent-skills / Vercel 官方技能包|github.com/vercel-labs/agent-skills
+Postgres Skills|MS|微软官方 PostgreSQL 智能体插件，为 Claude Code、GitHub Copilot CLI 与 Codex CLI 提供 PostgreSQL 最佳实践、Apache AGE…|postgres-skills|github.com/microsoft/postgres-skills
+Netlify MCP Server|M|Netlify 官方 MCP Server，让 AI 代理通过自然语言创建与管理站点、执行构建部署、维护环境变量与访问控制，并跟踪 Agent Runner 任务进度。|Netlify|github.com/netlify/netlify-mcp
+华为云 DevKit|MSC|华为云官方面向 AI 编程代理的 DevKit 插件，集成技能、MCP 工具、安全护栏与云沙箱，支持在华为云上安全地构建、部署和运维。|HuaweiCloud DevKit|github.com/huaweicloud/huaweicloud-devkit
