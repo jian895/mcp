@@ -4826,5 +4826,155 @@
       ""
     ],
     "added": "2026-12-30"
+  },
+  "k6 MCP Server": {
+    "slug": "k6-mcp-server",
+    "mode": "本地运行",
+    "req": "Docker（推荐）或 Go 1.24.4+、k6；HTTP 模式需开放服务端口",
+    "steps": [
+      "拉取官方镜像：docker pull grafana/mcp-k6:latest",
+      "在 MCP 客户端配置中添加 docker run --rm -i grafana/mcp-k6",
+      "重启或重载客户端配置，调用 validate_script 校验 k6 脚本"
+    ],
+    "prompt": "请用 k6 官方文档和最佳实践生成一个登录接口的压测脚本，并先校验脚本。",
+    "code": "!docker run --rm -i grafana/mcp-k6",
+    "link": "github.com/grafana/mcp-k6",
+    "question": "k6 MCP Server 能做什么？",
+    "answer": "可让 MCP 客户端调用 k6 进行脚本校验、性能测试执行、查阅官方文档并生成脚本，需本地或自行部署。",
+    "uses": [
+      [
+        "脚本校验",
+        "调用 validate_script 以最小配置运行脚本并返回可操作错误。"
+      ],
+      [
+        "压测执行",
+        "使用 run_script 本地执行 k6 测试并设置 VU、时长或迭代次数。"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "开源项目免费使用，本地运行性能测试不收取额外费用",
+      ""
+    ],
+    "added": "2026-12-31"
+  },
+  "阿里云 DMS MCP Server": {
+    "slug": "alibabacloud-dms-mcp-server",
+    "mode": "待核实",
+    "req": "需配置 CONNECTION_STRING（dbName@host:port）或 DMS 实例访问凭据。",
+    "steps": [
+      "准备阿里云 DMS 实例或目标数据库连接信息（dbName@host:port）。",
+      "选择多实例模式接入 DMS，或在单库模式配置 CONNECTION_STRING。",
+      "在 MCP 客户端连接服务后，调用 listTables、executeScript 等工具。"
+    ],
+    "prompt": "用自然语言查询指定数据库的表结构，并统计今日订单量。",
+    "code": "",
+    "link": "",
+    "question": "DMS MCP Server 支持哪些数据源和接入模式？",
+    "answer": "支持 40+ 数据源，覆盖阿里云 RDS、PolarDB、MaxCompute 及 MySQL、PostgreSQL、Oracle、SQL Server、Redis、MongoDB 等；提供多实例和单库两种模式。",
+    "uses": [
+      [
+        "跨库统一查询",
+        "在多实例模式下统一查询 MySQL、Oracle 等异构数据库的表结构与数据。"
+      ],
+      [
+        "自然语言问数",
+        "在单库模式中通过 NL2SQL 将业务问题转为 SQL 并直接返回结果。"
+      ]
+    ],
+    "fee": [
+      "待确认",
+      "官方资料未写明 DMS MCP Server 的收费标准，需参考阿里云 DMS 服务计费。",
+      ""
+    ],
+    "added": "2026-12-31"
+  },
+  "Groq Compound MCP Server": {
+    "slug": "groq-compound-mcp-server",
+    "mode": "本地 stdio",
+    "req": "Node.js = 18.0.0；GROQ_API_KEY",
+    "steps": [
+      "准备 Node.js 18+ 环境，并获取 Groq API Key。",
+      "在 MCP 客户端配置 command 为 npx、args 为 -y groq-compound-mcp-server。",
+      "将 GROQ_API_KEY 写入环境变量后启动客户端，即可调用实时信息与代码执行工具。"
+    ],
+    "prompt": "请用 Groq Compound 查询今天的重要科技新闻，并给出三条要点与来源。",
+    "code": "!npx -y groq-compound-mcp-server",
+    "link": "",
+    "question": "需要付费才能使用吗？",
+    "answer": "官方仓库未说明计费标准，实际费用请以 Groq 官方控制台或定价页面为准。",
+    "uses": [
+      [
+        "实时信息问答",
+        "让 Groq Compound 检索最新资讯并返回带来源的回答。"
+      ],
+      [
+        "代码执行辅助",
+        "借助代码执行工具完成计算、数据处理并解释运行结果。"
+      ]
+    ],
+    "fee": [
+      "待确认",
+      "官方资料未说明收费标准，需以 Groq 控制台为准",
+      ""
+    ],
+    "added": "2026-12-31"
+  },
+  "Plausible MCP": {
+    "slug": "plausible-mcp",
+    "mode": "远程 HTTP（Bearer 密钥）",
+    "req": "需自备 Plausible Stats API 密钥，以 Authorization: Bearer YOUR_PLAUSIBLE_API_KEY 请求头方式发送；未携带密钥时服务返回 401。",
+    "steps": [
+      "在 Plausible 后台生成可用的 Stats API 密钥，并确认目标站点在密钥可访问范围内。",
+      "将 MCP 地址 https://plausible-mcp.sentry.dev/mcp 添加到客户端（Claude Code / Codex / Cursor / 自定义连接器），并在请求头中附带 Authorization: Bearer YOUR_PLAUSIBLE_API_KEY。",
+      "重启或刷新客户端后调用 list_sites 确认站点可见，再用 compare_periods 或 get_conversions 验证查询结果。"
+    ],
+    "prompt": "对比本周与上周 /pricing 页面的访问量与注册目标转化率，并列出流失最明显的落地页。",
+    "code": "@https://plausible-mcp.sentry.dev/mcp (Authorization: Bearer YOUR_PLAUSIBLE_API_KEY)",
+    "link": "",
+    "question": "Plausible 官方 MCP 与 Sentry 维护的 plausible-mcp 有什么区别？",
+    "answer": "Plausible 官方 MCP（https://plausible.io/mcp）使用 OAuth 登录、无需 API 密钥，提供原始 Stats 查询工具与站点列表；plausible-mcp 由 Sentry 维护，使用自带的 Plausible Stats API 密钥认证，额外提供周期对比、转化率、分组对比等现成工具，支持 MCP Apps 图表与本地 STDIO 运行。",
+    "uses": [
+      [
+        "流量趋势排查",
+        "按小时、天、周或月查看站点流量与转化走势，定位发布后的异常波动"
+      ],
+      [
+        "周期对比分析",
+        "并排比较两个时间段的访问、跳出率与注册转化，输出绝对值和百分比变化"
+      ]
+    ],
+    "fee": [
+      "会员或席位",
+      "需具备 Plausible Analytics 订阅账号并生成 Stats API 密钥，Sentry 托管的 MCP 服务本身不额外计费，部分指标依赖套餐权限",
+      ""
+    ],
+    "added": "2026-12-31"
+  },
+  "Rider Skills": {
+    "slug": "rider-skills",
+    "mode": "本地 Skill",
+    "req": "已安装 JetBrains Rider 并在 Settings → AI → IDE as MCP Server 中启用其内置 MCP Server，目标解决方案已在 Rider 中打开；客户端需支持 Agent Skills 与 MCP（如 Claude Code、Codex）；UE 相关技能还需要工作目录中存在 .uproject 的 Unreal Engine C++ 项目。",
+    "steps": [
+      "在 Rider 打开 Settings → AI → IDE as MCP Server，启用服务器并点击 Auto-Configure 为 Claude Code / Codex 等客户端自动注册，无需手写命令。",
+      "在编码代理中安装技能：Claude Code 执行 /plugin marketplace add JetBrains/rider-skills 与 /plugin install rider-skills@rider-skills 后重载插件；Codex 执行 codex plugin marketplace add JetBrains/rider-skills 后在 /plugins 中安装。",
+      "在 Rider 已打开解决方案的目录内启动代理，技能会自动加载 Rider MCP 工具的实时 schema，优先走 IDE 语义引擎，未连接时降级为文件与 grep 工具并说明跳过的检查。"
+    ],
+    "prompt": "用 refactoring-code 技能把 AccountService 重命名为 BillingService，并通过 Rider 引用索引同步修正所有跨语言引用与 XAML/F# 调用点。",
+    "code": "/plugin marketplace add JetBrains/rider-skills~/plugin install rider-skills@rider-skills~/reload-plugins",
+    "link": "",
+    "question": "使用 Rider Skills 前需要单独部署一个 Rider MCP 服务吗？",
+    "answer": "不需要。Rider 自带 MCP Server，在 Settings → AI → IDE as MCP Server 中启用并 Auto-Configure 即可让 Claude Code、Codex 等客户端自动接入；技能在会话中发现 Rider MCP 工具后加载其真实 schema，未连接时会提示阻塞点并回退到普通文件与 grep 流程。另外 dotTrace 快照捕获免费，但快照分析需要 dotUltimate 授权，安装技能本身不授予该许可。",
+    "uses": [
+      [
+        "语义重构代码",
+        "借 Rider 引用索引完成重命名、移动类型与提取接口等安全重构，避免 grep 误改"
+      ],
+      [
+        "断点调试排查",
+        "设置断点与跟踪点、单步执行并查看栈帧变量，定位静态阅读难以发现的运行时根因"
+      ]
+    ],
+    "added": "2026-12-31"
   }
 }

@@ -242,7 +242,12 @@
     'Vercel Agent Skills': { color: '#000000', label: 'V' },
     'Postgres Skills': { color: '#0078d4', label: 'PG', twoChar: true },
     'Netlify MCP Server': { color: '#00c7b7', label: 'NL', twoChar: true },
-    '华为云 DevKit': { color: '#c7000b', label: '华' }
+    '华为云 DevKit': { color: '#c7000b', label: '华' },
+    'k6 MCP Server': { color: '#f46800', label: 'k6', twoChar: true },
+    '阿里云 DMS MCP Server': { color: '#ff6a00', label: 'DM', twoChar: true },
+    'Groq Compound MCP Server': { color: '#f55036', label: 'GQ', twoChar: true },
+    'Plausible MCP': { color: '#362d59', label: 'PR', twoChar: true },
+    'Rider Skills': { color: '#dd1265', label: 'RS', twoChar: true }
   };
 
   const CTA_ACTIONS = {
@@ -328,7 +333,8 @@
       OCIS_MCP_APP_TOKEN_VALUE: 'YOUR_APP_TOKEN'
     },
     'ack-mcp-server': { ACCESS_KEY_ID: 'YOUR_ACCESS_KEY_ID', ACCESS_KEY_SECRET: 'YOUR_ACCESS_KEY_SECRET' },
-    netlify: { NETLIFY_PERSONAL_ACCESS_TOKEN: 'YOUR_ACCESS_TOKEN' }
+    netlify: { NETLIFY_PERSONAL_ACCESS_TOKEN: 'YOUR_ACCESS_TOKEN' },
+    'groq-compound-mcp-server': { GROQ_API_KEY: 'YOUR_API_KEY' }
   };
 
   const esc = (v) =>
@@ -753,7 +759,7 @@
         : '') +
       `</div>` +
       `<p>${esc(note)}</p>` +
-      `<small>2026-12-30 整理 · 具体额度以账户为准</small>` +
+      `<small>2026-12-31 整理 · 具体额度以账户为准</small>` +
       `</div>`
     );
   }
@@ -911,7 +917,7 @@
             ${feeCardHtml(g)}
             <div class="rail-sources">
               ${externalLink(x.url, `查看原文 · ${sourceHost}`, 'ref-link')}
-              <small class="stamp">2026-12-30 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
+              <small class="stamp">2026-12-31 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
             </div>
           </div>
         </aside>
