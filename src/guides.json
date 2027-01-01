@@ -4976,5 +4976,140 @@
       ]
     ],
     "added": "2026-12-31"
+  },
+  "AWS 医疗与生命科学 Skills": {
+    "slug": "aws-hcls-agent-skills",
+    "mode": "待核实",
+    "req": "支持 Agent Skills 开放标准的 AI 代理或平台（如 Kiro、Amazon Quick、Claude Code、Codex、Strands 等）",
+    "steps": [
+      "打开官方仓库 github.com/awslabs/hcls-agent-skills，浏览 skills/ 目录确认所需领域技能",
+      "按所在平台（Kiro、Claude Code、Codex、Strands 等）的 Agent Skills 导入方式加载对应技能目录",
+      "向代理提出具体的临床或生命科学任务，由技能提供决策框架与可运行流水线指令"
+    ],
+    "prompt": "请使用 genomic-variant-interpretation 技能，按照 ACMG/AMP 标准对以下变异进行分类，并列出所依据的证据条目与计算预测阈值。",
+    "code": "",
+    "link": "github.com/awslabs/hcls-agent-skills/tree/main/skills",
+    "question": "这些技能需要联网或调用 AWS 服务吗？",
+    "answer": "推理型技能只提供方法论与决策框架，本地即可使用；流水线型技能会给出具体工具命令与参数（如 GATK4、Scanpy、AutoDock Vina），其中涉及 AWS HealthOmics 的技能需另行配置 AWS 环境。",
+    "uses": [
+      [
+        "临床与组学分析",
+        "为变异解读、单细胞和影像分析提供标准化参数与流程步骤，减少结果偏差。"
+      ],
+      [
+        "药物研发推理",
+        "在靶点验证、分子对接与试验设计环节提供可复现的方法学决策链。"
+      ]
+    ],
+    "added": "2027-01-01"
+  },
+  "WebMCP Nexus": {
+    "slug": "webmcp-nexus",
+    "mode": "本地",
+    "req": "Node.js 18+（使用本地 relay 需 Node 22+），React 项目，Vite 或 Webpack 构建",
+    "steps": [
+      "执行 pnpm add webmcp-nexus-sdk，并安装 vite-plugin-webmcp-nexus 或 webpack-plugin-webmcp-nexus",
+      "在 Vite / Webpack 配置中引入插件，设置 include 扫描 src 下的 ts、tsx 文件",
+      "保持业务函数原样写好 JSDoc，在入口调用 registerGlobalTools，或按路由与组件用 useWebMcpTools 注册"
+    ],
+    "prompt": "按 WebMCP Nexus 规范，帮我为当前项目里的任务查询函数补全 JSDoc 参数说明，并把它注册成可被 MCP 客户端调用的工具。",
+    "code": "pnpm add webmcp-nexus-sdk && pnpm add -D vite-plugin-webmcp-nexus",
+    "link": "alibaba.github.io/webmcp-nexus",
+    "question": "WebMCP Nexus 需要自己部署一个 MCP Server 吗？",
+    "answer": "不需要。工具只在浏览器侧通过 document.modelContext 注册，高版本 Chrome 走原生 API，其余浏览器由 SDK 自动加载内置 polyfill；若想让 Claude Desktop、Cursor 等桌面 Agent 调用，再配合 @mcp-b/webmcp-local-relay 做本地 WebSocket 桥接即可。",
+    "uses": [
+      [
+        "前端工具注册",
+        "把已有 TS 函数零侵入注册为 MCP 工具，构建时由类型反推 JSON Schema。"
+      ],
+      [
+        "桌面 Agent 直连",
+        "配合本地 relay，让桌面 Agent 直接调用浏览器中已注册的前端工具。"
+      ]
+    ],
+    "added": "2027-01-01"
+  },
+  "Groq MCP Server": {
+    "slug": "groq-mcp-server",
+    "mode": "本地",
+    "req": "GROQ_API_KEY、uv 与 Python 环境",
+    "steps": [
+      "在 console.groq.com 注册并创建 Groq API Key",
+      "克隆仓库后执行 ./scripts/setup.sh 创建虚拟环境并安装依赖",
+      "复制 .env.example 为 .env 写入 API Key，再执行 ./scripts/install.sh 或 uv run python config.py --print 写入客户端配置"
+    ],
+    "prompt": "用 Arista-PlayAI 音色把这段话转成语音：你好，欢迎使用 Groq。",
+    "code": "git clone https://github.com/groq/groq-mcp-server~cd groq-mcp-server && ./scripts/setup.sh~cp .env.example .env  # 在 .env 中填入 GROQ_API_KEY~./scripts/install.sh  # Claude Desktop；其他客户端运行 uv run python config.py --print",
+    "link": "",
+    "question": "Groq MCP Server 和已有的 Groq Compound MCP Server 有什么区别？",
+    "answer": "Groq Compound MCP Server 侧重调用 Compound 智能体工具完成联网搜索、代码执行等任务；Groq MCP Server 覆盖的是 Groq 平台的基础模型能力，包括文本转语音、语音转写与翻译、图像理解、Llama 系列对话推理和大批量任务处理，二者工具面不重合，可按需求同时配置。",
+    "uses": [
+      [
+        "语音合成与转写",
+        "把文本转成 PlayAI 语音，或将音频文件转写并翻译为英文"
+      ],
+      [
+        "图像与批量推理",
+        "让视觉模型描述图片并抽取结构化信息，或批量处理 jsonlines 任务"
+      ]
+    ],
+    "fee": [
+      "待确认",
+      "官方资料未说明计费方式，需按 Groq 控制台的用量与额度说明结算",
+      ""
+    ],
+    "added": "2027-01-01"
+  },
+  "百度地图 JSAPI Skills": {
+    "slug": "baidu-maps-jsapi-skills",
+    "mode": "Skills CLI 安装",
+    "req": "支持 Skills 的 Claude Desktop 或 Cursor 客户端，需可运行 npx",
+    "steps": [
+      "在 Claude Desktop 或 Cursor 等支持 Skills 的客户端环境中操作",
+      "运行 npx skills add baidu-maps/jsapi-skills 安装全部四个 Skill",
+      "在对话中提及百度地图、BMapGL、MapVThree 等关键词即可调用对应文档"
+    ],
+    "prompt": "这个仓库包含哪些百度地图 Skills？",
+    "code": "npx skills add baidu-maps/jsapi-skills",
+    "link": "github.com/baidu-maps/jsapi-skills/blob/main/README_zh.md",
+    "question": "这个仓库包含哪些百度地图 Skills？",
+    "answer": "包含 bmap-jsapi-gl、bmap-jsapi-v4、mapv-three-skill 和 jsapi-ui-kit 四个 Skill，覆盖 WebGL、JavaScript API 4.0、MapVThree 3D 地图及 UI 组件开发。",
+    "uses": [
+      [
+        "地图初始化",
+        "指导 AI 按百度地图 JSAPI 规范生成地图初始化与图层叠加代码。"
+      ],
+      [
+        "3D 地图开发",
+        "辅助构建 MapVThree 三维地图、WebGIS 与数字孪生可视化应用。"
+      ]
+    ],
+    "added": "2027-01-01"
+  },
+  "Together AI Skills": {
+    "slug": "together-ai-skills",
+    "mode": "Skill 安装",
+    "req": "Together AI API Key、Python 3.10+，以及 Claude Code / Cursor / Codex / Gemini CLI 之一",
+    "steps": [
+      "执行 npx skills add togethercomputer/skills 一次性安装全部技能，或按需复制到 .claude/skills、.cursor/skills、.agents/skills 目录",
+      "导出环境变量 TOGETHER_API_KEY=YOUR_API_KEY，并用 uv pip install \"together=3\" 安装 Python SDK",
+      "在编码智能体中用自然语言提问，技能会自动路由到对应领域指南并生成正确代码"
+    ],
+    "prompt": "请用 Together AI 的 chat-completions 技能，帮我写一个支持流式输出和工具调用的多轮对话示例，使用 Python SDK 3.x。",
+    "code": "npx skills add togethercomputer/skills",
+    "link": "docs.together.ai/docs/sdk-v3-migration-guide",
+    "question": "安装 Together AI Skills 后需要手动调用吗？",
+    "answer": "不需要。技能采用渐进式披露，只有在智能体判断任务与 Together AI 相关时才会自动加载对应领域指南，平时只占用极少的上下文窗口。",
+    "uses": [
+      [
+        "模型推理代码生成",
+        "生成符合 SDK 3.x 规范的聊天补全、结构化输出与函数调用代码"
+      ],
+      [
+        "微调与批量任务",
+        "按领域指南完成 LoRA 微调、批量推理与图像视频生成脚本编写"
+      ]
+    ],
+    "added": "2027-01-01"
   }
 }

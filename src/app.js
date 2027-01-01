@@ -247,7 +247,12 @@
     '阿里云 DMS MCP Server': { color: '#ff6a00', label: 'DM', twoChar: true },
     'Groq Compound MCP Server': { color: '#f55036', label: 'GQ', twoChar: true },
     'Plausible MCP': { color: '#362d59', label: 'PR', twoChar: true },
-    'Rider Skills': { color: '#dd1265', label: 'RS', twoChar: true }
+    'Rider Skills': { color: '#dd1265', label: 'RS', twoChar: true },
+    'AWS 医疗与生命科学 Skills': { color: '#ff9900', label: 'HC', twoChar: true },
+    'WebMCP Nexus': { color: '#ff6a00', label: 'WN', twoChar: true },
+    'Groq MCP Server': { color: '#f55036', label: 'GQ', twoChar: true },
+    '百度地图 JSAPI Skills': { color: '#2468f2', label: '百' },
+    'Together AI Skills': { color: '#7c3aed', label: 'TG', twoChar: true }
   };
 
   const CTA_ACTIONS = {
@@ -759,7 +764,7 @@
         : '') +
       `</div>` +
       `<p>${esc(note)}</p>` +
-      `<small>2026-12-31 整理 · 具体额度以账户为准</small>` +
+      `<small>2027-01-01 整理 · 具体额度以账户为准</small>` +
       `</div>`
     );
   }
@@ -917,7 +922,7 @@
             ${feeCardHtml(g)}
             <div class="rail-sources">
               ${externalLink(x.url, `查看原文 · ${sourceHost}`, 'ref-link')}
-              <small class="stamp">2026-12-31 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
+              <small class="stamp">2027-01-01 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
             </div>
           </div>
         </aside>

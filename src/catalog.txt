@@ -79,6 +79,7 @@ Elastic Agent Skills|S|Elastic 官方维护的 Agent Skills 库，将 Elasticsea
 UModel|MSC|阿里巴巴开源的统一语义模型运行时，提供对象图建模、SPL 查询、MCP Server、CLI 与 Agent Skills，把企业数据、服务和可观测性统一成 AI 可理解的上下文。|umodel|github.com/alibaba/UnifiedModel
 阿里云 DMS MCP Server|M|阿里云 DMS 官方 MCP Server，支持 40+ 数据源统一接入、NL2SQL 查询与安全权限控制。|DMS MCP|github.com/aliyun/alibabacloud-dms-mcp-server
 Plausible MCP|M|Sentry 官方维护的 Plausible Analytics MCP 服务，可在任意支持 MCP 的 AI 工具中查询站点流量、转化率并对比不同时间段的增减变化。|plausible-mcp|github.com/getsentry/plausible-mcp
+AWS 医疗与生命科学 Skills|S|AWS 官方开源的医疗健康与生命科学（HCLS）Agent Skills 集合，包含 43 个技能、覆盖基因组学、单细胞分析、医学影像、蛋白结构、药物发现、临床数据与监管等 14 个领域，按推理…|HCLS Agent Skills|github.com/awslabs/hcls-agent-skills
 #设计与创作
 MasterGo|M|读取设计稿结构，辅助前端开发|设计|mastergo.com/help/ai-features/magic-mcp.html
 墨刀|M|连接产品原型与设计协作流程|modao|modao.cc/feature/ai-mcp.html
@@ -176,3 +177,7 @@ Netlify MCP Server|M|Netlify 官方 MCP Server，让 AI 代理通过自然语言
 华为云 DevKit|MSC|华为云官方面向 AI 编程代理的 DevKit 插件，集成技能、MCP 工具、安全护栏与云沙箱，支持在华为云上安全地构建、部署和运维。|HuaweiCloud DevKit|github.com/huaweicloud/huaweicloud-devkit
 k6 MCP Server|M|Grafana 官方开源的 k6 MCP Server，支持脚本校验、性能测试执行、官方文档浏览与脚本生成。|mcp-k6|github.com/grafana/mcp-k6
 Rider Skills|S|JetBrains 官方 Rider Agent Skills 合集，让编码代理借用 Rider 的语义重构引擎、调试器、代码覆盖率与静态分析，在 .NET/C#、F#、Unity、Unreal…|JetBrains Rider 技能集|github.com/JetBrains/rider-skills
+WebMCP Nexus|S|阿里巴巴开源的 WebMCP 前端集成套件：写一个普通 TypeScript 函数并加 JSDoc，构建时自动反推 JSON Schema，让 React 应用的能力可被任意 MCP 客户端调用…|WebMCP Nexus|github.com/alibaba/webmcp-nexus
+Groq MCP Server|M|Groq 官方 MCP Server，让 Claude、Cursor 等 MCP 客户端直接调用 Groq 的超高速推理、视觉理解、语音合成与语音转写以及批处理能力。|Groq 官方 MCP|github.com/groq/groq-mcp-server
+百度地图 JSAPI Skills|S|百度地图官方 JSAPI Skills 合集，提供 WebGL、JSAPI 4.0、MapVThree 3D 与 UI 组件的 API 文档和示例，辅助 AI 生成准确的地图开发代码。|BMap JSAPI Skills|github.com/baidu-maps/jsapi-skills
+Together AI Skills|S|Together AI 官方推出的编码智能体 Skills 集合，用渐进式披露把聊天补全、批量推理、微调、图像、音频、视频、GPU 集群与沙箱等 14 个领域指南按需加载，附带可运行的 Pyth…|Together AI 智能体技能包|github.com/togethercomputer/skills
