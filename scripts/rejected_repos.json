@@ -34,5 +34,9 @@
   "posthog/skills": {
     "date": "2026-12-29",
     "reason": "该仓库由 PostHog 官方维护，但官方说明它是面向 PostHog 内部员工的团队自用技能，用于客户成功、销售和客户引导等内部工作，并明确声明不接受外部贡献。它属于内部工作技能仓库，并非面向外部用户的第一方 Agent Skill 产品"
+  },
+  "tencentcloudbase/cloudbase-skills": {
+    "date": "2027-01-02",
+    "reason": "该项目是腾讯云开发（Tencent CloudBase）官方维护的 Agent Skill 集合，与已收录服务「腾讯云开发 CloudBase Skills」是同一个项目（仓库为 TencentCloudBase/cloudbase-ski"
   }
 }

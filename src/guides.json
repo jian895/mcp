@@ -5111,5 +5111,124 @@
       ]
     ],
     "added": "2027-01-01"
+  },
+  "Resource2Skill": {
+    "slug": "resource2skill",
+    "mode": "本地",
+    "req": "Python 3.11 环境；调用模型需 AZURE_OPENAI_ENDPOINT 和 AZURE_OPENAI_API_KEY，或设置 R2S_LLM_BACKEND=cli 复用本地 Agent CLI；各领域另有系统依赖（Playwright 浏览器、LibreOffice、fluidsynth 音色库、bpy 等）。",
+    "steps": [
+      "克隆仓库，并用 Python 3.11 创建虚拟环境；执行 python -m pip install -r requirements.txt 安装核心运行时与领域依赖。",
+      "执行 cp .env.example .env，填写 AZURE_OPENAI_ENDPOINT 与 AZURE_OPENAI_API_KEY；也可设置 R2S_LLM_BACKEND=cli，改由已登录的本地 Agent CLI 驱动，从而无需密钥。",
+      "运行 python cli.py domains 查看领域，再运行 python cli.py agent --domain web --task '你的任务描述' 执行任务，生成的文件会输出到 demo/domain/ 目录。"
+    ],
+    "prompt": "请用 Resource2Skill 的 web 领域，为一家社区艺术非营利组织生成一个单页落地页，采用温暖的手作编辑风格，包含项目介绍、影响力数据、捐赠档位、FAQ 与页脚；保存到 demo/web/ 后停止。",
+    "code": "git clone https://github.com/microsoft/Resource2Skill.git && cd Resource2Skill~python3.11 -m venv .venv && source .venv/bin/activate~pip install -r requirements.txt~cp .env.example .env",
+    "link": "microsoft.github.io/Resource2Skill/",
+    "question": "运行 Resource2Skill 必须准备 Azure OpenAI 密钥吗？",
+    "answer": "不一定。官方资料说明，只要本地已安装并登录受支持的 Agent CLI（如 claude），就可以设置 R2S_LLM_BACKEND=cli、R2S_CLI_TOOL=claude；视频分析可以设置 R2S_VIDEO_BACKEND=cli，并配合本地 ASR。未配置 AZURE_OPENAI_API_KEY 且 PATH 中存在 Agent CLI 时，系统默认使用 CLI 后端。如需使用 Azure OpenAI，则在 .env 中填入 AZURE_OPENAI_ENDPOINT 与 AZURE_OPENAI_API_KEY。",
+    "uses": [
+      [
+        "技能蒸馏",
+        "把教程视频与参考素材蒸馏为可复用技能，供 Agent 检索、组合与执行。"
+      ],
+      [
+        "多域产物生成",
+        "驱动 Web 页面、PPT、Excel、Blender 场景与 REAPER 音乐等真实产物生成。"
+      ]
+    ],
+    "added": "2027-01-02"
+  },
+  "Atlassian Forge Skills": {
+    "slug": "atlassian-forge-skills",
+    "mode": "本地",
+    "req": "Atlassian 账号、Node.js 22+、Python 3（供辅助脚本使用）",
+    "steps": [
+      "准备 Atlassian 账号，并确认本机已安装 Node.js 22+ 与 Python 3",
+      "在所用客户端安装插件：Claude Code 执行 /plugin install forge-skills@claude-plugins-official，Gemini CLI 执行 gemini extensions install https://github.com/atlassian/forge-skills，Codex 先添加 marketplace 再 add 插件",
+      "重启客户端后向 Agent 提问验证，确认技能与 Forge / ADS 两个 MCP Server 已加载"
+    ],
+    "prompt": "用 Forge Skills 帮我从零搭建一个展示客服工单的 Jira issue panel 应用，创建前先确认模板与必要权限，部署给我在测试站点验收。",
+    "code": "gemini extensions install https://github.com/atlassian/forge-skills ~ copilot plugin install atlassian/forge-skills ~ npx skills add atlassian/forge-skills",
+    "link": "developer.atlassian.com",
+    "question": "这个插件里到底包含哪些技能和 MCP 服务？",
+    "answer": "包含 Forge Onboarding、Forge App Builder、Forge App Design、Forge App Review、Forge Cost Optimizer、Forge Debugger、Forge Connector、Forge Security Review、Forge Remote Agent 等 Skill，以及提供最新 Forge 文档、模板与清单语法的 Forge MCP Server 与查询 @atlaskit 组件、Token、图标的 ADS MCP Server。",
+    "uses": [
+      [
+        "Forge 应用脚手架",
+        "按官方流程选择模板与模块，创建、部署并安装 Forge 应用到 Jira 或 Confluence 站点"
+      ],
+      [
+        "部署前安全审计",
+        "对 Forge 应用做白盒安全审查与成本检查，减少无效调用、权限与触发器风险"
+      ]
+    ],
+    "fee": [
+      "免费接入",
+      "开源插件与配套 MCP Server 免费使用，Forge 平台资源消耗按 Atlassian 官方政策计费",
+      ""
+    ],
+    "added": "2027-01-02"
+  },
+  "阿里云 OpenAPI MCP Server": {
+    "slug": "aliyun-openapi-mcp",
+    "mode": "远程托管（SSE / Streamable HTTP，OAuth 2.0）",
+    "req": "阿里云账号并完成 OAuth 2.0 授权；如需本地静态凭证接入，则准备阿里云 AccessKey 并安装 Alibaba Cloud MCP Proxy",
+    "steps": [
+      "使用阿里云账号访问控制台 api.aliyun.com/mcp（国际站用户访问 api.alibabacloud.com/mcp）",
+      "在该控制台配置 OAuth 应用并授权，获取访问 OpenAPI MCP Server 所需的 Access Token 与刷新策略",
+      "在 MCP 客户端中填入远程地址 https://api.aliyun.com/mcp（或国际站地址）并选择所需的系统 MCP 服务与 OpenAPI"
+    ],
+    "prompt": "帮我用阿里云 OpenAPI MCP Server 查一下我当前账号在华东1（杭州）地域下所有运行中的 ECS 实例，并列出各自的实例 ID、规格和公网 IP。",
+    "code": "@https://api.aliyun.com/mcp (OAuth 2.0 或 Bearer YOUR_ACCESS_TOKEN)",
+    "link": "api.aliyun.com/mcp",
+    "question": "阿里云 OpenAPI MCP Server 支持哪些接入方式？",
+    "answer": "官方推荐远程托管模式：中国站地址为 https://api.aliyun.com/mcp，国际站为 https://api.alibabacloud.com/mcp，支持 SSE 与 Streamable HTTP，使用 OAuth 2.0 认证；也可通过本地静态凭证（AccessKey/凭证文件）配合 Alibaba Cloud MCP Proxy 自动换取令牌接入；此外官方还提供按产品维度、本地 stdio 模式的 MCP Server 列表。",
+    "uses": [
+      [
+        "全量 API 编排",
+        "用少量核心工具编排阿里云数万个 OpenAPI，低成本接入 AI 工作流。"
+      ],
+      [
+        "资源与审计排查",
+        "按账号搜索云资源、查询操作审计事件并做权限诊断，快速定位问题。"
+      ]
+    ],
+    "fee": [
+      "视云服务而定",
+      "MCP 服务本身不计费，实际调用产生的阿里云 OpenAPI 资源与请求按各云产品计费规则收取。",
+      "https://api.aliyun.com/mcp"
+    ],
+    "added": "2027-01-02"
+  },
+  "Upstash Agent Skills": {
+    "slug": "upstash-skills",
+    "mode": "远程 MCP（OAuth）+ 本地 stdio",
+    "req": "Upstash 账户：远程 MCP 用浏览器 OAuth 授权或开发者 API Key 头；本地 stdio 需账号邮箱与开发者 API Key。Skills 本身加载无需凭证。",
+    "steps": [
+      "运行 npx upstash，自动检测 Claude Code、Codex、Cursor、Gemini CLI 等客户端并安装插件与远程 MCP",
+      "首次调用时按提示在浏览器完成 Upstash OAuth 授权，即可查询、调试并管理你的账户",
+      "如需本地 stdio，改用 @upstash/mcp-server 并配置 UPSTASH_EMAIL 与 UPSTASH_DEVELOPER_API_KEY；纯 Skills 场景可用 npx skills add upstash/skills --agent opencode/zed"
+    ],
+    "prompt": "我要用 Upstash 做缓存和消息队列，请先加载 Upstash 官方 Skills 了解各 SDK 的推荐写法，再通过 Upstash MCP 查看我账号下现有的 Redis 数据库与 QStash 队列。",
+    "code": "@https://mcp.upstash.com/mcp (可选用 YOUR_ACCESS_TOKEN 作为开发者 API Key，或走浏览器 OAuth 授权)",
+    "link": "upstash.com/docs/agent-resources/skills",
+    "question": "Upstash 的 Skills 和 MCP Server 有什么区别，装插件后还要单独配 MCP 吗？",
+    "answer": "Skills 是按 SDK 打包的指令与 CLI 参考，代理按需加载、无需凭证；MCP Server 提供实时工具来查询和操作你的 Upstash 账户。通过 Claude Code、Codex、Cursor、Gemini CLI、Antigravity 的插件安装时会同时带上 Skills 和远程 MCP（首次 OAuth 授权），无需再单独配置；OpenCode、Zed 等仅装 Skills，需要账户级实时访问时再单独添加 MCP，或直接运行 npx upstash setup 一步到位。",
+    "uses": [
+      [
+        "Redis 缓存实践",
+        "按官方最佳实践设计缓存键、TTL 与批量操作，规避大 Key 与连接瓶颈"
+      ],
+      [
+        "无服务器消息编排",
+        "用 QStash 与 Workflow 通过 HTTP 端点编排定时任务与多步持久化流程"
+      ]
+    ],
+    "fee": [
+      "待确认",
+      "Skills 加载无需凭证；MCP 仅管理账户，实际费用随 Upstash 用量与套餐而定",
+      ""
+    ],
+    "added": "2027-01-02"
   }
 }

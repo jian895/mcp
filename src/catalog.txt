@@ -94,6 +94,7 @@ Figma|M|读取设计稿图层、样式变量与组件上下文辅助前端还原
 ElevenLabs Skills|S|ElevenLabs 官方 Agent Skills 合集，包含文本转语音、语音转文字、实时语音对话、音效生成、AI 音乐创作、变声、人声分离与多语言配音等技能，可直接用于兼容 Agent Sk…|ElevenLabs 语音技能|github.com/elevenlabs/skills
 AntV 图表 Skills|S|AntV 官方开源的 Agent Skills 合集，内置 8 个技能，支持 26 种以上图表类型的智能选择与生成、G2/G6/X6/GPT-Vis 代码生成以及信息图与图标检索，覆盖统计、关系…|chart-visualization-skills|github.com/antvis/chart-visualization-skills
 Vidu 生数科技 Skills|SC|生数科技官方 Vidu Agent Skill 与 vidu-cli：在 Claude Code、Cursor、Copilot 等 Agent 中生成 Vidu 图片、视频、TTS／对口型与多轨…|vidu-skills|github.com/shengshu-ai/vidu-skills
+Resource2Skill|SC|微软开源的 Resource2Skill 框架，可将教程视频、参考素材与文章蒸馏为可复用的可执行 Agent 技能。它附带 SKILL.md 连接器、cli.py 命令行工具以及 Web、Pow…|微软 Resource2Skill 技能蒸馏框架|github.com/microsoft/Resource2Skill
 #支付与金融
 支付宝|MS|了解商户支付与交易接入流程|alipay|opendocs.alipay.com/open/0h3gdq
 微信支付|S|辅助开发商户收款与支付功能|wechat pay|pay.weixin.qq.com/doc/v3/merchant/4035576700
@@ -181,3 +182,6 @@ WebMCP Nexus|S|阿里巴巴开源的 WebMCP 前端集成套件：写一个普通
 Groq MCP Server|M|Groq 官方 MCP Server，让 Claude、Cursor 等 MCP 客户端直接调用 Groq 的超高速推理、视觉理解、语音合成与语音转写以及批处理能力。|Groq 官方 MCP|github.com/groq/groq-mcp-server
 百度地图 JSAPI Skills|S|百度地图官方 JSAPI Skills 合集，提供 WebGL、JSAPI 4.0、MapVThree 3D 与 UI 组件的 API 文档和示例，辅助 AI 生成准确的地图开发代码。|BMap JSAPI Skills|github.com/baidu-maps/jsapi-skills
 Together AI Skills|S|Together AI 官方推出的编码智能体 Skills 集合，用渐进式披露把聊天补全、批量推理、微调、图像、音频、视频、GPU 集群与沙箱等 14 个领域指南按需加载，附带可运行的 Pyth…|Together AI 智能体技能包|github.com/togethercomputer/skills
+Atlassian Forge Skills|MS|Atlassian 官方 Forge 开发插件，打包 Forge 上手、脚手架搭建、部署前审查、成本优化、调试、连接器、安全审查与远程 A2A Agent 等技能，并附带查询 Forge 文档与…|Forge Skills|github.com/atlassian/forge-skills
+阿里云 OpenAPI MCP Server|M|阿里云官方托管的 OpenAPI MCP 服务，通过 OAuth 2.0 接入，覆盖数万个阿里云 OpenAPI，支持 SSE 与 Streamable HTTP，零运维把云上能力接入 AI 工…|阿里云 OpenAPI MCP|github.com/aliyun/alibabacloud-api-mcp-server
+Upstash Agent Skills|MSC|Upstash 官方 Agent Skills 与 MCP Server：为 AI 编码代理提供 Redis、QStash、Workflow、Vector、Search、Box、Blob、Rat…|upstash|github.com/upstash/skills

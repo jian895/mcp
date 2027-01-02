@@ -252,7 +252,11 @@
     'WebMCP Nexus': { color: '#ff6a00', label: 'WN', twoChar: true },
     'Groq MCP Server': { color: '#f55036', label: 'GQ', twoChar: true },
     '百度地图 JSAPI Skills': { color: '#2468f2', label: '百' },
-    'Together AI Skills': { color: '#7c3aed', label: 'TG', twoChar: true }
+    'Together AI Skills': { color: '#7c3aed', label: 'TG', twoChar: true },
+    'Resource2Skill': { color: '#0078d4', label: 'R' },
+    'Atlassian Forge Skills': { color: '#0052cc', label: 'FS', twoChar: true },
+    '阿里云 OpenAPI MCP Server': { color: '#ff6a00', label: 'AC', twoChar: true },
+    'Upstash Agent Skills': { color: '#00e9a3', label: 'US', twoChar: true }
   };
 
   const CTA_ACTIONS = {
@@ -764,7 +768,7 @@
         : '') +
       `</div>` +
       `<p>${esc(note)}</p>` +
-      `<small>2027-01-01 整理 · 具体额度以账户为准</small>` +
+      `<small>2027-01-02 整理 · 具体额度以账户为准</small>` +
       `</div>`
     );
   }
@@ -922,7 +926,7 @@
             ${feeCardHtml(g)}
             <div class="rail-sources">
               ${externalLink(x.url, `查看原文 · ${sourceHost}`, 'ref-link')}
-              <small class="stamp">2027-01-01 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
+              <small class="stamp">2027-01-02 整理 · 本页介绍一种接入方式，未实机安装验证。</small>
             </div>
           </div>
         </aside>
